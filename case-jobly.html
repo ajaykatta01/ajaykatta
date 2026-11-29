@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('ak-theme');}catch(e){}d.dataset.theme=(t==='light'||t==='dark')?t:'dark';})();</script>
+<title>Jobly — AI job search case study · Ajay Katta</title>
+<meta name="description" content="Jobly, an AI job search web app by Ajay Katta: ranks jobs by fit, gives every role a clear verdict and never guesses missing data.">
+<meta name="author" content="Ajay Katta">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111318'/><text x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='29' font-weight='700' fill='%23FF6B5C' text-anchor='middle'>AK</text></svg>">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajay Katta">
+<meta property="og:title" content="Jobly — AI job search case study · Ajay Katta">
+<meta property="og:description" content="Apply with confidence, not guesswork. Ranking, verdicts and honest scores for job seekers.">
+<meta property="og:image" content="media/ui-ux/jobly-cover.webp?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jobly — AI job search case study · Ajay Katta">
+<meta name="twitter:description" content="Apply with confidence, not guesswork. Ranking, verdicts and honest scores for job seekers.">
+<meta name="twitter:image" content="media/ui-ux/jobly-cover.webp?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/ui-ux/jobly-cover.webp?v=3" fetchpriority="high">
+<link rel="stylesheet" href="case.css?v=1">
+<style>
+:root{--k-acc:#12805C; --k-acci:#6FD3AE; --k-stage:#0A0A0A; --k-ph1:#1A1A1A; --k-ph2:#222222; --k-sh:rgba(0,0,0,.28);}
+[data-theme="light"]{--k-acci:#0E6B4C; --k-stage:#F5F5F5; --k-ph1:#F3F3F3; --k-ph2:#E8E8E8; --k-sh:rgba(0,0,0,.12);}
+</style>
+<script src="site-content.js?v=68"></script>
+</head>
+<body>
+
+<header class="tb" id="top">
+  <div class="tb-in">
+    <a class="tb-ak" href="index.html" aria-label="Ajay Katta — home" data-ak-noedit>AK</a>
+    <a class="tb-lk tb-wide" href="project-ui-ux.html">Case studies</a>
+    <span class="tb-sl tb-wide" aria-hidden="true">/</span>
+    <span class="tb-nm">Jobly</span>
+    <span class="tb-sl" aria-hidden="true">/</span>
+    <span id="crumb" data-ak-noedit>01 Overview</span>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light mode" data-ak-noedit><span class="lamp" aria-hidden="true"><span class="lamp-shade"></span><span class="lamp-rays"></span><span class="knob" id="knob">🌙</span><span class="lamp-chain"></span></span></button>
+    <a class="bh" href="https://www.behance.net/ajaygoud8" target="_blank" rel="noopener" aria-label="Full case study on Behance (opens in a new tab)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6h4.5a3 3 0 0 1 0 6 3 3 0 0 1 0 6H3"></path><path d="M3 12h4.5"></path><path d="M14 13h7a3.5 3.5 0 0 0-7 0v2a3.5 3.5 0 0 0 6.64 1"></path><path d="M16 6h3"></path></svg>
+      <span class="tb-wide">Full case study</span>
+    </a>
+  </div>
+  <div class="pg" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<div class="wrap">
+
+  <nav class="lyr" id="lyr" aria-label="Case study steps" data-ak-noedit>
+    <div class="lyr-hd">
+      <div class="rg"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle class="r0" cx="18" cy="18" r="16"></circle><circle class="r1" id="ring" cx="18" cy="18" r="16"></circle></svg><span id="pct">0%</span></div>
+      <div style="min-width:0">
+        <div class="lyr-nm">Jobly</div>
+        <div id="lyrRead">0 of 7 steps</div>
+      </div>
+    </div>
+    <div class="lyr-l" id="lyrList"><span class="rl" aria-hidden="true"></span><span class="rl2" id="rail" aria-hidden="true"></span></div>
+    <div class="lyr-sep"></div>
+    <a class="lyr-a" id="lyrNext" href="#f-02"><span class="sm">Next</span><span class="gr" id="lyrNextT">Problem statement</span><span class="ar" aria-hidden="true">↓</span></a>
+    <a class="lyr-a bl" href="https://www.behance.net/ajaygoud8" target="_blank" rel="noopener"><span class="gr">Full case study</span><span aria-hidden="true">↗</span></a>
+  </nav>
+
+  <main class="cs" id="cs" data-ak-list="frame" data-ak-items=".fr" data-ak-axis="y" data-ak-own>
+
+    <section class="fr" id="f-01" data-frame data-screen-label="01 Overview">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>01 Overview</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <div class="ov">
+          <div class="ov-t">
+            <div class="chips" data-ak-list="tag" data-ak-items=".chip" data-ak-id="cj-tags"><span class="chip">AI</span><span class="chip">Job search</span><span class="chip">Web app</span></div>
+            <h1 class="h1">Jobly</h1>
+            <p class="tag"><span>Apply with confidence,</span> <span class="dim">not guesswork.</span></p>
+            <p class="lead">An AI job search web app that shows job seekers which roles are worth applying to, and why.</p>
+          </div>
+          <div class="props">
+            <div class="props-h"><b>Properties</b><span>Project</span></div>
+            <div class="props-b" data-ak-list="property" data-ak-items=".pr" data-ak-axis="y" data-ak-id="cj-props">
+              <div class="pr"><span class="pk">Type</span><span class="pv">Personal concept</span></div>
+              <div class="pr"><span class="pk">Role</span><span class="pv">Product designer, end to end</span></div>
+              <div class="pr"><span class="pk">Timeline</span><span class="pv">4 weeks · Oct 2026</span></div>
+              <div class="pr"><span class="pk">Platform</span><span class="pv">Web, desktop</span></div>
+              <div class="pr" style="align-items:center"><span class="pk">Tools</span><span class="tools" data-ak-list="tool" data-ak-items=".tool"><span class="tool">Figma</span><span class="tool">Claude</span></span></div>
+            </div>
+            <div class="pr fill"><span class="pk">Fill</span><span class="sw"><i></i><span>#12805C</span><span>100%</span></span></div>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="sub"><span class="mono" aria-hidden="true">#</span><span>Cover</span></div>
+          <img class="cover" src="media/ui-ux/jobly-cover.webp?v=3" alt="Jobly cover" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-02" data-frame data-screen-label="02 Problem statement">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>02 Problem statement</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <div class="sel">
+          <span class="sel-t" aria-hidden="true">T&nbsp; Problem</span>
+          <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span>
+          <h2 class="h2"><span>Finding jobs is easy.</span> <span class="dim">Choosing the right one is hard.</span></h2>
+        </div>
+        <p class="lead">Job posts leave out what matters, so one decision takes several tabs. Five questions go unanswered.</p>
+        <div class="g g-5 blk" data-ak-list="point" data-ak-items=".pt" data-ak-id="cj-points">
+          <div class="pt"><div class="pt-n">01</div><div class="pt-t">Am I qualified?</div><div class="pt-d">Hard to judge on your own.</div></div>
+          <div class="pt"><div class="pt-n">02</div><div class="pt-t">Is it still open?</div><div class="pt-d">Old posts stay up.</div></div>
+          <div class="pt"><div class="pt-n">03</div><div class="pt-t">How competitive is it?</div><div class="pt-d">You can’t see who applied.</div></div>
+          <div class="pt"><div class="pt-n">04</div><div class="pt-t">Is the pay worth it?</div><div class="pt-d">Salary is often missing.</div></div>
+          <div class="pt"><div class="pt-n">05</div><div class="pt-t">Did anyone see it?</div><div class="pt-d">You apply and hear nothing.</div></div>
+        </div>
+        <div class="ask"><span class="ask-q">Should I apply?</span><span class="ask-n">The one question all five add up to.</span></div>
+        <div class="note">
+          <span class="av" aria-hidden="true">AK</span>
+          <div class="note-b">
+            <div class="note-h"><b>Ajay Katta</b><span>Research note</span></div>
+            <p class="note-p">I compared LinkedIn, Indeed, Glassdoor and ZipRecruiter. None of them explains why a job fits you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-03" data-frame data-screen-label="03 Solution">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>03 Solution</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>One answer for every job:</span> <span class="dim">should I apply?</span></h2>
+        <p class="lead">Jobly doesn’t list more jobs. It ranks them, judges them and keeps each one moving.</p>
+        <div class="core">
+          <span class="core-l"><span class="dia" aria-hidden="true"></span><span>Core features</span></span>
+          <div class="g g-3" data-ak-list="feature" data-ak-items=".ft" data-ak-id="cj-features">
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Rank</span></div><div class="ft-t">Best fit first, not newest.</div><p class="ft-p">The feed opens sorted by verdict. The date stays on every card.</p></div>
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Decide</span></div><div class="ft-t">A clear verdict, with the reason.</div><p class="ft-p">Strong Apply, Worth It or Skip, with all 7 factors one click away.</p></div>
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Track</span></div><div class="ft-t">A next step for every application.</div><p class="ft-p">Status and the next action for each role, in one list.</p></div>
+          </div>
+        </div>
+        <div class="flow-b">
+          <div class="flow-l">Core flow</div>
+          <div class="flow" data-ak-list="step" data-ak-items=".st" data-ak-id="cj-flow">
+            <div class="st"><span>Open app</span></div>
+            <div class="st"><span>Ranked feed</span></div>
+            <div class="st"><span>Verdict + score</span></div>
+            <div class="st"><span>Why this match</span></div>
+            <div class="st"><span>Apply · Save · Skip</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-04" data-frame data-screen-label="04 Key decisions">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>04 Key decisions</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Three decisions</span> <span class="dim">that shaped the product.</span></h2>
+        <p class="lead">Each one picks trust over looking clever.</p>
+        <div class="notes blk" data-ak-list="decision" data-ak-items=".nt" data-ak-id="cj-decisions">
+          <div class="nt"><span class="nt-n">Decision 1</span><div class="nt-t">Rank by fit, not by date.</div><p class="nt-p">The top pain is too many look-alike listings. Sorting by date leaves that work to the job seeker.</p><div class="nt-x"><span class="mono">Not</span><s>Newest first</s></div></div>
+          <div class="nt"><span class="nt-n">Decision 2</span><div class="nt-t">Verdict first, score second.</div><p class="nt-p">A bare “95%” can read as “95% chance I get hired”. Leading with Strong Apply makes it read as fit.</p><div class="nt-x"><span class="mono">Not</span><s>A score on its own</s></div></div>
+          <div class="nt"><span class="nt-n">Decision 3</span><div class="nt-t">Never guess missing data.</div><p class="nt-p">Salary or hiring status is often missing. A score built on guesses breaks trust the first time it’s wrong.</p><div class="nt-x"><span class="mono">Not</span><s>Estimating the gaps</s></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-05" data-frame data-screen-label="05 Screens">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>05 Screens</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Four screens,</span> <span class="dim">one path.</span></h2>
+        <p class="lead">Find, judge, apply, track. Click any screen to see it full size.</p>
+        <div class="blk">
+          <div class="sc-h" data-ak-noedit><span class="mono" aria-hidden="true">#</span><span id="scK">Home</span><span class="sc-c"><b id="scN">01</b> / <span id="scT">04</span></span></div>
+          <div class="stage" id="stage" data-ak-list="screen" data-ak-items=".sl" data-ak-own data-ak-id="cj-screens" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Screens">
+            <button class="sl on" type="button" data-k="Home" aria-label="Open Home full size"><img src="media/ui-ux/jobly-image-14.webp" alt="Jobly · Home" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Search results" aria-label="Open Search results full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/jobly-image-15.webp" alt="Jobly · Search results" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Job details" aria-label="Open Job details full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/jobly-image-16.webp" alt="Jobly · Job details" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Application tracker" aria-label="Open Application tracker full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/jobly-image-17.webp" alt="Jobly · Application tracker" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="gb gb-p" id="scPrev" type="button" aria-label="Previous screen" data-ak-noedit>←</button>
+            <button class="gb gb-n" id="scNext" type="button" aria-label="Next screen" data-ak-noedit>→</button>
+            <button class="gb gb-x" id="scOpen" type="button" aria-label="View full size" title="View full size" data-ak-noedit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg></button>
+            <div class="dots" id="dots" data-ak-noedit></div>
+            <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span>
+          </div>
+          <div class="caps" id="caps" data-ak-list="caption" data-ak-items=".cap" data-ak-axis="y" data-ak-own data-ak-id="cj-caps" aria-live="polite">
+            <div class="cap on"><div class="cap-t">The feed opens ranked by fit.</div><div class="cap-d">Every card leads with its verdict. “Should I apply?” sits beside the feed.</div></div>
+            <div class="cap"><div class="cap-t">Results lead with the verdict.</div><div class="cap-d">Decision filters, a verdict on every row and one action each.</div></div>
+            <div class="cap"><div class="cap-t">See how you match each requirement.</div><div class="cap-d">Met, partial or missing, beside a sticky score and its evidence.</div></div>
+            <div class="cap"><div class="cap-t">Every application has a next step.</div><div class="cap-d">Filter by stage, with the status and next action for each role.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" data-frame data-screen-label="Before / after" style="display:none !important">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>06 Before / after</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Before and after,</span> <span class="dim">side by side.</span></h2>
+        <p class="lead">Drag the handle to see what changed from the old screen to the redesign.</p>
+        <div class="blk cmps" data-ak-list="comparison" data-ak-items=".cmp-w" data-ak-axis="y" data-ak-own data-ak-id="cj-compare">
+          <figure class="cmp-w">
+            <div class="cmp" data-cmp data-start="50">
+              <img class="cmp-a" src="media/site/compare-after.svg" alt="Jobly · After" loading="lazy" decoding="async" draggable="false">
+              <img class="cmp-b" src="media/site/compare-before.svg" alt="Jobly · Before" loading="lazy" decoding="async" draggable="false">
+              <span class="cmp-t" data-side="b">Before</span><span class="cmp-t" data-side="a">After</span>
+            </div>
+            <figcaption class="cmp-c">What changed, in one line.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-06" data-frame data-screen-label="06 Trade-offs">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>06 Trade-offs</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>What I chose,</span> <span class="dim">and what it cost.</span></h2>
+        <p class="lead">Four weeks, solo. Every gain gave something up.</p>
+        <div class="tt blk">
+          <div class="tt-h"><span><i class="dt dt-g" aria-hidden="true"></i><span>Prioritised</span></span><span><i class="dt dt-r" aria-hidden="true"></i><span>Compromised</span></span><span><span>Why</span></span></div>
+          <div data-ak-list="trade-off" data-ak-items=".tr" data-ak-axis="y" data-ak-id="cj-trades">
+            <div class="tr"><div class="tg-g"><span class="ic ic-g" aria-hidden="true">✓</span><span>A clear verdict on every card</span></div><div class="tg-c"><span class="ic ic-c" aria-hidden="true">−</span><span>Less detail at first glance</span></div><div class="tg-w">Detail slows the call. All 7 factors stay one click away.</div></div>
+            <div class="tr"><div class="tg-g"><span class="ic ic-g" aria-hidden="true">✓</span><span>Ranking by fit</span></div><div class="tg-c"><span class="ic ic-c" aria-hidden="true">−</span><span>The newest jobs can sit lower</span></div><div class="tg-w">Fit saves more time than freshness. The date and a date sort are still there.</div></div>
+            <div class="tr"><div class="tg-g"><span class="ic ic-g" aria-hidden="true">✓</span><span>Honest scores</span></div><div class="tg-c"><span class="ic ic-c" aria-hidden="true">−</span><span>Some roles show as Unscored</span></div><div class="tg-w">One wrong guess costs trust. Each unscored role says what’s missing.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-07" data-frame data-screen-label="07 Impact">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>07 Impact</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <span class="status"><i class="dt dt-a" aria-hidden="true"></i><span>Concept · not shipped yet</span></span>
+        <h2 class="h2"><span>No live numbers yet.</span> <span class="dim">Here’s how I’ll know it works.</span></h2>
+        <p class="lead">A test with 5 job seekers, 30 minutes each, remote. The targets are set before launch.</p>
+        <div class="g g-3 blk" data-ak-list="metric" data-ak-items=".mt" data-ak-id="cj-metrics">
+          <div class="mt"><div class="mt-k">Target</div><div class="mt-v">&lt; 1 min</div><div class="mt-l">Time to pick a job</div></div>
+          <div class="mt"><div class="mt-k">Target</div><div class="mt-v">&lt; 5%</div><div class="mt-l">Wrong AI matches</div></div>
+          <div class="mt"><div class="mt-k">Pass bar</div><div class="mt-v">4 of 5</div><div class="mt-l">Testers finish each task</div></div>
+        </div>
+        <div class="kl"><span class="kl-d" aria-hidden="true"></span><span class="kl-t">Key learnings</span><span class="kl-ln" aria-hidden="true"></span></div>
+        <div class="g g-3 lrn" data-ak-list="learning" data-ak-items=".ln" data-ak-id="cj-learnings">
+          <div class="ln"><span class="ln-pin" aria-hidden="true">01</span><div class="ln-b"><p class="ln-p">“Good fit” isn’t “you’ll get hired.” That line shaped every screen.</p></div></div>
+          <div class="ln"><span class="ln-pin" aria-hidden="true">02</span><div class="ln-b"><p class="ln-p">Telling people which jobs to skip may help more than adding filters.</p></div></div>
+          <div class="ln"><span class="ln-pin" aria-hidden="true">03</span><div class="ln-b"><div class="ln-nx">Next time</div><p class="ln-p">I designed before talking to users. Next time I’ll interview 5 job seekers first.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="fr fx" data-frame data-screen-label="Free frame" style="display:none !important">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>08 Free frame</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <div class="fxb" data-fx data-ak-list="block" data-ak-items=".fxk" data-ak-axis="y" data-ak-own data-ak-id="cj-free">
+          <div class="fxk" data-fx-t="heading"><p class="fx-e">Free frame</p><h2 class="fx-h">Anything the other frames don’t cover.</h2></div>
+          <div class="fxk" data-fx-t="paragraph"><p class="fx-p">Add, move and style blocks however you like: text, pictures, video, prototypes. Switch the frame to Canvas to place them anywhere.</p></div>
+          <div class="fxk" data-fx-t="imagetext"><div class="fx-it"><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project detail" loading="lazy" decoding="async"></figure><div class="fx-itt"><p class="fx-e">Detail</p><h3 class="fx-h3">A picture with its story beside it.</h3><p class="fx-p">What to notice in the image, and why it matters.</p></div></div></div>
+          <div class="fxk" data-fx-t="quote"><blockquote class="fx-q"><p class="fx-qt">“A line from a user, a stakeholder or a test session.”</p><p class="fx-qa">Name · role</p></blockquote></div>
+          <div class="fxk" data-fx-t="bullets" data-fx-lib="1"><ul class="fx-ul" data-ak-list="point" data-ak-items="li" data-ak-axis="y"><li>A short point, one idea each.</li><li>Another point that backs up the story.</li><li>Keep each one to a line or two.</li></ul></div>
+          <div class="fxk" data-fx-t="image" data-fx-lib="1"><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project image" loading="lazy" decoding="async"><figcaption class="fx-cap">A caption for the image.</figcaption></figure></div>
+          <div class="fxk" data-fx-t="gallery" data-fx-lib="1"><div class="fx-gal" data-ak-list="image" data-ak-items="figure"><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project image" loading="lazy" decoding="async"><figcaption class="fx-cap">First picture</figcaption></figure><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project image" loading="lazy" decoding="async"><figcaption class="fx-cap">Second picture</figcaption></figure></div></div>
+          <div class="fxk" data-fx-t="video" data-fx-lib="1"><figure class="fx-fig"><video class="fx-vid" poster="media/site/case-template-web.svg" controls playsinline preload="none"></video><figcaption class="fx-cap">What the video shows.</figcaption></figure></div>
+          <div class="fxk" data-fx-t="compare" data-fx-lib="1"><figure class="cmp-w"><div class="cmp" data-cmp data-start="50"><img class="cmp-a" src="media/site/compare-after.svg" alt="After" loading="lazy" decoding="async" draggable="false"><img class="cmp-b" src="media/site/compare-before.svg" alt="Before" loading="lazy" decoding="async" draggable="false"><span class="cmp-t" data-side="b">Before</span><span class="cmp-t" data-side="a">After</span></div><figcaption class="cmp-c">What changed, in one line.</figcaption></figure></div>
+          <div class="fxk" data-fx-t="numbers" data-fx-lib="1"><div class="fx-nums" data-ak-list="number" data-ak-items=".fx-n"><div class="fx-n"><div class="fx-nv">+00%</div><div class="fx-nl">What moved, and why it matters</div></div><div class="fx-n"><div class="fx-nv">−00%</div><div class="fx-nl">What dropped that should have</div></div><div class="fx-n"><div class="fx-nv">0×</div><div class="fx-nl">What grew, and over what time</div></div></div></div>
+          <div class="fxk" data-fx-t="screens" data-fx-lib="1"><div class="stage strip" data-ak-list="screen" data-ak-items=".sl" data-ak-own tabindex="0" role="region" aria-roledescription="carousel" aria-label="Screens"><button class="sl on" type="button" data-k="Screen one"><img src="media/site/case-template-screen.svg" alt="Screen one" loading="lazy" decoding="async" draggable="false"></button><button class="sl" type="button" data-k="Screen two" tabindex="-1" aria-hidden="true"><img src="media/site/case-template-screen.svg" alt="Screen two" loading="lazy" decoding="async" draggable="false"></button><button class="sl" type="button" data-k="Screen three" tabindex="-1" aria-hidden="true"><img src="media/site/case-template-screen.svg" alt="Screen three" loading="lazy" decoding="async" draggable="false"></button><button class="gb gb-p" type="button" aria-label="Previous screen" data-ak-noedit>←</button><button class="gb gb-n" type="button" aria-label="Next screen" data-ak-noedit>→</button><button class="gb gb-x" type="button" aria-label="View full size" title="View full size" data-ak-noedit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg></button><div class="dots" data-ak-noedit></div></div><div class="caps" data-ak-list="caption" data-ak-items=".cap" data-ak-axis="y" data-ak-own aria-live="polite"><div class="cap on"><div class="cap-t">The first screen, in a line.</div><div class="cap-d">What it shows and what people can do here.</div></div><div class="cap"><div class="cap-t">The next step, in a line.</div><div class="cap-d">What changes and why it matters.</div></div><div class="cap"><div class="cap-t">Where it ends.</div><div class="cap-d">What confirms success and what comes next.</div></div></div></div>
+          <div class="fxk" data-fx-t="embed" data-fx-lib="1"><div class="fx-emb"><iframe class="fx-if" src="about:blank" title="Embedded prototype" loading="lazy" allow="fullscreen; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="fx-emh">Paste a Figma, YouTube, Vimeo or Loom link in this block’s Style panel.</p></div></div>
+        </div>
+      </div>
+    </article>
+
+    <section class="end" data-screen-label="08 Full case study">
+      <div class="ex">
+        <div class="ex-h"><b>Export</b><span>Jobly · full case study</span></div>
+        <div class="ex-b" data-ak-list="button" data-ak-items="a" data-ak-id="cj-buttons">
+          <div class="ex-t">
+            <p class="ex-q"><span>That’s the short version.</span> <span class="dim">The full story is on Behance.</span></p>
+            <p class="ex-p">Research, competitor review, wireframes, the scoring model and the full test plan.</p>
+          </div>
+          <a class="bh bh-lg" href="https://www.behance.net/ajaygoud8" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6h4.5a3 3 0 0 1 0 6 3 3 0 0 1 0 6H3"></path><path d="M3 12h4.5"></path><path d="M14 13h7a3.5 3.5 0 0 0-7 0v2a3.5 3.5 0 0 0 6.64 1"></path><path d="M16 6h3"></path></svg>
+            <span>View on Behance ↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="foot">
+        <a href="project-ui-ux.html">← All case studies</a>
+        <span>Ajay Katta · 2026</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="case-page.js?v=7"></script>
+<script src="theme-ripple.js?v=5"></script>
+</body>
+</html>
+

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('ak-theme');}catch(e){}d.dataset.theme=(t==='light'||t==='dark')?t:'dark';})();</script>
+<title>FinTrack — personal finance app case study · Ajay Katta</title>
+<meta name="description" content="FinTrack, a personal finance app and web dashboard by Ajay Katta that explains spending in plain words, keeps goals on track and splits bills by scanning the receipt.">
+<meta name="author" content="Ajay Katta">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111318'/><text x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='29' font-weight='700' fill='%23FF6B5C' text-anchor='middle'>AK</text></svg>">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajay Katta">
+<meta property="og:title" content="FinTrack — personal finance app case study · Ajay Katta">
+<meta property="og:description" content="See where your money goes, set goals you can reach and split bills by scanning the receipt.">
+<meta property="og:image" content="media/ui-ux/fintrack-cover.webp?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FinTrack — personal finance app case study · Ajay Katta">
+<meta name="twitter:description" content="See where your money goes, set goals you can reach and split bills by scanning the receipt.">
+<meta name="twitter:image" content="media/ui-ux/fintrack-cover.webp?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/ui-ux/fintrack-cover.webp?v=2" fetchpriority="high">
+<link rel="stylesheet" href="case.css?v=1">
+<style>
+:root{--k-acc:#7C5FE6; --k-acci:#A894FF; --k-stage:#0A0A0A; --k-ph1:#1A1A1A; --k-ph2:#222222; --k-sh:rgba(0,0,0,.28);}
+[data-theme="light"]{--k-acci:#5A3FCC; --k-stage:#F5F5F5; --k-ph1:#F3F3F3; --k-ph2:#E8E8E8; --k-sh:rgba(0,0,0,.12);}
+/* FinTrack additions: how might we · opportunity · 4-up features · dashboard */
+.pc-q{margin-top:18px;padding-top:14px;border-top:1px dashed var(--k-ln);font-size:15px;line-height:1.5;font-style:italic;color:var(--k-ink2)}
+@container cs (min-width:640px){.g-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script src="site-content.js?v=68"></script>
+</head>
+<body>
+
+<header class="tb" id="top">
+  <div class="tb-in">
+    <a class="tb-ak" href="index.html" aria-label="Ajay Katta — home" data-ak-noedit>AK</a>
+    <a class="tb-lk tb-wide" href="project-ui-ux.html">Case studies</a>
+    <span class="tb-sl tb-wide" aria-hidden="true">/</span>
+    <span class="tb-nm">FinTrack</span>
+    <span class="tb-sl" aria-hidden="true">/</span>
+    <span id="crumb" data-ak-noedit>01 Overview</span>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light mode" data-ak-noedit><span class="lamp" aria-hidden="true"><span class="lamp-shade"></span><span class="lamp-rays"></span><span class="knob" id="knob">🌙</span><span class="lamp-chain"></span></span></button>
+    <a class="bh" href="https://www.behance.net/ajaygoud8" target="_blank" rel="noopener" aria-label="Full case study on Behance (opens in a new tab)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6h4.5a3 3 0 0 1 0 6 3 3 0 0 1 0 6H3"></path><path d="M3 12h4.5"></path><path d="M14 13h7a3.5 3.5 0 0 0-7 0v2a3.5 3.5 0 0 0 6.64 1"></path><path d="M16 6h3"></path></svg>
+      <span class="tb-wide">Full case study</span>
+    </a>
+  </div>
+  <div class="pg" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<div class="wrap">
+
+  <nav class="lyr" id="lyr" aria-label="Case study steps" data-ak-noedit>
+    <div class="lyr-hd">
+      <div class="rg"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle class="r0" cx="18" cy="18" r="16"></circle><circle class="r1" id="ring" cx="18" cy="18" r="16"></circle></svg><span id="pct">0%</span></div>
+      <div style="min-width:0">
+        <div class="lyr-nm">FinTrack</div>
+        <div id="lyrRead">0 of 8 steps</div>
+      </div>
+    </div>
+    <div class="lyr-l" id="lyrList"><span class="rl" aria-hidden="true"></span><span class="rl2" id="rail" aria-hidden="true"></span></div>
+    <div class="lyr-sep"></div>
+    <a class="lyr-a" id="lyrNext" href="#f-02"><span class="sm">Next</span><span class="gr" id="lyrNextT">Problem statement</span><span class="ar" aria-hidden="true">↓</span></a>
+    <a class="lyr-a bl" href="https://www.behance.net/ajaygoud8" target="_blank" rel="noopener"><span class="gr">Full case study</span><span aria-hidden="true">↗</span></a>
+  </nav>
+
+  <main class="cs" id="cs" data-ak-list="frame" data-ak-items=".fr" data-ak-axis="y" data-ak-own>
+
+    <section class="fr" id="f-01" data-frame data-screen-label="01 Overview">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>01 Overview</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <div class="ov">
+          <div class="ov-t">
+            <div class="chips" data-ak-list="tag" data-ak-items=".chip" data-ak-id="cf-tags"><span class="chip">Fintech</span><span class="chip">iOS app</span><span class="chip">Web dashboard</span></div>
+            <h1 class="h1">FinTrack</h1>
+            <p class="tag"><span>Know where your money goes,</span> <span class="dim">without the month-end guilt.</span></p>
+            <p class="lead">A personal finance app and web dashboard for young professionals who want a simpler way to understand their money.</p>
+          </div>
+          <div class="props">
+            <div class="props-h"><b>Properties</b><span>Project</span></div>
+            <div class="props-b" data-ak-list="property" data-ak-items=".pr" data-ak-axis="y" data-ak-id="cf-props">
+              <div class="pr"><span class="pk">Type</span><span class="pv">Product design</span></div>
+              <div class="pr"><span class="pk">Role</span><span class="pv">Product designer, app and dashboard</span></div>
+              <div class="pr"><span class="pk">Timeline</span><span class="pv">May 2026</span></div>
+              <div class="pr"><span class="pk">Platform</span><span class="pv">iOS + web dashboard</span></div>
+              <div class="pr" style="align-items:center"><span class="pk">Tools</span><span class="tools" data-ak-list="tool" data-ak-items=".tool"><span class="tool">Figma</span><span class="tool">Photoshop</span></span></div>
+            </div>
+            <div class="pr fill"><span class="pk">Fill</span><span class="sw"><i></i><span>#7C5FE6</span><span>100%</span></span></div>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="sub"><span class="mono" aria-hidden="true">#</span><span>Cover</span></div>
+          <img class="cover" src="media/ui-ux/fintrack-cover.webp?v=2" alt="FinTrack cover" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-02" data-frame data-screen-label="02 Problem statement">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>02 Problem statement</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <div class="sel">
+          <span class="sel-t" aria-hidden="true">T&nbsp; Problem</span>
+          <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span>
+          <h2 class="h2"><span>Earning well is easy.</span> <span class="dim">Knowing where it goes isn’t.</span></h2>
+        </div>
+        <p class="lead">Young professionals pay for everything by UPI and check their balance twice a month. The finance apps they try don’t help. What I found:</p>
+        <div class="g g-5 blk" data-ak-list="point" data-ak-items=".pt" data-ak-id="cf-points">
+          <div class="pt"><div class="pt-n">01</div><div class="pt-t">Feels like a spreadsheet.</div><div class="pt-d">Rows of numbers, no story.</div></div>
+          <div class="pt"><div class="pt-n">02</div><div class="pt-t">Patterns stay hidden.</div><div class="pt-d">Hard to see where the money went.</div></div>
+          <div class="pt"><div class="pt-n">03</div><div class="pt-t">Goals feel abstract.</div><div class="pt-d">A number with no plan to reach it.</div></div>
+          <div class="pt"><div class="pt-n">04</div><div class="pt-t">Guilt, not guidance.</div><div class="pt-d">Warnings with no next step.</div></div>
+          <div class="pt"><div class="pt-n">05</div><div class="pt-t">No emotional layer.</div><div class="pt-d">Nothing about how spending feels.</div></div>
+        </div>
+        <div class="ask"><span class="ask-q">Where did my money go this month?</span><span class="ask-n">The question nobody could answer on the 30th.</span></div>
+        <div class="note">
+          <span class="av" aria-hidden="true">AK</span>
+          <div class="note-b">
+            <div class="note-h"><b>Ajay Katta</b><span>Research note</span></div>
+            <p class="note-p">They don’t need more data. They need the data they already have, explained.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-03" data-frame data-screen-label="03 Research">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>03 Research</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Meet Arjun.</span> <span class="dim">He earns well and still feels lost.</span></h2>
+        <p class="lead">I framed the problem around one persona, then turned the pain points into four How Might We questions.</p>
+        <div class="rs blk">
+          <div>
+            <div class="sub"><span class="mono" aria-hidden="true">#</span><span>How might we…</span></div>
+            <div class="hm-l" data-ak-list="question" data-ak-items=".hm" data-ak-axis="y" data-ak-id="cf-hmw">
+              <div class="hm"><span class="hm-n">HMW 1</span><p class="hm-t">Help users see the full money picture without feeling overwhelmed?</p></div>
+              <div class="hm"><span class="hm-n">HMW 2</span><p class="hm-t">Make tracking expenses feel like a natural daily habit?</p></div>
+              <div class="hm"><span class="hm-n">HMW 3</span><p class="hm-t">Surface insights that feel personal, not generic or preachy?</p></div>
+              <div class="hm"><span class="hm-n">HMW 4</span><p class="hm-t">Connect how people feel to the money decisions they make?</p></div>
+            </div>
+          </div>
+          <div class="pc">
+            <span class="core-l"><span class="dia" aria-hidden="true"></span><span>Persona · User</span></span>
+            <div class="pc-hd"><span class="pc-av" aria-hidden="true">A</span><div><div class="pc-n">Arjun K., 23</div><div class="pc-m">Software engineer · Bengaluru</div></div></div>
+            <div class="pc-l">Context</div>
+            <div class="pc-ul" data-ak-list="fact" data-ak-items=".pc-li" data-ak-axis="y" data-ak-id="cf-facts"><div class="pc-li">First job, six months in</div><div class="pc-li">Earns ₹1,20,000 a month, no budget</div><div class="pc-li">Pays for everything by UPI</div><div class="pc-li">Checks his balance twice a month</div></div>
+            <div class="pc-l">Goal</div>
+            <div class="pc-ul" data-ak-list="goal" data-ak-items=".pc-li" data-ak-axis="y" data-ak-id="cf-goals"><div class="pc-li">Understand his money without stress</div></div>
+            <div class="pc-l">Pain point</div>
+            <div class="pc-ul" data-ak-list="pain point" data-ak-items=".pc-li" data-ak-axis="y" data-ak-id="cf-pains"><div class="pc-li pn">Feels guilty at the end of every month</div></div>
+            <p class="pc-q">“I earn well but never know where it goes.”</p>
+          </div>
+        </div>
+        <div class="op">
+          <div class="op-l">Design opportunity</div>
+          <p class="op-t">Build a finance tool that feels like a trusted friend, not an auditor.</p>
+          <p class="op-d">One that explains, encourages and shows patterns without judgement.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-04" data-frame data-screen-label="04 Solution">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>04 Solution</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Track, understand, save</span> <span class="dim">and split in one app.</span></h2>
+        <p class="lead">FinTrack explains money in plain words. Four tabs on the phone, the same numbers on a web dashboard.</p>
+        <div class="core">
+          <span class="core-l"><span class="dia" aria-hidden="true"></span><span>Core features</span></span>
+          <div class="g g-4" data-ak-list="feature" data-ak-items=".ft" data-ak-id="cf-features">
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Track</span></div><div class="ft-t">Add a spend in seconds.</div><p class="ft-p">Tap + Add, enter the amount, pick a category. Done.</p></div>
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Understand</span></div><div class="ft-t">Insights in plain words.</div><p class="ft-p">“Food spending up 18%”, with what to try next.</p></div>
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Save</span></div><div class="ft-t">Goals with a plan.</div><p class="ft-p">A target, a deadline and an auto-save amount that gets you there.</p></div>
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Split</span></div><div class="ft-t">Scan the bill, split by item.</div><p class="ft-p">Split Bill Lens reads the receipt and sends UPI requests.</p></div>
+          </div>
+        </div>
+        <div class="flow-b">
+          <div class="flow-l">Flow · Add an expense</div>
+          <div class="flow" data-ak-list="step" data-ak-items=".st" data-ak-id="cf-flow-a">
+            <div class="st"><span>Home</span></div>
+            <div class="st"><span>Tap + Add</span></div>
+            <div class="st"><span>Enter amount</span></div>
+            <div class="st"><span>Pick category</span></div>
+            <div class="st"><span>Saved</span></div>
+          </div>
+        </div>
+        <div class="flow-b">
+          <div class="flow-l">Flow · Split a bill</div>
+          <div class="flow" data-ak-list="step" data-ak-items=".st" data-ak-id="cf-flow-b">
+            <div class="st"><span>Scan the receipt</span></div>
+            <div class="st"><span>Items detected</span></div>
+            <div class="st"><span>Assign to friends</span></div>
+            <div class="st"><span>Send UPI requests</span></div>
+            <div class="st"><span>All settled</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-05" data-frame data-screen-label="05 Key decisions">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>05 Key decisions</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Three decisions</span> <span class="dim">that shaped the app.</span></h2>
+        <p class="lead">Each one swaps judgement for a clear next step.</p>
+        <div class="notes blk" data-ak-list="decision" data-ak-items=".nt" data-ak-id="cf-decisions">
+          <div class="nt"><span class="nt-n">Decision 1</span><div class="nt-t">Explain, don’t audit.</div><p class="nt-p">Red warnings made Arjun feel judged. Each insight says what changed and what to try, in one sentence.</p><div class="nt-x"><span class="mono">Not</span><s>Raw charts and alerts</s></div></div>
+          <div class="nt"><span class="nt-n">Decision 2</span><div class="nt-t">Check the goal before it starts.</div><p class="nt-p">When you set a goal, FinTrack checks if auto-save reaches it by the deadline. If not, it suggests a lower amount.</p><div class="nt-x"><span class="mono">Not</span><s>Goals that quietly fail</s></div></div>
+          <div class="nt"><span class="nt-n">Decision 3</span><div class="nt-t">Split by item, not equally.</div><p class="nt-p">Scan the receipt, tap a friend, tap their dishes. Everyone pays for what they had.</p><div class="nt-x"><span class="mono">Not</span><s>Split the total equally</s></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-06" data-frame data-screen-label="06 Screens">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>06 Screens</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Eight screens,</span> <span class="dim">from sign-in to settled.</span></h2>
+        <p class="lead">Sign in, the main tabs and the Split Bill Lens. Click any screen to see it full size.</p>
+        <div class="blk">
+          <div class="sc-h" data-ak-noedit><span class="mono" aria-hidden="true">#</span><span id="scK">Sign in</span><span class="sc-c"><b id="scN">01</b> / <span id="scT">08</span></span></div>
+          <div class="stage strip" id="stage" data-ak-list="screen" data-ak-items=".sl" data-ak-own data-ak-id="cf-screens" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Screens">
+            <button class="sl on" type="button" data-k="Sign in" aria-label="Open Sign in full size"><img src="media/ui-ux/fintrack-image-10.webp?v=2" alt="FinTrack · Sign in" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Home" aria-label="Open Home full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/fintrack-image-11.webp?v=2" alt="FinTrack · Home" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Spending" aria-label="Open Spending full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/fintrack-image-12.webp?v=2" alt="FinTrack · Spending" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Insights" aria-label="Open Insights full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/fintrack-image-13.webp?v=2" alt="FinTrack · Insights" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="My goals" aria-label="Open My goals full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/fintrack-image-14.webp?v=2" alt="FinTrack · My goals" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Scan the bill" aria-label="Open Scan the bill full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/fintrack-image-15.webp?v=2" alt="FinTrack · Scan the bill" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Split bill" aria-label="Open Split bill full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/fintrack-image-16.webp?v=2" alt="FinTrack · Split bill" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Who owes what" aria-label="Open Who owes what full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/fintrack-image-17.webp?v=2" alt="FinTrack · Who owes what" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="gb gb-p" id="scPrev" type="button" aria-label="Previous screen" data-ak-noedit>←</button>
+            <button class="gb gb-n" id="scNext" type="button" aria-label="Next screen" data-ak-noedit>→</button>
+            <button class="gb gb-x" id="scOpen" type="button" aria-label="View full size" title="View full size" data-ak-noedit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg></button>
+            <div class="dots" id="dots" data-ak-noedit></div>
+          </div>
+          <div class="caps" id="caps" data-ak-list="caption" data-ak-items=".cap" data-ak-axis="y" data-ak-own data-ak-id="cf-caps" aria-live="polite">
+            <div class="cap on"><div class="cap-t">Sign in your way.</div><div class="cap-d">Email, Touch ID, Google or Apple. Or skip it and get started.</div></div>
+            <div class="cap"><div class="cap-t">Your month at a glance.</div><div class="cap-d">Balance, this week’s spending and recent payments, with Add and Split bill one tap away.</div></div>
+            <div class="cap"><div class="cap-t">Where it went.</div><div class="cap-d">One ring, five categories, the biggest first.</div></div>
+            <div class="cap"><div class="cap-t">Patterns in plain words.</div><div class="cap-d">Food up 18%, a strong savings rate, a weekend splurge. Each with a detail view.</div></div>
+            <div class="cap"><div class="cap-t">Goals you can see moving.</div><div class="cap-d">Progress, target date and whether you’re on track.</div></div>
+            <div class="cap"><div class="cap-t">Point at the receipt.</div><div class="cap-d">Split Bill Lens reads every item and the service charge.</div></div>
+            <div class="cap"><div class="cap-t">Tap a friend, tap their items.</div><div class="cap-d">Shared items like the service charge split equally.</div></div>
+            <div class="cap"><div class="cap-t">Who owes what.</div><div class="cap-d">Paid or pending, with a reminder on UPI or WhatsApp.</div></div>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="sub"><span class="mono" aria-hidden="true">#</span><span>Web dashboard</span></div>
+          <img class="dash" src="media/ui-ux/fintrack-image-18.webp?v=2" alt="FinTrack web dashboard" loading="lazy" decoding="async">
+          <div class="caps"><div class="cap-t">The same money, on a bigger screen.</div><div class="cap-d">For the monthly review: balance, income, spend, savings rate, categories and goals on one page.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" data-frame data-screen-label="Before / after" style="display:none !important">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>07 Before / after</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Before and after,</span> <span class="dim">side by side.</span></h2>
+        <p class="lead">Drag the handle to see what changed from the old screen to the redesign.</p>
+        <div class="blk cmps" data-ak-list="comparison" data-ak-items=".cmp-w" data-ak-axis="y" data-ak-own data-ak-id="cf-compare">
+          <figure class="cmp-w">
+            <div class="cmp" data-cmp data-start="50">
+              <img class="cmp-a" src="media/site/compare-after.svg" alt="FinTrack · After" loading="lazy" decoding="async" draggable="false">
+              <img class="cmp-b" src="media/site/compare-before.svg" alt="FinTrack · Before" loading="lazy" decoding="async" draggable="false">
+              <span class="cmp-t" data-side="b">Before</span><span class="cmp-t" data-side="a">After</span>
+            </div>
+            <figcaption class="cmp-c">What changed, in one line.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-07" data-frame data-screen-label="07 Trade-offs">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>07 Trade-offs</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>What I chose,</span> <span class="dim">and what it cost.</span></h2>
+        <p class="lead">A solo project. Every gain gave something up.</p>
+        <div class="tt blk">
+          <div class="tt-h"><span><i class="dt dt-g" aria-hidden="true"></i><span>Prioritised</span></span><span><i class="dt dt-r" aria-hidden="true"></i><span>Compromised</span></span><span><span>Why</span></span></div>
+          <div data-ak-list="trade-off" data-ak-items=".tr" data-ak-axis="y" data-ak-id="cf-trades">
+            <div class="tr"><div class="tg-g"><span class="ic ic-g" aria-hidden="true">✓</span><span>Insights in plain words</span></div><div class="tg-c"><span class="ic ic-c" aria-hidden="true">−</span><span>Less raw data up front</span></div><div class="tg-w">Arjun wanted to know what changed, not read a table. The full breakdown is one tap away.</div></div>
+            <div class="tr"><div class="tg-g"><span class="ic ic-g" aria-hidden="true">✓</span><span>Get started without an account</span></div><div class="tg-c"><span class="ic ic-c" aria-hidden="true">−</span><span>Less to personalise at first</span></div><div class="tg-w">A sign-up wall loses people before they see any value. Linking banks can come later.</div></div>
+            <div class="tr"><div class="tg-g"><span class="ic ic-g" aria-hidden="true">✓</span><span>A web dashboard next to the app</span></div><div class="tg-c"><span class="ic ic-c" aria-hidden="true">−</span><span>Two layouts to design and keep in sync</span></div><div class="tg-w">Adding a spend happens on the phone. The monthly review happens at a desk.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-08" data-frame data-screen-label="08 Impact">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>08 Impact</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <span class="status"><i class="dt dt-a" aria-hidden="true"></i><span>Concept · Figma prototype</span></span>
+        <h2 class="h2"><span>Not shipped yet.</span> <span class="dim">Here’s what it covers.</span></h2>
+        <p class="lead">A complete concept, from persona to prototype, on phone and web.</p>
+        <div class="g g-3 blk" data-ak-list="metric" data-ak-items=".mt" data-ak-id="cf-metrics">
+          <div class="mt"><div class="mt-k">Screens</div><div class="mt-v">16</div><div class="mt-l">High-fidelity screens</div></div>
+          <div class="mt"><div class="mt-k">Flows</div><div class="mt-v">3</div><div class="mt-l">Add an expense, set a goal, split a bill</div></div>
+          <div class="mt"><div class="mt-k">Platforms</div><div class="mt-v">2</div><div class="mt-l">iOS app and web dashboard</div></div>
+        </div>
+        <div class="kl"><span class="kl-d" aria-hidden="true"></span><span class="kl-t">Key learnings</span><span class="kl-ln" aria-hidden="true"></span></div>
+        <div class="g g-3 lrn" data-ak-list="learning" data-ak-items=".ln" data-ak-id="cf-learnings">
+          <div class="ln"><span class="ln-pin" aria-hidden="true">01</span><div class="ln-b"><p class="ln-p">Tone is a feature. “Food up 18%” with a next step lands better than a red warning.</p></div></div>
+          <div class="ln"><span class="ln-pin" aria-hidden="true">02</span><div class="ln-b"><p class="ln-p">Colour can do the explaining. Once each colour meant one kind of money, labels got shorter.</p></div></div>
+          <div class="ln"><span class="ln-pin" aria-hidden="true">03</span><div class="ln-b"><div class="ln-nx">Next time</div><p class="ln-p">I’ll test Money Mood with real users before designing more of it. It’s the riskiest idea in the app.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="fr fx" data-frame data-screen-label="Free frame" style="display:none !important">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>09 Free frame</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <div class="fxb" data-fx data-ak-list="block" data-ak-items=".fxk" data-ak-axis="y" data-ak-own data-ak-id="cf-free">
+          <div class="fxk" data-fx-t="heading"><p class="fx-e">Free frame</p><h2 class="fx-h">Anything the other frames don’t cover.</h2></div>
+          <div class="fxk" data-fx-t="paragraph"><p class="fx-p">Add, move and style blocks however you like: text, pictures, video, prototypes. Switch the frame to Canvas to place them anywhere.</p></div>
+          <div class="fxk" data-fx-t="imagetext"><div class="fx-it"><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project detail" loading="lazy" decoding="async"></figure><div class="fx-itt"><p class="fx-e">Detail</p><h3 class="fx-h3">A picture with its story beside it.</h3><p class="fx-p">What to notice in the image, and why it matters.</p></div></div></div>
+          <div class="fxk" data-fx-t="quote"><blockquote class="fx-q"><p class="fx-qt">“A line from a user, a stakeholder or a test session.”</p><p class="fx-qa">Name · role</p></blockquote></div>
+          <div class="fxk" data-fx-t="bullets" data-fx-lib="1"><ul class="fx-ul" data-ak-list="point" data-ak-items="li" data-ak-axis="y"><li>A short point, one idea each.</li><li>Another point that backs up the story.</li><li>Keep each one to a line or two.</li></ul></div>
+          <div class="fxk" data-fx-t="image" data-fx-lib="1"><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project image" loading="lazy" decoding="async"><figcaption class="fx-cap">A caption for the image.</figcaption></figure></div>
+          <div class="fxk" data-fx-t="gallery" data-fx-lib="1"><div class="fx-gal" data-ak-list="image" data-ak-items="figure"><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project image" loading="lazy" decoding="async"><figcaption class="fx-cap">First picture</figcaption></figure><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project image" loading="lazy" decoding="async"><figcaption class="fx-cap">Second picture</figcaption></figure></div></div>
+          <div class="fxk" data-fx-t="video" data-fx-lib="1"><figure class="fx-fig"><video class="fx-vid" poster="media/site/case-template-web.svg" controls playsinline preload="none"></video><figcaption class="fx-cap">What the video shows.</figcaption></figure></div>
+          <div class="fxk" data-fx-t="compare" data-fx-lib="1"><figure class="cmp-w"><div class="cmp" data-cmp data-start="50"><img class="cmp-a" src="media/site/compare-after.svg" alt="After" loading="lazy" decoding="async" draggable="false"><img class="cmp-b" src="media/site/compare-before.svg" alt="Before" loading="lazy" decoding="async" draggable="false"><span class="cmp-t" data-side="b">Before</span><span class="cmp-t" data-side="a">After</span></div><figcaption class="cmp-c">What changed, in one line.</figcaption></figure></div>
+          <div class="fxk" data-fx-t="numbers" data-fx-lib="1"><div class="fx-nums" data-ak-list="number" data-ak-items=".fx-n"><div class="fx-n"><div class="fx-nv">+00%</div><div class="fx-nl">What moved, and why it matters</div></div><div class="fx-n"><div class="fx-nv">−00%</div><div class="fx-nl">What dropped that should have</div></div><div class="fx-n"><div class="fx-nv">0×</div><div class="fx-nl">What grew, and over what time</div></div></div></div>
+          <div class="fxk" data-fx-t="screens" data-fx-lib="1"><div class="stage strip" data-ak-list="screen" data-ak-items=".sl" data-ak-own tabindex="0" role="region" aria-roledescription="carousel" aria-label="Screens"><button class="sl on" type="button" data-k="Screen one"><img src="media/site/case-template-screen.svg" alt="Screen one" loading="lazy" decoding="async" draggable="false"></button><button class="sl" type="button" data-k="Screen two" tabindex="-1" aria-hidden="true"><img src="media/site/case-template-screen.svg" alt="Screen two" loading="lazy" decoding="async" draggable="false"></button><button class="sl" type="button" data-k="Screen three" tabindex="-1" aria-hidden="true"><img src="media/site/case-template-screen.svg" alt="Screen three" loading="lazy" decoding="async" draggable="false"></button><button class="gb gb-p" type="button" aria-label="Previous screen" data-ak-noedit>←</button><button class="gb gb-n" type="button" aria-label="Next screen" data-ak-noedit>→</button><button class="gb gb-x" type="button" aria-label="View full size" title="View full size" data-ak-noedit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg></button><div class="dots" data-ak-noedit></div></div><div class="caps" data-ak-list="caption" data-ak-items=".cap" data-ak-axis="y" data-ak-own aria-live="polite"><div class="cap on"><div class="cap-t">The first screen, in a line.</div><div class="cap-d">What it shows and what people can do here.</div></div><div class="cap"><div class="cap-t">The next step, in a line.</div><div class="cap-d">What changes and why it matters.</div></div><div class="cap"><div class="cap-t">Where it ends.</div><div class="cap-d">What confirms success and what comes next.</div></div></div></div>
+          <div class="fxk" data-fx-t="embed" data-fx-lib="1"><div class="fx-emb"><iframe class="fx-if" src="about:blank" title="Embedded prototype" loading="lazy" allow="fullscreen; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="fx-emh">Paste a Figma, YouTube, Vimeo or Loom link in this block’s Style panel.</p></div></div>
+        </div>
+      </div>
+    </article>
+
+    <section class="end" data-screen-label="09 Full case study">
+      <div class="ex">
+        <div class="ex-h"><b>Export</b><span>FinTrack · full case study</span></div>
+        <div class="ex-b">
+          <div class="ex-t">
+            <p class="ex-q"><span>That’s the short version.</span> <span class="dim">The full story is on Behance.</span></p>
+            <p class="ex-p">Persona, How Might We, information architecture, user flows, wireframes, the design system and every screen.</p>
+          </div>
+          <div class="ex-a" data-ak-list="button" data-ak-items="a" data-ak-axis="y" data-ak-id="cf-buttons">
+            <a class="bo" href="https://www.figma.com/proto/E3EkAfMiaC9OAF9mAOCap1/FinTrack?node-id=54-2177&amp;page-id=54%3A1754&amp;scaling=contain&amp;content-scaling=fixed" target="_blank" rel="noopener">Try the prototype ↗</a>
+            <a class="bh bh-lg" href="https://www.behance.net/ajaygoud8" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6h4.5a3 3 0 0 1 0 6 3 3 0 0 1 0 6H3"></path><path d="M3 12h4.5"></path><path d="M14 13h7a3.5 3.5 0 0 0-7 0v2a3.5 3.5 0 0 0 6.64 1"></path><path d="M16 6h3"></path></svg>
+              <span>View on Behance ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="foot">
+        <a href="project-ui-ux.html">← All case studies</a>
+        <span>Ajay Katta · 2026</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="case-page.js?v=7"></script>
+<script src="theme-ripple.js?v=5"></script>
+</body>
+</html>
+

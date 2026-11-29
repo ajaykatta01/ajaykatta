@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('ak-theme');}catch(e){}d.dataset.theme=(t==='light'||t==='dark')?t:'dark';})();</script>
+<title>MotoCare — roadside repair app case study · Ajay Katta</title>
+<meta name="description" content="MotoCare, an iOS app by Ajay Katta that helps stranded drivers find a nearby mechanic, see a fixed price and track help to the roadside.">
+<meta name="author" content="Ajay Katta">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111318'/><text x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='29' font-weight='700' fill='%23FF6B5C' text-anchor='middle'>AK</text></svg>">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajay Katta">
+<meta property="og:title" content="MotoCare — roadside repair app case study · Ajay Katta">
+<meta property="og:description" content="Find a nearby mechanic, see the price up front and track help to the roadside.">
+<meta property="og:image" content="media/ui-ux/motocare-cover.webp?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MotoCare — roadside repair app case study · Ajay Katta">
+<meta name="twitter:description" content="Find a nearby mechanic, see the price up front and track help to the roadside.">
+<meta name="twitter:image" content="media/ui-ux/motocare-cover.webp?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/ui-ux/motocare-cover.webp?v=2" fetchpriority="high">
+<link rel="stylesheet" href="case.css?v=1">
+<style>
+:root{--k-acc:#306BD9; --k-acci:#7EA4FF; --k-stage:#0A0A0A; --k-ph1:#1A1A1A; --k-ph2:#222222; --k-sh:rgba(0,0,0,.28);}
+[data-theme="light"]{--k-acci:#2A5FC4; --k-stage:#F5F5F5; --k-ph1:#F3F3F3; --k-ph2:#E8E8E8; --k-sh:rgba(0,0,0,.12);}
+</style>
+<script src="site-content.js?v=68"></script>
+</head>
+<body>
+
+<header class="tb" id="top">
+  <div class="tb-in">
+    <a class="tb-ak" href="index.html" aria-label="Ajay Katta — home" data-ak-noedit>AK</a>
+    <a class="tb-lk tb-wide" href="project-ui-ux.html">Case studies</a>
+    <span class="tb-sl tb-wide" aria-hidden="true">/</span>
+    <span class="tb-nm">MotoCare</span>
+    <span class="tb-sl" aria-hidden="true">/</span>
+    <span id="crumb" data-ak-noedit>01 Overview</span>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light mode" data-ak-noedit><span class="lamp" aria-hidden="true"><span class="lamp-shade"></span><span class="lamp-rays"></span><span class="knob" id="knob">🌙</span><span class="lamp-chain"></span></span></button>
+    <a class="bh" href="https://www.behance.net/ajaygoud8" target="_blank" rel="noopener" aria-label="Full case study on Behance (opens in a new tab)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6h4.5a3 3 0 0 1 0 6 3 3 0 0 1 0 6H3"></path><path d="M3 12h4.5"></path><path d="M14 13h7a3.5 3.5 0 0 0-7 0v2a3.5 3.5 0 0 0 6.64 1"></path><path d="M16 6h3"></path></svg>
+      <span class="tb-wide">Full case study</span>
+    </a>
+  </div>
+  <div class="pg" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<div class="wrap">
+
+  <nav class="lyr" id="lyr" aria-label="Case study steps" data-ak-noedit>
+    <div class="lyr-hd">
+      <div class="rg"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle class="r0" cx="18" cy="18" r="16"></circle><circle class="r1" id="ring" cx="18" cy="18" r="16"></circle></svg><span id="pct">0%</span></div>
+      <div style="min-width:0">
+        <div class="lyr-nm">MotoCare</div>
+        <div id="lyrRead">0 of 8 steps</div>
+      </div>
+    </div>
+    <div class="lyr-l" id="lyrList"><span class="rl" aria-hidden="true"></span><span class="rl2" id="rail" aria-hidden="true"></span></div>
+    <div class="lyr-sep"></div>
+    <a class="lyr-a" id="lyrNext" href="#f-02"><span class="sm">Next</span><span class="gr" id="lyrNextT">Problem statement</span><span class="ar" aria-hidden="true">↓</span></a>
+    <a class="lyr-a bl" href="https://www.behance.net/ajaygoud8" target="_blank" rel="noopener"><span class="gr">Full case study</span><span aria-hidden="true">↗</span></a>
+  </nav>
+
+  <main class="cs" id="cs" data-ak-list="frame" data-ak-items=".fr" data-ak-axis="y" data-ak-own>
+
+    <section class="fr" id="f-01" data-frame data-screen-label="01 Overview">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>01 Overview</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <div class="ov">
+          <div class="ov-t">
+            <div class="chips" data-ak-list="tag" data-ak-items=".chip" data-ak-id="cm-tags"><span class="chip">iOS app</span><span class="chip">Roadside help</span><span class="chip">Booking</span></div>
+            <h1 class="h1">MotoCare</h1>
+            <p class="tag"><span>A mechanic in minutes,</span> <span class="dim">not a walk down the highway.</span></p>
+            <p class="lead">An iOS app that helps stranded drivers find a nearby mechanic, see the price up front and track help to the roadside.</p>
+          </div>
+          <div class="props">
+            <div class="props-h"><b>Properties</b><span>Project</span></div>
+            <div class="props-b" data-ak-list="property" data-ak-items=".pr" data-ak-axis="y" data-ak-id="cm-props">
+              <div class="pr"><span class="pk">Type</span><span class="pv">UX case study</span></div>
+              <div class="pr"><span class="pk">Role</span><span class="pv">Product designer, end to end</span></div>
+              <div class="pr"><span class="pk">Timeline</span><span class="pv">8 weeks · June 2026</span></div>
+              <div class="pr"><span class="pk">Platform</span><span class="pv">iOS</span></div>
+              <div class="pr" style="align-items:center"><span class="pk">Tools</span><span class="tools" data-ak-list="tool" data-ak-items=".tool"><span class="tool">Figma</span><span class="tool">Photoshop</span><span class="tool">Illustrator</span></span></div>
+            </div>
+            <div class="pr fill"><span class="pk">Fill</span><span class="sw"><i></i><span>#306BD9</span><span>100%</span></span></div>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="sub"><span class="mono" aria-hidden="true">#</span><span>Cover</span></div>
+          <img class="cover" src="media/ui-ux/motocare-cover.webp?v=2" alt="MotoCare cover" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-02" data-frame data-screen-label="02 Problem statement">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>02 Problem statement</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <div class="sel">
+          <span class="sel-t" aria-hidden="true">T&nbsp; Problem</span>
+          <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span>
+          <h2 class="h2"><span>Fixing a puncture is quick.</span> <span class="dim">Finding someone to fix it isn’t.</span></h2>
+        </div>
+        <p class="lead">On an unfamiliar road, drivers don’t know where the nearest shop is, how far it is or what it will cost. What my survey found:</p>
+        <div class="g g-5 blk" data-ak-list="point" data-ak-items=".pt" data-ak-id="cm-points">
+          <div class="pt"><div class="pt-n">01</div><div class="pt-v">Most</div><div class="pt-d">have had a puncture on the road.</div></div>
+          <div class="pt"><div class="pt-n">02</div><div class="pt-v">Many</div><div class="pt-d">have never fixed one themselves.</div></div>
+          <div class="pt"><div class="pt-n">03</div><div class="pt-v">Almost none</div><div class="pt-d">had found an app or site for it.</div></div>
+          <div class="pt"><div class="pt-n">04</div><div class="pt-v">Roadside</div><div class="pt-d">is where they want the repair done.</div></div>
+          <div class="pt"><div class="pt-n">05</div><div class="pt-v">Online</div><div class="pt-d">is how they’d book a fix.</div></div>
+        </div>
+        <div class="ask"><span class="ask-q">Who can fix this, right now?</span><span class="ask-n">The one question a stranded driver needs answered.</span></div>
+        <div class="note">
+          <span class="av" aria-hidden="true">AK</span>
+          <div class="note-b">
+            <div class="note-h"><b>Ajay Katta</b><span>Research note</span></div>
+            <p class="note-p">The demand is there: 68% would book online. But only 16% had ever found an app that does it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-03" data-frame data-screen-label="03 Research">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>03 Research</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>One breakdown,</span> <span class="dim">two people to design for.</span></h2>
+        <p class="lead">I interviewed riders in Hyderabad, then built a persona for the mechanic on the other end of the booking.</p>
+        <div class="rs blk">
+          <div>
+            <div class="sub"><span class="mono" aria-hidden="true">#</span><span>Interviews · riders</span></div>
+            <div class="qs" data-ak-list="quote" data-ak-items=".note" data-ak-axis="y" data-ak-id="cm-quotes">
+              <div class="note"><span class="av" aria-hidden="true">S</span><div class="note-b"><div class="note-h"><b>Sampath, 28</b><span>3D artist · Hyderabad</span></div><p class="note-p">“On highways I couldn’t find a shop. I walked to one without knowing how far it was.”</p></div></div>
+              <div class="note"><span class="av" aria-hidden="true">P</span><div class="note-b"><div class="note-h"><b>Prashanth, 22</b><span>Animation student · Hyderabad</span></div><p class="note-p">“It’s hard to find a shop when you’re travelling somewhere new.”</p></div></div>
+            </div>
+          </div>
+          <div class="pc">
+            <span class="core-l"><span class="dia" aria-hidden="true"></span><span>Persona · Mechanic</span></span>
+            <div class="pc-hd"><span class="pc-av" aria-hidden="true">U</span><div><div class="pc-n">Umer, 23</div><div class="pc-m">Runs Umer Automobile · Hyderabad</div></div></div>
+            <div class="pc-l">Needs</div>
+            <div class="pc-ul" data-ak-list="need" data-ak-items=".pc-li" data-ak-axis="y" data-ak-id="cm-needs"><div class="pc-li">Understand the problem before he arrives</div><div class="pc-li">A fair price for every job</div><div class="pc-li">Find customers online</div></div>
+            <div class="pc-l">Pain points</div>
+            <div class="pc-ul" data-ak-list="pain point" data-ak-items=".pc-li" data-ak-axis="y" data-ak-id="cm-pains"><div class="pc-li pn">Bargaining with customers</div><div class="pc-li pn">Difficult customer behaviour</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-04" data-frame data-screen-label="04 Solution">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>04 Solution</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Find, book and track</span> <span class="dim">a mechanic in one flow.</span></h2>
+        <p class="lead">MotoCare starts from the problem, not a map. Pick the service, see a fixed price and watch help arrive.</p>
+        <div class="core">
+          <span class="core-l"><span class="dia" aria-hidden="true"></span><span>Core features</span></span>
+          <div class="g g-3" data-ak-list="feature" data-ak-items=".ft" data-ak-id="cm-features">
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Find</span></div><div class="ft-t">Nearby shops, closest first.</div><p class="ft-p">Each shop shows distance, rating and whether it’s open now.</p></div>
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Book</span></div><div class="ft-t">The price before you book.</div><p class="ft-p">Tube ₹150, tubeless ₹200. Pay by UPI, card or on service.</p></div>
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Track</span></div><div class="ft-t">Watch help arrive.</div><p class="ft-p">Mechanic location, arrival time and an OTP when they reach you.</p></div>
+          </div>
+        </div>
+        <div class="flow-b">
+          <div class="flow-l">Core flow</div>
+          <div class="flow" data-ak-list="step" data-ak-items=".st" data-ak-id="cm-flow">
+            <div class="st"><span>Pick a service</span></div>
+            <div class="st"><span>Choose vehicle</span></div>
+            <div class="st"><span>Nearby shops</span></div>
+            <div class="st"><span>Price + pay</span></div>
+            <div class="st"><span>Track · OTP · Rate</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-05" data-frame data-screen-label="05 Key decisions">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>05 Key decisions</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Three decisions</span> <span class="dim">that shaped the app.</span></h2>
+        <p class="lead">Each one cuts a step for someone stuck at the roadside.</p>
+        <div class="notes blk" data-ak-list="decision" data-ak-items=".nt" data-ak-id="cm-decisions">
+          <div class="nt"><span class="nt-n">Decision 1</span><div class="nt-t">Start from the problem, not a map.</div><p class="nt-p">A stranded driver knows what broke, not which shop to call. Home opens on Puncture, Repair and Servicing.</p><div class="nt-x"><span class="mono">Not</span><s>A map of every garage</s></div></div>
+          <div class="nt"><span class="nt-n">Decision 2</span><div class="nt-t">Show the price before booking.</div><p class="nt-p">Drivers fear being overcharged. The mechanic’s biggest pain is bargaining. A fixed price solves both.</p><div class="nt-x"><span class="mono">Not</span><s>Quote on arrival</s></div></div>
+          <div class="nt"><span class="nt-n">Decision 3</span><div class="nt-t">Confirm the mechanic with an OTP.</div><p class="nt-p">At the roadside you need to know it’s the right person. The code starts the job, a rating ends it.</p><div class="nt-x"><span class="mono">Not</span><s>Trust on sight</s></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-06" data-frame data-screen-label="06 Screens">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>06 Screens</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Five screens,</span> <span class="dim">one rescue.</span></h2>
+        <p class="lead">From the home screen to payment. Click any screen to see it full size.</p>
+        <div class="blk">
+          <div class="sc-h" data-ak-noedit><span class="mono" aria-hidden="true">#</span><span id="scK">Home</span><span class="sc-c"><b id="scN">01</b> / <span id="scT">05</span></span></div>
+          <div class="stage strip" id="stage" data-ak-list="screen" data-ak-items=".sl" data-ak-own data-ak-id="cm-screens" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Screens">
+            <button class="sl on" type="button" data-k="Home" aria-label="Open Home full size"><img src="media/ui-ux/motocare-image-10.webp?v=2" alt="MotoCare · Home" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Vehicle type" aria-label="Open Vehicle type full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/motocare-image-11.webp?v=2" alt="MotoCare · Vehicle type" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Nearby shops" aria-label="Open Nearby shops full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/motocare-image-12.webp?v=2" alt="MotoCare · Nearby shops" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Mechanic details" aria-label="Open Mechanic details full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/motocare-image-13.webp?v=2" alt="MotoCare · Mechanic details" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Payment" aria-label="Open Payment full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/motocare-image-14.webp?v=2" alt="MotoCare · Payment" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="gb gb-p" id="scPrev" type="button" aria-label="Previous screen" data-ak-noedit>←</button>
+            <button class="gb gb-n" id="scNext" type="button" aria-label="Next screen" data-ak-noedit>→</button>
+            <button class="gb gb-x" id="scOpen" type="button" aria-label="View full size" title="View full size" data-ak-noedit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg></button>
+            <div class="dots" id="dots" data-ak-noedit></div>
+          </div>
+          <div class="caps" id="caps" data-ak-list="caption" data-ak-items=".cap" data-ak-axis="y" data-ak-own data-ak-id="cm-caps" aria-live="polite">
+            <div class="cap on"><div class="cap-t">Start from the problem.</div><div class="cap-d">Puncture, repair or servicing, with the last booking one tap away.</div></div>
+            <div class="cap"><div class="cap-t">Pick what you ride.</div><div class="cap-d">Bike, auto, car or bus. Four big tiles, easy to hit at the roadside.</div></div>
+            <div class="cap"><div class="cap-t">Nearby shops, closest first.</div><div class="cap-d">Distance, rating and open or closed on every row.</div></div>
+            <div class="cap"><div class="cap-t">The price before you book.</div><div class="cap-d">Tube ₹150 or tubeless ₹200, with card offers below.</div></div>
+            <div class="cap"><div class="cap-t">Pay the way you can.</div><div class="cap-d">UPI, card, or pay the mechanic when the job is done.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" data-frame data-screen-label="Before / after" style="display:none !important">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>07 Before / after</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Before and after,</span> <span class="dim">side by side.</span></h2>
+        <p class="lead">Drag the handle to see what changed from the old screen to the redesign.</p>
+        <div class="blk cmps" data-ak-list="comparison" data-ak-items=".cmp-w" data-ak-axis="y" data-ak-own data-ak-id="cm-compare">
+          <figure class="cmp-w">
+            <div class="cmp" data-cmp data-start="50">
+              <img class="cmp-a" src="media/site/compare-after.svg" alt="MotoCare · After" loading="lazy" decoding="async" draggable="false">
+              <img class="cmp-b" src="media/site/compare-before.svg" alt="MotoCare · Before" loading="lazy" decoding="async" draggable="false">
+              <span class="cmp-t" data-side="b">Before</span><span class="cmp-t" data-side="a">After</span>
+            </div>
+            <figcaption class="cmp-c">What changed, in one line.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-07" data-frame data-screen-label="07 Trade-offs">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>07 Trade-offs</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>What I chose,</span> <span class="dim">and what it cost.</span></h2>
+        <p class="lead">8 weeks, solo. Every gain gave something up.</p>
+        <div class="tt blk">
+          <div class="tt-h"><span><i class="dt dt-g" aria-hidden="true"></i><span>Prioritised</span></span><span><i class="dt dt-r" aria-hidden="true"></i><span>Compromised</span></span><span><span>Why</span></span></div>
+          <div data-ak-list="trade-off" data-ak-items=".tr" data-ak-axis="y" data-ak-id="cm-trades">
+            <div class="tr"><div class="tg-g"><span class="ic ic-g" aria-hidden="true">✓</span><span>A fixed price per service</span></div><div class="tg-c"><span class="ic ic-c" aria-hidden="true">−</span><span>Less room for a custom quote</span></div><div class="tg-w">Bargaining was the mechanic’s top pain. Bigger repairs can get a quote step later.</div></div>
+            <div class="tr"><div class="tg-g"><span class="ic ic-g" aria-hidden="true">✓</span><span>Three services on the home screen</span></div><div class="tg-c"><span class="ic ic-c" aria-hidden="true">−</span><span>Rarer jobs need a search</span></div><div class="tg-w">Punctures are the common case: 81% have had one. Search covers the rest.</div></div>
+            <div class="tr"><div class="tg-g"><span class="ic ic-g" aria-hidden="true">✓</span><span>Pay on service as an option</span></div><div class="tg-c"><span class="ic ic-c" aria-hidden="true">−</span><span>No payment guarantee for the shop</span></div><div class="tg-w">A stranded driver may have no card or signal. The OTP still confirms the job.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-08" data-frame data-screen-label="08 Impact">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>08 Impact</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <span class="status"><i class="dt dt-a" aria-hidden="true"></i><span>Concept · Figma prototype</span></span>
+        <h2 class="h2"><span>Not shipped yet.</span> <span class="dim">Here’s the case for it.</span></h2>
+        <p class="lead">The survey shows a clear gap between what drivers want and what exists today.</p>
+        <div class="g g-3 blk" data-ak-list="metric" data-ak-items=".mt" data-ak-id="cm-metrics">
+          <div class="mt"><div class="mt-k">Demand</div><div class="mt-v">68%</div><div class="mt-l">Would book a fix online</div></div>
+          <div class="mt"><div class="mt-k">Gap</div><div class="mt-v">16%</div><div class="mt-l">Had found an app for it</div></div>
+          <div class="mt"><div class="mt-k">Built</div><div class="mt-v">30+</div><div class="mt-l">Screens in the prototype</div></div>
+        </div>
+        <div class="kl"><span class="kl-d" aria-hidden="true"></span><span class="kl-t">Key learnings</span><span class="kl-ln" aria-hidden="true"></span></div>
+        <div class="g g-3 lrn" data-ak-list="learning" data-ak-items=".ln" data-ak-id="cm-learnings">
+          <div class="ln"><span class="ln-pin" aria-hidden="true">01</span><div class="ln-b"><p class="ln-p">Two users, one booking. A fixed price is what made both sides trust it.</p></div></div>
+          <div class="ln"><span class="ln-pin" aria-hidden="true">02</span><div class="ln-b"><p class="ln-p">At the roadside, fewer taps beat more choice. Three services and four big tiles kept the path short.</p></div></div>
+          <div class="ln"><span class="ln-pin" aria-hidden="true">03</span><div class="ln-b"><div class="ln-nx">Next time</div><p class="ln-p">I’ll test the flow outdoors, one-handed, with drivers on the road, not only at a desk.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="fr fx" data-frame data-screen-label="Free frame" style="display:none !important">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>09 Free frame</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <div class="fxb" data-fx data-ak-list="block" data-ak-items=".fxk" data-ak-axis="y" data-ak-own data-ak-id="cm-free">
+          <div class="fxk" data-fx-t="heading"><p class="fx-e">Free frame</p><h2 class="fx-h">Anything the other frames don’t cover.</h2></div>
+          <div class="fxk" data-fx-t="paragraph"><p class="fx-p">Add, move and style blocks however you like: text, pictures, video, prototypes. Switch the frame to Canvas to place them anywhere.</p></div>
+          <div class="fxk" data-fx-t="imagetext"><div class="fx-it"><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project detail" loading="lazy" decoding="async"></figure><div class="fx-itt"><p class="fx-e">Detail</p><h3 class="fx-h3">A picture with its story beside it.</h3><p class="fx-p">What to notice in the image, and why it matters.</p></div></div></div>
+          <div class="fxk" data-fx-t="quote"><blockquote class="fx-q"><p class="fx-qt">“A line from a user, a stakeholder or a test session.”</p><p class="fx-qa">Name · role</p></blockquote></div>
+          <div class="fxk" data-fx-t="bullets" data-fx-lib="1"><ul class="fx-ul" data-ak-list="point" data-ak-items="li" data-ak-axis="y"><li>A short point, one idea each.</li><li>Another point that backs up the story.</li><li>Keep each one to a line or two.</li></ul></div>
+          <div class="fxk" data-fx-t="image" data-fx-lib="1"><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project image" loading="lazy" decoding="async"><figcaption class="fx-cap">A caption for the image.</figcaption></figure></div>
+          <div class="fxk" data-fx-t="gallery" data-fx-lib="1"><div class="fx-gal" data-ak-list="image" data-ak-items="figure"><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project image" loading="lazy" decoding="async"><figcaption class="fx-cap">First picture</figcaption></figure><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project image" loading="lazy" decoding="async"><figcaption class="fx-cap">Second picture</figcaption></figure></div></div>
+          <div class="fxk" data-fx-t="video" data-fx-lib="1"><figure class="fx-fig"><video class="fx-vid" poster="media/site/case-template-web.svg" controls playsinline preload="none"></video><figcaption class="fx-cap">What the video shows.</figcaption></figure></div>
+          <div class="fxk" data-fx-t="compare" data-fx-lib="1"><figure class="cmp-w"><div class="cmp" data-cmp data-start="50"><img class="cmp-a" src="media/site/compare-after.svg" alt="After" loading="lazy" decoding="async" draggable="false"><img class="cmp-b" src="media/site/compare-before.svg" alt="Before" loading="lazy" decoding="async" draggable="false"><span class="cmp-t" data-side="b">Before</span><span class="cmp-t" data-side="a">After</span></div><figcaption class="cmp-c">What changed, in one line.</figcaption></figure></div>
+          <div class="fxk" data-fx-t="numbers" data-fx-lib="1"><div class="fx-nums" data-ak-list="number" data-ak-items=".fx-n"><div class="fx-n"><div class="fx-nv">+00%</div><div class="fx-nl">What moved, and why it matters</div></div><div class="fx-n"><div class="fx-nv">−00%</div><div class="fx-nl">What dropped that should have</div></div><div class="fx-n"><div class="fx-nv">0×</div><div class="fx-nl">What grew, and over what time</div></div></div></div>
+          <div class="fxk" data-fx-t="screens" data-fx-lib="1"><div class="stage strip" data-ak-list="screen" data-ak-items=".sl" data-ak-own tabindex="0" role="region" aria-roledescription="carousel" aria-label="Screens"><button class="sl on" type="button" data-k="Screen one"><img src="media/site/case-template-screen.svg" alt="Screen one" loading="lazy" decoding="async" draggable="false"></button><button class="sl" type="button" data-k="Screen two" tabindex="-1" aria-hidden="true"><img src="media/site/case-template-screen.svg" alt="Screen two" loading="lazy" decoding="async" draggable="false"></button><button class="sl" type="button" data-k="Screen three" tabindex="-1" aria-hidden="true"><img src="media/site/case-template-screen.svg" alt="Screen three" loading="lazy" decoding="async" draggable="false"></button><button class="gb gb-p" type="button" aria-label="Previous screen" data-ak-noedit>←</button><button class="gb gb-n" type="button" aria-label="Next screen" data-ak-noedit>→</button><button class="gb gb-x" type="button" aria-label="View full size" title="View full size" data-ak-noedit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg></button><div class="dots" data-ak-noedit></div></div><div class="caps" data-ak-list="caption" data-ak-items=".cap" data-ak-axis="y" data-ak-own aria-live="polite"><div class="cap on"><div class="cap-t">The first screen, in a line.</div><div class="cap-d">What it shows and what people can do here.</div></div><div class="cap"><div class="cap-t">The next step, in a line.</div><div class="cap-d">What changes and why it matters.</div></div><div class="cap"><div class="cap-t">Where it ends.</div><div class="cap-d">What confirms success and what comes next.</div></div></div></div>
+          <div class="fxk" data-fx-t="embed" data-fx-lib="1"><div class="fx-emb"><iframe class="fx-if" src="about:blank" title="Embedded prototype" loading="lazy" allow="fullscreen; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="fx-emh">Paste a Figma, YouTube, Vimeo or Loom link in this block’s Style panel.</p></div></div>
+        </div>
+      </div>
+    </article>
+
+    <section class="end" data-screen-label="09 Full case study">
+      <div class="ex">
+        <div class="ex-h"><b>Export</b><span>MotoCare · full case study</span></div>
+        <div class="ex-b">
+          <div class="ex-t">
+            <p class="ex-q"><span>That’s the short version.</span> <span class="dim">The full story is on Behance.</span></p>
+            <p class="ex-p">Interviews, survey, persona, empathy map, information architecture, user flows, wireframes and the design system.</p>
+          </div>
+          <div class="ex-a" data-ak-list="button" data-ak-items="a" data-ak-axis="y" data-ak-id="cm-buttons">
+            <a class="bo" href="https://www.figma.com/proto/Iav9P7Cvl56RLMZYEg0WQt/MotoCare?node-id=35-13163&amp;starting-point-node-id=35%3A13163&amp;page-id=7%3A1217&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Try the prototype ↗</a>
+            <a class="bh bh-lg" href="https://www.behance.net/ajaygoud8" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6h4.5a3 3 0 0 1 0 6 3 3 0 0 1 0 6H3"></path><path d="M3 12h4.5"></path><path d="M14 13h7a3.5 3.5 0 0 0-7 0v2a3.5 3.5 0 0 0 6.64 1"></path><path d="M16 6h3"></path></svg>
+              <span>View on Behance ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="foot">
+        <a href="project-ui-ux.html">← All case studies</a>
+        <span>Ajay Katta · 2026</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="case-page.js?v=7"></script>
+<script src="theme-ripple.js?v=5"></script>
+</body>
+</html>
+

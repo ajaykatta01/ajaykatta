@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('ak-theme');}catch(e){}t=(t==='light'||t==='dark')?t:'dark';d.dataset.theme=t;
+/* opened straight into a project (from the home rail): paint light + hide the cover wall from the first frame — no dark flash, no wall flash */
+if(/^#p=/.test(location.hash)){window.__akPrevTheme=t;d.dataset.theme='light';d.classList.add('ak-deep');}})();</script>
+<style>html.ak-deep .index-view,html.ak-deep .phead,html.ak-deep .phead ~ section{display:none!important}</style>
+<title>3D Designs — Ajay Katta</title>
+<meta name="description" content="3D design portfolio of Ajay Katta — hard-surface and product modeling, PBR texturing and photorealistic rendering for games, AR/VR and advertising.">
+<meta name="author" content="Ajay Katta">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111318'/><text x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='29' font-weight='700' fill='%23FF6B5C' text-anchor='middle'>AK</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ajay Katta">
+<meta property="og:title" content="3D Designs — Ajay Katta">
+<meta property="og:description" content="3D design portfolio of Ajay Katta — hard-surface and product modeling, PBR texturing and photorealistic rendering for games, AR/VR and advertising.">
+<meta property="og:image" content="media/home/profile-photo.webp?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D Designs — Ajay Katta">
+<meta name="twitter:description" content="3D design portfolio of Ajay Katta — hard-surface and product modeling, PBR texturing and photorealistic rendering for games, AR/VR and advertising.">
+<meta name="twitter:image" content="media/home/profile-photo.webp?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<!-- Covers start downloading with the HTML instead of waiting for admin.js + portfolio-data.json. -->
+<link rel="preload" as="image" href="media/3d/hashtag-cycle-cover.webp" fetchpriority="high">
+<link rel="preload" as="image" href="media/3d/clx-cabinet-cover.webp" fetchpriority="high">
+<link rel="preload" as="image" href="media/3d/cream-of-nature-shampoo-cover.webp" media="(min-width:621px)">
+<link rel="preload" as="image" href="media/3d/tommy-hilfiger-watch-cover.webp" media="(min-width:621px)">
+<link rel="preload" as="image" href="media/3d/baggalini-bag-cover.webp" media="(min-width:621px)">
+<link rel="preload" as="image" href="media/3d/loreal-shampoo-cover.webp" media="(min-width:621px)">
+<template id="__bundler_thumbnail" data-bg-color="#1C1A14">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#1C1A14"/>
+    <polygon points="600,250 740,340 740,500 600,590 460,500 460,340" fill="none" stroke="#5CCFE6" stroke-width="14"/>
+    <polygon points="600,250 740,340 600,430 460,340" fill="#5CCFE6"/>
+  </svg>
+</template>
+<style>
+:root{
+  --bg:#0A0A0A; --surface:#14171E; --line:#2A313D;
+  --text:#F4F6FA; --muted:#B2BAC7; --accent:#5CCFE6; --accent-2:#8FE0F0; --glow:color-mix(in srgb, #5CCFE6 40%, transparent);
+}
+[data-theme="light"]{
+  --bg:#FFFFFF; --surface:#FFFFFF; --line:#DDE1E8;
+  --text:#11141A; --muted:#49515F; --accent:#0E7490; --accent-2:#0C6478; --glow:color-mix(in srgb, #0E7490 24%, transparent);
+}
+/* theme toggle — pendant lamp + pull chain (lamp on = light mode); pull / swing / flicker in theme-ripple.js */
+.theme-toggle{--lamp-on:#F5B83D;width:22px;height:34px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer;position:relative;flex:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+.theme-toggle::after{content:'';position:absolute;left:-11px;right:-11px;top:50%;height:44px;transform:translateY(-50%)}
+.theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.theme-toggle .lamp{position:absolute;inset:0;transform-origin:50% -15px;pointer-events:none}
+.theme-toggle .lamp::before{content:'';position:absolute;left:50%;top:-15px;width:1px;height:17px;margin-left:-.5px;background:var(--muted);opacity:.7}
+.theme-toggle .lamp-shade{position:absolute;left:50%;top:2px;width:15px;height:7.5px;margin-left:-7.5px;border-radius:8px 8px 1.5px 1.5px;background:var(--text);z-index:2}
+.theme-toggle .knob{position:absolute;left:50%;top:7.5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;font-size:0;color:transparent;text-indent:-99px;overflow:hidden;background:color-mix(in srgb,var(--muted) 45%,var(--bg));transform:none;box-shadow:none;transition:background .3s,box-shadow .3s;z-index:1}
+[data-theme="light"] .theme-toggle .knob{transform:none;background:#FFD66B;box-shadow:0 0 4px 1px rgba(255,196,64,.75),0 0 11px 3px rgba(255,196,64,.3)}
+.theme-toggle .lamp-rays{position:absolute;left:50%;top:10.5px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:repeating-conic-gradient(from 31.5deg,var(--lamp-on) 0 9deg,transparent 9deg 36deg);-webkit-mask:radial-gradient(circle,transparent 0 6px,#000 6.4px 9.4px,transparent 9.8px);mask:radial-gradient(circle,transparent 0 6px,#000 6.4px 9.4px,transparent 9.8px);clip-path:inset(45% 0 0 0);opacity:0;transform:scale(.6);transition:opacity .3s,transform .45s cubic-bezier(.2,1.4,.4,1)}
+[data-theme="light"] .theme-toggle .lamp-rays{opacity:1;transform:scale(1)}
+.theme-toggle .lamp-chain{position:absolute;left:50%;top:14.5px;width:2px;height:12px;margin-left:-1px;background:radial-gradient(circle,var(--muted) .7px,transparent 1px) 0 0/2px 3px repeat-y;transition:transform .25s}
+.theme-toggle .lamp-chain::after{content:'';position:absolute;left:50%;top:100%;width:6px;height:6px;margin-left:-3px;box-sizing:border-box;border:1.2px solid var(--muted);border-radius:50%;transition:border-color .25s}
+.theme-toggle:hover .lamp-chain{transform:translateY(1.5px)}
+.theme-toggle:hover .lamp-chain::after,.theme-toggle:focus-visible .lamp-chain::after{border-color:var(--accent-ink,var(--accent))}
+@media (prefers-reduced-motion:reduce){.theme-toggle .knob,.theme-toggle .lamp-rays,.theme-toggle .lamp-chain{transition:none}}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-div{width:1px;height:22px;background:var(--line);flex:none}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden;min-height:100vh}
+::selection{background:var(--accent);color:#fff}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-2)}
+:where(a,button,input,select,textarea,[tabindex],summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.1}
+.mono{font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.container{max-width:1180px;margin:0 auto;padding:0 28px}
+/* minimal: solid background, no backdrop gradient */
+/* header */
+header{position:sticky;top:0;z-index:50;-webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%);background:color-mix(in srgb,var(--bg) 60%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);box-shadow:0 10px 28px -18px rgba(0,0,0,.5),inset 0 1px 0 color-mix(in srgb,#fff 9%,transparent);transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+header.nav-hidden{transform:translateY(-100%)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.back{display:inline-flex;align-items:center;gap:9px;color:var(--text);text-decoration:none;font-family:'Inter';font-weight:600;font-size:.92rem;transition:color .25s}
+.back .arr{transition:transform .3s}
+.back:hover{color:var(--accent)}
+.back:hover .arr{transform:translateX(-4px)}
+.home{display:inline-flex;align-items:center;gap:8px;font-family:'Inter';font-weight:600;font-size:.92rem;color:var(--text);text-decoration:none;transition:color .25s}
+.home .hicon{display:inline-flex;width:17px;height:17px;color:var(--accent);transition:transform .3s}
+.home:hover{color:var(--accent)}
+.home:hover .hicon{transform:translateY(-2px)}
+/* hero */
+.phead{padding:84px 0 54px;text-align:center}
+.phead h1{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.03em;margin:16px 0 18px}
+.phead p{color:var(--muted);max-width:560px;font-size:1.02rem;margin-left:auto;margin-right:auto}
+/* 3D "Studio Mosaic" theme tokens */
+:root{--d3-1:#5CCFE6;--d3-2:#3BA9C9;--d3-3:#8FE0F0;--d3-4:#B388FF}
+[data-theme="light"]{--d3-1:#0E7490;--d3-2:#0C6478;--d3-3:#0891B2;--d3-4:#6D28D9}
+
+/* view toggle (Canvas / Grid) */
+.view-bar{max-width:1180px;margin:0 auto 18px;display:flex;justify-content:flex-end}
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.seg-btn{display:inline-flex;align-items:center;gap:6px;font-family:'Inter';font-weight:600;font-size:.72rem;color:var(--muted);background:none;border:none;border-radius:8px;padding:5px 10px;cursor:pointer;transition:color .2s,background .2s}
+.seg-btn svg{width:12px;height:12px}
+.seg-btn:hover{color:var(--text)}
+.seg-btn.active{color:#04222b;background:var(--d3-1)}
+[data-theme="light"] .seg-btn.active{color:#fff;background:var(--d3-1)}
+
+/* ===== bento showcase — studio mosaic ===== */
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:154px;grid-auto-flow:dense;gap:16px;max-width:1180px;margin:0 auto;padding-bottom:120px}
+.ptile{grid-column:span 3;grid-row:span 2;position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid var(--line);border-radius:22px;background:var(--surface);
+  display:block;cursor:pointer;text-decoration:none;color:#EAF9FF;
+  animation:tileIn .6s cubic-bezier(.2,.7,.3,1) both;
+  transition:transform .45s cubic-bezier(.2,.7,.3,1),border-color .4s,box-shadow .4s}
+.ptile:nth-child(2){animation-delay:.05s}.ptile:nth-child(3){animation-delay:.1s}.ptile:nth-child(4){animation-delay:.15s}
+.ptile:nth-child(5){animation-delay:.2s}.ptile:nth-child(6){animation-delay:.25s}.ptile:nth-child(n+7){animation-delay:.3s}
+@keyframes tileIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.ptile-s{grid-column:span 2;grid-row:span 2}
+.ptile-m{grid-column:span 3;grid-row:span 2}
+.ptile-l{grid-column:span 4;grid-row:span 2}
+.ptile-t{grid-column:span 2;grid-row:span 3}
+.ptile-w{grid-column:span 6;grid-row:span 2}
+.ptile-hero{grid-column:span 6;grid-row:span 3}
+/* Grid view (cover wall) = compact uniform cards, independent of the in-project view */
+.pgrid.view-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:auto;gap:18px}
+.pgrid.view-grid .ptile{grid-column:auto !important;grid-row:auto !important;aspect-ratio:4/3;animation:none}
+.pgrid.view-grid .ptile-empty{aspect-ratio:4/3}
+.pgrid.view-grid .ptile:not(.ptile-empty) .ptile-img{background-size:contain;background-color:var(--surface)}
+
+.ptile-img{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;
+  background-position:center;background-size:cover;background-repeat:no-repeat;z-index:0;
+  transition:transform .7s cubic-bezier(.2,.7,.3,1),filter .7s}
+.ptile:hover .ptile-img{transform:scale(1.07)}
+.ptile-empty .ptile-img{background-color:var(--surface);
+  background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--d3-1) 13%,transparent) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--d3-1) 13%,transparent) 0 1px,transparent 1px 28px)}
+.ptile-empty{border-style:dashed;border-color:color-mix(in srgb,var(--d3-1) 30%,var(--line))}
+.ptile.ptile-empty h3{color:var(--muted);text-shadow:none;font-size:1.02rem}
+.ptile-empty .ptile-tag{color:var(--muted);background:transparent;border:0;padding:0}
+.ptile::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,12,16,0) 26%,rgba(4,12,16,.52) 60%,rgba(4,12,16,.94) 100%)}
+.ptile:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--d3-1) 55%,var(--line));box-shadow:0 30px 66px -30px var(--glow),0 0 0 1px color-mix(in srgb,var(--d3-1) 28%,transparent)}
+.ph-label{position:absolute;top:14px;left:14px;z-index:3;font-family:'Inter';font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:#EAF9FF;
+  background:rgba(4,12,16,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:5px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.14)}
+.ptile-body{position:absolute;left:20px;right:74px;bottom:16px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.ptile-body h3{text-shadow:0 1px 2px rgba(0,0,0,.92),0 3px 20px rgba(0,0,0,.6)}
+.ptile-body .ptile-tag{text-shadow:0 1px 3px rgba(0,0,0,.92)}
+.ptile-tag{font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;font-size:.62rem;letter-spacing:.03em;text-transform:none;color:#DFF6FF;background:none;border:0;padding:0;margin:0;-webkit-backdrop-filter:none;backdrop-filter:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptile-tag::before{content:'';display:inline-block;width:.86em;height:.86em;margin-right:.44em;vertical-align:-.09em;background:var(--d3-1);filter:drop-shadow(0 1px 2px rgba(0,0,0,.65));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c0 6.627 5.373 12 12 12-6.627 0-12 5.373-12 12 0-6.627-5.373-12-12-12 6.627 0 12-5.373 12-12z' fill='%23000'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c0 6.627 5.373 12 12 12-6.627 0-12 5.373-12 12 0-6.627-5.373-12-12-12 6.627 0 12-5.373 12-12z' fill='%23000'/%3E%3C/svg%3E") center/contain no-repeat}
+.ptile-empty .ptile-tag::before{content:'';display:inline-block;width:.86em;height:.86em;margin-right:.44em;vertical-align:-.09em;background:var(--d3-1);filter:drop-shadow(0 1px 2px rgba(0,0,0,.65));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c0 6.627 5.373 12 12 12-6.627 0-12 5.373-12 12 0-6.627-5.373-12-12-12 6.627 0 12-5.373 12-12z' fill='%23000'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c0 6.627 5.373 12 12 12-6.627 0-12 5.373-12 12 0-6.627-5.373-12-12-12 6.627 0 12-5.373 12-12z' fill='%23000'/%3E%3C/svg%3E") center/contain no-repeat}
+.ptile h3{font-size:1.16rem;line-height:1.2;margin:0;color:#F2FCFF;text-shadow:0 2px 22px rgba(0,0,0,.55)}
+.ptile-body h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ptile-go{position:absolute;right:16px;bottom:16px;z-index:3;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:color-mix(in srgb,var(--d3-1) 26%,rgba(4,12,16,.5));-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 24px -10px rgba(0,0,0,.65);transition:background .25s,border-color .25s}
+.ptile:hover .ptile-go,.ptile:focus-visible .ptile-go{background:var(--d3-1);border-color:color-mix(in srgb,var(--d3-1) 55%,#fff)}
+.ptile-go .arr{position:relative;display:block;width:1em;height:1em;font-size:1.2rem;line-height:0;color:transparent;transition:transform .25s}
+.ptile-go .arr::before{content:"";position:absolute;top:50%;left:50%;width:.64em;height:1.7px;border-radius:2px;background:#fff;transform:translate(-50%,-50%)}
+.ptile-go .arr::after{content:"";position:absolute;top:50%;left:50%;width:.3em;height:.3em;border-top:1.7px solid #fff;border-right:1.7px solid #fff;transform:translate(-50%,-50%) translateX(.22em) rotate(45deg)}
+.ptile:hover .ptile-go .arr,.ptile:focus-visible .ptile-go .arr{transform:rotate(-45deg)}
+.ptile-empty .ptile-go{display:none}
+.ptile-empty .ptile-body{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;left:20px;right:20px;bottom:16px}
+/* reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.2,.7,.3,1) var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
+@media(max-width:900px){.pgrid{grid-auto-rows:136px}}
+@media(max-width:760px){
+  .container{padding:0 20px}
+  .phead{padding:60px 0 40px}
+}
+@media(max-width:620px){
+  .pgrid{grid-auto-rows:150px;gap:12px;padding-bottom:80px}
+  .ptile{grid-column:span 6 !important;grid-row:span 2}
+  .ptile-t{grid-row:span 3}
+  .ptile-hero{grid-column:span 6 !important;grid-row:span 3}
+  .ptile-empty{grid-row:span 1}
+  .pgrid.view-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .pgrid.view-grid .ptile{grid-column:auto !important;grid-row:auto !important}
+}
+@media(max-width:900px){
+  /* touch targets: header links + view toggle need ~44px of tappable height.
+     Runs to 900px so iPad portrait (768) is covered, not just phones. */
+  .back,.home{padding:11px 2px}
+  .seg{padding:4px}
+  .seg-btn{padding:10px 13px;font-size:.76rem}
+  .seg-btn svg{width:13px;height:13px}
+}
+@media(max-width:440px){
+  .back .bk-rest{display:none}
+  .nav-right{gap:12px}
+}
+[data-theme="light"] .ptile{box-shadow:0 16px 40px -22px rgba(17,20,26,.4)}
+[data-theme="light"] .ptile:hover{box-shadow:0 30px 66px -30px rgba(17,20,26,.4),0 0 0 1px color-mix(in srgb,var(--d3-1) 30%,transparent)}
+/* ===== mobile / tablet: distinct Canvas vs Grid, labels that fit inside the card ===== */
+@media(max-width:620px){
+  /* Canvas keeps a real bento rhythm on phones — features full-width, small cards paired */
+  .pgrid:not(.view-grid){grid-auto-rows:104px;gap:12px}
+  .pgrid:not(.view-grid) .ptile{grid-column:span 6 !important;grid-row:span 3 !important}
+  .pgrid:not(.view-grid) .ptile-s{grid-column:span 3 !important;grid-row:span 2 !important}
+  .pgrid:not(.view-grid) .ptile-t{grid-column:span 3 !important;grid-row:span 3 !important}
+  .pgrid:not(.view-grid) .ptile-hero{grid-row:span 4 !important}
+  .pgrid:not(.view-grid) .ptile-empty{grid-row:span 2 !important}
+  /* Grid = one wide column so the whole cover reads and the label has room */
+  .pgrid.view-grid{grid-template-columns:1fr;gap:14px}
+  .pgrid.view-grid .ptile-body{left:16px;right:70px;bottom:15px;gap:3px}
+  .pgrid.view-grid .ptile h3{font-size:1.06rem;line-height:1.25}
+  .pgrid.view-grid .ptile-tag{font-size:.69rem}
+  .pgrid.view-grid .ptile-go{width:42px;height:42px;right:15px;bottom:15px}
+  .pgrid.view-grid .ptile-go .arr{font-size:1.12rem}
+  .pgrid.view-grid .ptile-empty .ptile-body{left:16px;right:16px;bottom:15px}
+  /* Half-width canvas tiles: label above the arrow so neither gets squeezed */
+  .pgrid:not(.view-grid) .ptile-s .ptile-body,
+  .pgrid:not(.view-grid) .ptile-t .ptile-body{left:13px;right:13px;bottom:46px;gap:2px}
+  .pgrid:not(.view-grid) .ptile-s h3,
+  .pgrid:not(.view-grid) .ptile-t h3{font-size:.95rem;line-height:1.25}
+  .pgrid:not(.view-grid) .ptile-s .ptile-tag,
+  .pgrid:not(.view-grid) .ptile-t .ptile-tag{font-size:.64rem}
+  .pgrid:not(.view-grid) .ptile-s .ptile-go,
+  .pgrid:not(.view-grid) .ptile-t .ptile-go{width:34px;height:34px;right:12px;bottom:12px}
+  .pgrid:not(.view-grid) .ptile-s .ptile-go .arr,
+  .pgrid:not(.view-grid) .ptile-t .ptile-go .arr{font-size:.95rem}
+}
+/* Tablet grid: two columns, label scaled to the narrower card */
+@media(min-width:621px) and (max-width:900px){
+  .pgrid.view-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .pgrid.view-grid .ptile-body{left:16px;right:66px;bottom:14px;gap:2px}
+  .pgrid.view-grid .ptile h3{font-size:1rem;line-height:1.25}
+  .pgrid.view-grid .ptile-tag{font-size:.69rem}
+  .pgrid.view-grid .ptile-go{width:38px;height:38px;right:14px;bottom:14px}
+  .pgrid.view-grid .ptile-go .arr{font-size:1.02rem}
+  .pgrid.view-grid .ptile-empty .ptile-body{left:16px;right:16px;bottom:14px}
+}
+/* Tablet canvas: narrow tall/small tiles need the label above the arrow too. At 621-900px a
+   ~215px tile left only ~120px of label width, so longer titles were clipped mid-word. */
+/* Any touch device (iPad landscape at 1024 is still a finger) gets the same tap sizes. */
+@media (pointer:coarse){
+  .back,.home{padding:11px 2px}
+  .seg{padding:4px}
+  .seg-btn{padding:10px 13px}
+}
+/* 44px hit area on the Canvas/Grid switch — visual size unchanged */
+@media (max-width:900px),(pointer:coarse){
+  .seg-btn{position:relative}
+  .seg-btn::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+}
+/* legibility floor for card labels on phones/tablets (tags already ellipsis) */
+@media(max-width:620px){.ph-label{font-size:.66rem}}
+
+@media(min-width:621px) and (max-width:900px){
+  .pgrid:not(.view-grid) .ptile-s .ptile-body,
+  .pgrid:not(.view-grid) .ptile-t .ptile-body{left:16px;right:16px;bottom:52px;gap:3px}
+  .pgrid:not(.view-grid) .ptile-s h3,
+  .pgrid:not(.view-grid) .ptile-t h3{font-size:1rem;line-height:1.28}
+  .pgrid:not(.view-grid) .ptile-s .ptile-tag,
+  .pgrid:not(.view-grid) .ptile-t .ptile-tag{font-size:.66rem}
+  .pgrid:not(.view-grid) .ptile-s .ptile-go,
+  .pgrid:not(.view-grid) .ptile-t .ptile-go{width:38px;height:38px;right:14px;bottom:14px}
+}
+/* Grid view reads cover-first: lighter scrim than the bento canvas */
+@media(max-width:900px){
+  .pgrid.view-grid .ptile::after{background:linear-gradient(180deg,rgba(5,6,11,0) 34%,rgba(5,6,11,.48) 66%,rgba(5,6,11,.93) 100%)}
+}
+</style>
+<script src="site-content.js?v=68"></script>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="back" href="index.html#work"><span class="arr">&larr;</span> Back<span class="bk-rest"> to projects</span></a>
+    <div class="nav-right"><a class="home" href="index.html#top"><span class="hicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11.2 12 4l9 7.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.6V20h13V9.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span class="hm-lbl">Home</span></a><span class="nav-div" aria-hidden="true"></span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light mode" data-ak-noedit><span class="lamp" aria-hidden="true"><span class="lamp-shade"></span><span class="lamp-rays"></span><span class="knob" id="knob">🌙</span><span class="lamp-chain"></span></span></button></div>
+  </div>
+</header>
+
+<section class="container phead">
+  <span class="mono">3D · Real-time</span>
+  <h1>3D Designs</h1>
+  <p>Modeling, texturing and rendering — real-time 3D assets and product visuals.</p>
+</section>
+
+<section class="container">
+  <div class="view-bar">
+    <div class="seg" role="group" aria-label="Choose layout">
+      <button class="seg-btn" data-view="canvas" type="button" aria-pressed="true"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="8" height="14" rx="1.6"/><rect x="11" y="1" width="4" height="6" rx="1.6"/><rect x="11" y="9" width="4" height="6" rx="1.6"/></svg>Canvas</button>
+      <button class="seg-btn" data-view="grid" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.6"/></svg>Grid</button>
+    </div>
+  </div>
+  <div class="pgrid">
+    <!-- Tiles render here from portfolio-data.json via admin.js -->
+  </div>
+</section>
+
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* hide header on scroll down, reveal on scroll up */
+(function(){
+  const head=document.querySelector('header');
+  let last=window.scrollY||document.documentElement.scrollTop;
+  let ticking=false;
+  function update(){
+    const y=window.scrollY||document.documentElement.scrollTop;
+    if(document.body.classList.contains('ak-item-detail')){last=y;ticking=false;return;}
+    if(y>last && y>120){head.classList.add('nav-hidden');}
+    else{head.classList.remove('nav-hidden');}
+    last=y;
+    ticking=false;
+  }
+  addEventListener('scroll',()=>{
+    if(!ticking){requestAnimationFrame(update);ticking=true;}
+  },{passive:true});
+})();
+
+/* theme toggle (shared with portfolio via localStorage) */
+const root=document.documentElement, knob=document.getElementById('knob');
+(function(){ knob.textContent=root.dataset.theme==='light'?'☀️':'🌙'; })();
+/* smooth water-ripple theme reveal is wired by the shared theme-ripple.js */
+
+/* Canvas / Grid view toggle */
+(function(){
+  var pg=document.querySelector('.pgrid'); if(!pg) return;
+  /* Grid is the default on phones; Canvas everywhere else (session-only either way) */
+  var isPhone=window.matchMedia&&window.matchMedia('(max-width:620px)').matches;
+  var cur=isPhone?'grid':'canvas', btns=[].slice.call(document.querySelectorAll('.seg-btn'));
+  function apply(v){
+    v=(v==='grid')?'grid':'canvas';
+    pg.classList.remove('view-canvas','view-grid'); pg.classList.add('view-'+v);
+    btns.forEach(function(b){var on=b.dataset.view===v;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  }
+  apply(cur);
+  btns.forEach(function(b){b.addEventListener('click',function(){cur=(b.dataset.view==='grid')?'grid':'canvas';apply(cur);});});
+  document.addEventListener('ak-tiles-rendered',function(){apply(cur);});
+})();
+</script>
+<script>window.AK_ADMIN={page:'3d',noun:'project',gridSelector:'.pgrid',tileTag:'article'};</script>
+<script src="admin.js?v=106"></script>
+<script src="theme-ripple.js?v=5"></script>
+<script src="scroll-progress.js?v=2"></script>
+</body>
+</html>
