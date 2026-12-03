@@ -22,7 +22,7 @@
 
   var BASE = (document.baseURI || location.href).split("#")[0].split("?")[0].replace(/[^\/]*$/, "");
   var ROOT = "Ajaykatta_Website", REPO = ROOT + "/GitRepo";
-  var PAGES = ["index", "project-ui-ux", "project-gen-ai", "project-3d", "resume", "about", "404", "case-jobly", "case-motocare", "case-fintrack", "case-coinwave", "case-template"];
+  var PAGES = ["index", "project-ui-ux", "project-gen-ai", "project-3d", "resume", "about", "404", "case-jobly", "case-motocare", "case-fintrack", "case-coinwave", "case-astrahub", "case-template"];
   var BUILTIN = ["ui-ux", "gen-ai", "3d"];
   /* case pages made with Add → New case study (site-edit.js / case-admin.js) — { key: {base, live, …} } */
   function newPages() { try { var o = JSON.parse(localStorage.getItem("ak-new-pages") || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
@@ -326,7 +326,7 @@
      image), the new upload still takes the fixed name and the old bytes move to the next
      numbered file (<project>-image-<n>) — never <project>-cover-2. */
   var MODEL_RX = /^(glb|gltf|usdz|obj|fbx|stl)$/i;
-  var PSLUG = { "index": "home", "project-ui-ux": "ui-ux", "project-gen-ai": "gen-ai", "project-3d": "3d", "resume": "resume", "about": "about", "404": "404", "case-jobly": "case-jobly", "case-motocare": "case-motocare", "case-fintrack": "case-fintrack", "case-coinwave": "case-coinwave" };
+  var PSLUG = { "index": "home", "project-ui-ux": "ui-ux", "project-gen-ai": "gen-ai", "project-3d": "3d", "resume": "resume", "about": "about", "404": "404", "case-jobly": "case-jobly", "case-motocare": "case-motocare", "case-fintrack": "case-fintrack", "case-coinwave": "case-coinwave", "case-astrahub": "case-astrahub" };
   function verMap(objs, texts) {
     var v = {};
     function note(p, n) { n = +n; if (!(v[p] >= n)) v[p] = n; }

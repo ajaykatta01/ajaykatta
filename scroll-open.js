@@ -61,7 +61,7 @@
     groups().forEach(function(G){
       if(!G.el.isConnected) return;
       [].forEach.call(G.el.querySelectorAll(G.sel+'.is-open'),function(r){
-        if(r.classList.contains(G.act)) return;
+        if(r.classList.contains(G.act)||r.closest('[data-so-box]')) return; // rows inside an inner scroll panel never fold (it would jump the panel)
         var b=r.getBoundingClientRect(); if(b.bottom<=0||b.top>=vh) fold.push(r);
       });
     });

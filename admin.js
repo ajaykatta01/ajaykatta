@@ -771,14 +771,15 @@
       box-shadow:0 10px 28px -18px rgba(0,0,0,.5),inset 0 1px 0 color-mix(in srgb,#fff 9%,transparent);
       transition:transform .35s cubic-bezier(.2,.7,.3,1),opacity .35s}
     .ak-d-bar.ak-bar-hidden{transform:translateY(calc(-100% - 90px));opacity:0;pointer-events:none}
-    .ak-detail .ak-d-bar .view-bar.ak-bar-view{flex:0 0 auto;margin:0 0 0 auto;padding:0;max-width:none}
+    .ak-detail .ak-d-bar .view-bar.ak-bar-view{grid-column:3;justify-self:end;margin:0;padding:0;max-width:none}
     .ak-d-bar .ak-bar-view .seg{padding:3px;border-radius:10px}
     .ak-d-bar .ak-bar-view .seg-btn{font-size:.74rem;padding:5px 10px;gap:6px;border-radius:8px}
     .ak-d-bar .ak-bar-view .seg-btn svg{width:13px;height:13px}
     @media(max-width:640px){.ak-d-bar .ak-bar-view .seg-btn span{display:none}.ak-d-bar .ak-bar-view .seg-btn{padding:6px 8px}}
-    .ak-d-bar .inner{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;padding:8px 28px;max-width:1180px;margin:0 auto}
+    .ak-d-bar .inner{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);align-items:center;gap:14px;padding:8px 28px;max-width:1180px;margin:0 auto}
+    @media(max-width:760px){.ak-d-bar .inner{padding-left:20px;padding-right:20px}}
     .ak-d-bar .title{font-family:'Inter',sans-serif;font-weight:600;font-size:1rem;color:var(--text)}
-    .ak-d-bar .tabwrap{position:relative;display:flex;flex:1 1 auto;min-width:0;max-width:100%}
+    .ak-d-bar .tabwrap{grid-column:2;justify-self:center;position:relative;display:flex;min-width:0;max-width:100%}
     .ak-d-bar .tabbar{display:flex;gap:5px;padding:5px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--surface) 60%,transparent);max-width:100%;overflow-x:auto;scroll-behavior:smooth;cursor:grab;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 calc(22px*var(--l,0)),#000 calc(100% - 22px*var(--r,0)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 calc(22px*var(--l,0)),#000 calc(100% - 22px*var(--r,0)),transparent 100%)}
     .ak-d-bar .tabbar::-webkit-scrollbar{display:none}
     .ak-d-bar .tabbar.is-dragging{cursor:grabbing;scroll-behavior:auto}
@@ -792,8 +793,9 @@
     .ak-d-bar .tab{font-family:'Inter',sans-serif;font-weight:600;font-size:.88rem;color:var(--muted);padding:7px 16px;border-radius:99px;border:none;background:none;cursor:pointer;transition:.3s;white-space:nowrap}
     .ak-d-bar .tab:hover{color:var(--text)}
     .ak-d-bar .tab.active{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
-    .ak-d-bar .cs-back{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;font-family:'Inter',sans-serif;font-weight:600;font-size:.88rem;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 15px;cursor:pointer;transition:.25s;white-space:nowrap}
-    .ak-d-bar .cs-back:hover{border-color:var(--accent);color:var(--accent-ink,var(--accent))}
+    /* "← Back to projects" sits in column 1, right under the header's Home link (same text style) */
+    .ak-d-bar .cs-back{grid-column:1;justify-self:start;display:inline-flex;align-items:center;gap:9px;font-family:'Inter',sans-serif;font-weight:600;font-size:.92rem;color:var(--text);background:none;border:0;border-radius:6px;padding:0;cursor:pointer;transition:color .25s;white-space:nowrap}
+    .ak-d-bar .cs-back:hover{color:var(--accent)}
     .ak-d-bar .cs-back .arr{transition:transform .3s}
     .ak-d-bar .cs-back:hover .arr{transform:translateX(-4px)}
     /* ---- sticky-tab cover preview (hover to peek on desktop, press-and-hold on touch) ---- */
@@ -1024,8 +1026,8 @@
     .ak-fab{position:fixed;right:22px;bottom:22px;z-index:115}
     @media(max-width:860px){.ak-menu.from-bar{left:10px;right:10px;bottom:calc(90px + env(safe-area-inset-bottom));min-width:0;max-height:calc(100vh - 162px - env(safe-area-inset-bottom));max-height:calc(100dvh - 162px - env(safe-area-inset-bottom))}}
     @media(max-width:640px){.ak-menu{position:fixed;left:12px;right:12px;top:64px;min-width:0}
-      .ak-d-bar .inner{padding:8px 16px;gap:10px;flex-wrap:nowrap;justify-content:flex-start}
-      .ak-d-bar .cs-back{flex:0 0 auto;padding:7px 13px;font-size:.84rem}
+      .ak-d-bar .inner{padding:8px 20px;gap:10px}
+      .ak-d-bar .cs-back{font-size:.88rem}
       .ak-d-bar .title{display:none}
       .ak-d-bar .tabbar{flex:1 1 auto;min-width:0;justify-content:flex-start}
       .ak-item-actions{flex:0 0 auto}}
@@ -1033,23 +1035,22 @@
        24-31px tall on phones and tablets. Grow the padding (not the type) up to 900px. */
     @media(max-width:900px){
       .ak-d-bar .tab{padding:11px 16px}
-      .ak-d-bar .cs-back{padding:11px 14px}
+      .ak-d-bar .cs-back{padding:11px 2px}
       .ak-d-bar .tabnav{width:38px;height:38px}
       .ak-d-hero .view-bar .seg-btn,.ak-detail .view-bar .seg-btn,.ak-detail .ak-d-bar .ak-bar-view .seg-btn{padding:10px 12px}
     }
-    @media(max-width:640px){.ak-d-bar .cs-back{padding:11px 13px}
+    @media(max-width:640px){.ak-d-bar .cs-back{padding:11px 2px}
       /* phones: back = round arrow, layout switch = one button, so the project names get the row */
       /* .ak-detail prefix: must beat the later (pointer:coarse) padding rules */
-      .ak-detail .ak-d-bar .inner{padding:8px 12px;gap:8px}
-      .ak-detail .ak-d-bar .cs-back{box-sizing:border-box;width:44px;height:44px;padding:0;justify-content:center;border-radius:99px}
-      .ak-detail .ak-d-bar .cs-back .lbl{display:none}
+      .ak-detail .ak-d-bar .inner{padding:8px 20px;gap:8px}
+      .ak-detail .ak-d-bar .cs-back .bk-rest{display:none}
       .ak-detail .ak-d-bar .cs-back .arr{font-size:1.05rem}
       .ak-detail .ak-d-bar .view-bar.ak-bar-view .seg-btn:not(.active){display:none}
       .ak-detail .ak-d-bar .view-bar.ak-bar-view .seg-btn{padding:10px 11px}
-      .ak-detail .ak-d-bar .tab{padding:11px 13px}}
+      .ak-detail .ak-d-bar .tab{padding:11px 13px;max-width:min(168px,44vw);overflow:hidden;text-overflow:ellipsis}}
     @media (pointer:coarse){
       .ak-d-bar .tab{padding:11px 16px}
-      .ak-d-bar .cs-back{padding:11px 14px}
+      .ak-d-bar .cs-back{padding:11px 2px}
       .ak-d-bar .tabnav{width:38px;height:38px}
       .ak-d-hero .view-bar .seg-btn,.ak-detail .view-bar .seg-btn,.ak-detail .ak-d-bar .ak-bar-view .seg-btn{padding:10px 12px}
     }
@@ -1305,7 +1306,7 @@
   /* icons */
   var I = {
     lock: '<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>',
-    cog: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    cog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M6.38 18.91a6 6 0 0 1 11.24 0"/><circle cx="12" cy="11" r="4"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
     img: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="9.5" r="1.6" fill="currentColor"/><path d="M5 18l5-5 4 3 3-2 2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     pdf: '<svg viewBox="0 0 24 24" fill="none"><path d="M6 2h8l4 4v16H6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v4h4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
@@ -1536,6 +1537,12 @@
       if (isUnlocked()) window.AK_SITE.admin.logout(); else requestUnlock();
     });
     document.addEventListener("click", function (e) { if (menuEl.contains(e.target) || wrap.contains(e.target) || e.target.closest("[data-ak-trigger]")) return; closeMenu(); });
+    /* Esc closes the Add menu (and stops there — it used to fall through to site-edit, which ended Edit mode instead) */
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !menuEl.classList.contains("on") || e.defaultPrevented) return;
+      e.preventDefault(); e.stopPropagation(); closeMenu();
+      var t = document.querySelector(".aks-bar [data-ak-trigger]"); if (t && menuEl.classList.contains("from-bar")) try { t.focus({ preventScroll: true }); } catch (_) {}
+    }, true);
   }
   /* the content menu: "Add content" in the header (open project / case study) ·
      the admin bar's Add on the project grid (new project) */
@@ -2521,7 +2528,6 @@
         hb.setAttribute("data-ak-orig", hb.innerHTML);
         hb.setAttribute("data-ak-orig-href", hb.getAttribute("href") || "");
       }
-      hb.innerHTML = '<span class="arr">&larr;</span> Back';
       hb.setAttribute("href", "#");
       /* Back from an open project returns to the home page Projects section, on this category + card */
       hb.onclick = function (e) { e.preventDefault(); try { sessionStorage.setItem("ak-home-ret", JSON.stringify({ cat: CFG.page, id: it.id })); } catch (_) {} location.href = "index.html#work"; };
@@ -2765,7 +2771,7 @@
     strip.addEventListener("scroll", function () { if (_tp.touchActive) tpCancelPeek(); }, { passive: true });
     DATA.items.forEach(function (x) { // newest items first
       if (x.hidden && x.id !== it.id && !isUnlocked()) return;
-      var tb = h("button", { class: "tab" + (x.id === it.id ? " active" : ""), "data-ak-hid": x.hidden ? "" : null, onclick: function () { if (x.id !== it.id) openDetail(x.id); } }, [x.title || "Untitled"]);
+      var tb = h("button", { class: "tab" + (x.id === it.id ? " active" : ""), "aria-current": x.id === it.id ? "true" : null, "data-ak-hid": x.hidden ? "" : null, onclick: function () { if (x.id !== it.id) openDetail(x.id); } }, [x.title || "Untitled"]);
       if (x.id !== it.id) attachTabPreview(tb, { title: x.title, tag: x.tag, cover: x.cover });
       strip.appendChild(tb);
     });
@@ -2779,7 +2785,7 @@
     var nextBtn = h("button", { class: "tabnav next", "aria-label": "Scroll right", html: "\u203a" });
     var tabwrap = h("div", { class: "tabwrap" }, [strip, prevBtn, nextBtn]);
     var bar = h("div", { class: "ak-d-bar" }, [ h("div", { class: "inner" }, [
-      h("button", { class: "cs-back", onclick: closeDetail, "aria-label": "All " + plural, html: '<span class="arr" aria-hidden="true">&larr;</span><span class="lbl">All ' + plural + '</span>' }),
+      h("button", { class: "cs-back", type: "button", onclick: closeDetail, "aria-label": "Back to projects", html: '<span class="arr" aria-hidden="true">&larr;</span><span class="lbl">Back<span class="bk-rest"> to projects</span></span>' }),
       tabwrap
     ]) ]);
     bar.style.top = (hdrEl ? hdrEl.offsetHeight : 0) + "px";

@@ -50,27 +50,89 @@ a:hover{color:var(--k-bink)}
 .mono{font-family:var(--mono)}
 .dim{color:var(--k-dim)}
 
-/* toolbar */
+/* toolbar — the site's project-page nav (← Back to projects · Home | lamp, as on Gen AI / 3D) drawn in the Figma theme */
 .tb{position:sticky;top:0;z-index:30;background:var(--k-bar);border-bottom:1px solid var(--k-ln)}
-.tb-in{height:48px;padding:0 clamp(10px,2vw,16px);display:flex;align-items:center;gap:10px;font-size:13px}
-.tb-ak{width:32px;height:32px;border-radius:6px;background:var(--k-inv);color:var(--k-invi);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:-.02em;flex:none}
-.tb-ak:hover{color:var(--k-invi)}
-.tb-lk{height:32px;display:inline-flex;align-items:center;padding:0 8px;border-radius:6px;color:var(--k-mu);white-space:nowrap}
-.tb-lk:hover{background:var(--k-chip);color:var(--k-ink)}
-.tb-sl{color:var(--k-dim)}
-.tb-nm{font-weight:600;white-space:nowrap}
-#crumb{flex:1;min-width:0;color:var(--k-mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Home lines up with the left edge of the case canvas (main#cs): same maths as .wrap (max 1440, padding 4vw, Layers 224 + gap at ≥1180, cs max 1080 centred) */
+.tb{container-type:inline-size;--wp:clamp(12px,4vw,40px);--wl:0px}
+@media (min-width:1180px){.tb{--wl:calc(224px + clamp(24px,3vw,40px))}}
+.tb-in>.tb-home:first-child{margin-left:max(0px,calc(max(0px,(100cqw - 1440px) / 2) + var(--wp) + var(--wl) + max(0px,(min(100cqw,1440px) - 2 * var(--wp) - var(--wl) - 1080px) / 2) - clamp(6px,2vw,16px) - 10px))}
+.tb-in>.tb-r:last-child{margin-right:max(0px,calc(max(0px,(100cqw - 1440px) / 2) + var(--wp) + max(0px,(min(100cqw,1440px) - 2 * var(--wp) - var(--wl) - 1080px) / 2) - clamp(6px,2vw,16px) - 6px))}
+.tb-in{height:48px;padding:0 clamp(6px,2vw,16px);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+.tb-back,.tb-home{height:32px;display:inline-flex;align-items:center;gap:8px;padding:0 10px;border-radius:6px;color:var(--k-ink);font-weight:600;white-space:nowrap;transition:background .2s}
+.tb-back:hover,.tb-home:hover{background:var(--k-chip);color:var(--k-ink)}
+.tb-back .arr{display:inline-block;transition:transform .3s}
+.tb-back:hover .arr{transform:translateX(-3px)}
+.tb-home .hicon{display:inline-flex;width:16px;height:16px;color:var(--k-acci,var(--k-acc));transition:transform .3s}
+.tb-home .hicon svg{width:100%;height:100%}
+.tb-home:hover .hicon{transform:translateY(-2px)}
+.tb-r{display:flex;align-items:center;gap:4px}
+.tb-dv{width:1px;height:20px;background:var(--k-ln);flex:none;margin:0 8px}
 .tb .theme-toggle{margin:0 6px}
 .bh{flex:none;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:6px;background:var(--k-blue);color:#FFFFFF;font-weight:600;white-space:nowrap}
 .bh:hover{color:#FFFFFF;background:var(--k-blue2)}
 .bh svg{width:16px;height:16px;flex:none}
 .pg{height:2px;background:var(--k-ln2)}
 .pg i{display:block;height:2px;background:var(--k-blue);transform-origin:0 50%;transform:scaleX(0)}
-@media (max-width:639px){.tb-wide{display:none}}
+@media (max-width:440px){.tb-back .bk-rest{display:none}}
+@media (prefers-reduced-motion:reduce){.tb-back .arr,.tb-home .hicon{transition:none}}
+/* project tabs — 2nd toolbar row in the Figma theme (same behaviour as the Gen AI / 3D project bar: scroller, ‹ ›, edge fades,
+   wheel / drag, cover peek, hides with the header). nav.ak-cbar is baked empty inside header.tb; case-page.js fills it.
+   Tabs read like the Layers panel: node dot (current = blue with ring) + name, chip-grey hover, inverted-free Figma chips. */
+.tb{transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+.tb.nav-hidden{transform:translateY(-100%)}
+.ak-cbar{border-top:1px solid var(--k-ln2);background:var(--k-bar)}
+.ak-cbar:empty{display:none}
+.ak-cbar .inner{height:52px;display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(0,1fr);align-items:center;gap:10px;padding:0 clamp(6px,2vw,16px)}
+.ak-cbar .tabwrap{grid-column:2}
+/* Back sits under Home, on the left edge of the case canvas (same calc as .tb-home) */
+.ak-cbar .cs-back{grid-column:1;margin-left:max(0px,calc(max(0px,(100cqw - 1440px) / 2) + var(--wp) + var(--wl) + max(0px,(min(100cqw,1440px) - 2 * var(--wp) - var(--wl) - 1080px) / 2) - clamp(6px,2vw,16px) - 10px))}
+.ak-cbar .cs-back{justify-self:start;height:32px;display:inline-flex;align-items:center;gap:7px;padding:0 10px;border-radius:6px;font-size:13px;font-weight:600;color:var(--k-mu);white-space:nowrap;transition:background .2s,color .2s}
+.ak-cbar .cs-back:hover{background:var(--k-chip);color:var(--k-ink)}
+.ak-cbar .cs-back .arr{display:inline-block;transition:transform .3s}
+.ak-cbar .cs-back:hover .arr{transform:translateX(-3px)}
+.ak-cbar .tabwrap{position:relative;min-width:0;max-width:100%;display:flex;justify-self:center}
+.ak-cbar .tabbar{flex:1;min-width:0;display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;cursor:grab;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 calc(40px*var(--l,0)),#000 calc(100% - 40px*var(--r,0)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 calc(40px*var(--l,0)),#000 calc(100% - 40px*var(--r,0)),transparent 100%)}
+.ak-cbar .tabbar::-webkit-scrollbar{display:none}
+.ak-cbar .tabbar.is-dragging{cursor:grabbing;scroll-behavior:auto}
+.ak-cbar .tabbar.is-dragging .tab{pointer-events:none}
+.ak-cbar .tab{flex:none;position:relative;height:34px;display:inline-flex;align-items:center;gap:8px;padding:0 13px 0 10px;border:1px solid var(--k-ln);border-radius:8px;background:var(--k-fr);font-size:13px;font-weight:500;color:var(--k-mu);white-space:nowrap;-webkit-user-drag:none;transition:background-color .2s,color .2s,border-color .2s}
+.ak-cbar .tab:hover{background:var(--k-hov);border-color:var(--k-node);color:var(--k-ink)}
+.ak-cbar .tab.active{background:color-mix(in srgb,var(--k-blue) 10%,var(--k-fr));border-color:var(--k-blue);color:var(--k-ink);font-weight:600}
+.ak-cbar .tab .nd{flex:none;width:14px;height:14px;display:grid;place-items:center}
+.ak-cbar .tab .nd i{width:6px;height:6px;border-radius:50%;background:var(--k-node);transition:transform .4s cubic-bezier(.2,.7,.2,1),background-color .3s,box-shadow .4s}
+.ak-cbar .tab:hover .nd i{background:var(--k-mu)}
+.ak-cbar .tab.active .nd i{background:var(--k-blue);transform:scale(1.25);box-shadow:0 0 0 3.5px rgba(12,140,233,.22)}
+.ak-cbar .tabnav{position:absolute;top:50%;z-index:3;width:28px;height:28px;padding:0;border-radius:6px;border:1px solid var(--k-ln);background:var(--k-fr);color:var(--k-ink);font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(-50%);transition:opacity .2s,background-color .2s,transform .2s}
+.ak-cbar .tabnav.show{opacity:1;pointer-events:auto}
+.ak-cbar .tabnav.prev{left:0}
+.ak-cbar .tabnav.next{right:0}
+.ak-cbar .tabnav:hover{background:var(--k-chip)}
+.ak-cbar .tabnav.prev:hover{transform:translateY(-50%) translateX(-2px)}
+.ak-cbar .tabnav.next:hover{transform:translateY(-50%) translateX(2px)}
+.ak-cbar .tab:focus-visible,.ak-cbar .cs-back:focus-visible,.ak-cbar .tabnav:focus-visible{outline:2px solid var(--k-blue);outline-offset:-2px}
+.ak-tab-preview{position:fixed;z-index:130;pointer-events:none;width:248px;opacity:0;transform:translateY(-4px) scale(.98);transition:opacity .16s ease,transform .16s cubic-bezier(.2,.7,.3,1);will-change:opacity,transform;display:none}
+.ak-tab-preview.show{opacity:1;transform:none}
+.ak-tab-preview .ak-tp-arrow{position:absolute;top:-5px;width:10px;height:10px;transform:rotate(45deg);background:var(--k-fr);border-left:1px solid var(--k-ln);border-top:1px solid var(--k-ln);border-radius:2px 0 0 0}
+.ak-tab-preview .ak-tp-card{position:relative;padding:6px;border-radius:12px;border:1px solid var(--k-ln);background:var(--k-fr);box-shadow:0 18px 40px -18px var(--k-sh),0 2px 8px rgba(0,0,0,.08)}
+.ak-tab-preview .ak-tp-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:var(--k-ph1);outline:1px solid var(--k-ln2)}
+.ak-tab-preview .ak-tp-empty{display:grid;place-items:center;aspect-ratio:16/10;border-radius:8px;background:var(--k-ph1);font:11px var(--mono);color:var(--k-mu)}
+.ak-tab-preview .ak-tp-meta{display:flex;flex-direction:column;gap:3px;padding:9px 6px 5px}
+.ak-tab-preview .ak-tp-tag{font:11.5px var(--mono);color:var(--k-mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ak-tab-preview .ak-tp-title{font-weight:650;font-size:14px;line-height:1.25;letter-spacing:-.01em;color:var(--k-ink)}
+@media(max-width:640px){
+  .ak-tab-preview{width:196px}
+  .ak-cbar .cs-back .bk-rest{display:none}
+  .ak-cbar .inner{gap:6px}
+  .ak-cbar .tab{padding:0 11px 0 8px}}
+@media (pointer:coarse),(max-width:900px){
+  .ak-cbar .cs-back{position:relative}
+  .ak-cbar .tab::before,.ak-cbar .cs-back::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+  .ak-cbar .tabnav{width:36px;height:36px}}
+@media (prefers-reduced-motion:reduce){.tb,.lyr{transition:none}}
 
 /* layout + layers panel */
 .wrap{display:flex;align-items:flex-start;gap:clamp(24px,3vw,40px);max-width:1440px;margin:0 auto;padding:clamp(28px,4vw,48px) clamp(12px,4vw,40px) 0}
-.lyr{position:sticky;top:74px;flex:0 0 224px;background:var(--k-fr);border:1px solid var(--k-ln2);border-radius:14px;padding:14px 8px 8px;font-size:13px}
+.lyr{position:sticky;top:calc(var(--tbh,50px) + 24px);transition:top .35s cubic-bezier(.2,.7,.3,1);flex:0 0 224px;background:var(--k-fr);border:1px solid var(--k-ln2);border-radius:14px;padding:14px 8px 8px;font-size:13px}
 @media (max-width:1179px){.lyr{display:none}}
 .lyr-hd{display:flex;align-items:center;gap:12px;padding:0 8px 14px}
 .rg{position:relative;flex:none;width:36px;height:36px}
@@ -105,7 +167,7 @@ a:hover{color:var(--k-bink)}
 
 /* frames */
 .cs{flex:1;min-width:0;max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(36px,4vw,56px);container:cs/inline-size}
-.fr{scroll-margin-top:80px}
+.fr{scroll-margin-top:calc(var(--tbh,50px) + 30px)}
 .fl{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:12px;font-weight:500;color:var(--k-mu);transition:color .2s}
 .fb{position:relative;background:var(--k-fr);outline:1px solid var(--k-ln);padding:clamp(22px,4vw,48px)}
 [data-theme="light"] .fb{box-shadow:0 1px 3px rgba(0,0,0,.04)}
@@ -315,8 +377,8 @@ a:hover{color:var(--k-bink)}
   .tg-c,.tg-w{border-top:0;border-left:1px solid var(--k-ln)}
 }
 @media (pointer:coarse),(max-width:900px){
-  .tb-ak,.tb-lk,.bh,.foot a{position:relative}
-  .tb-ak::after,.tb-lk::after,.bh::after,.foot a::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+  .tb-back,.tb-home,.bh,.foot a{position:relative}
+  .tb-back::after,.tb-home::after,.bh::after,.foot a::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -509,3 +571,30 @@ a:hover{color:var(--k-bink)}
   .lb-a{top:auto;bottom:16px;transform:none}
   .lb-p{left:calc(50% - 60px)}.lb-nx{right:calc(50% - 60px)}
 }
+/* box sizes — case-box.js (admin) writes --bx-* vars into a box's style attribute; from a 561px-wide frame up. Phones keep the designed layout */
+@container cs (min-width:561px){
+  .fb [style*="--bx-w"]{width:var(--bx-w)!important;max-width:100%!important;flex:0 0 auto!important}
+  .fb [style*="--bx-h"]{min-height:var(--bx-h)!important}
+  .fb [style*="--bx-ml"]{margin-left:var(--bx-ml)!important}
+  .fb [style*="--bx-mr"]{margin-right:var(--bx-mr)!important}
+}
+@container cs (min-width:561px) and (max-width:899px){
+  .fb [style*="--bx-ct"]{grid-template-columns:repeat(var(--bx-ct),minmax(0,1fr))!important}
+  .fb [style*="--bx-ct"]>*{grid-column:auto!important}
+}
+@container cs (min-width:900px){
+  .fb [style*="--bx-cols"]{grid-template-columns:repeat(var(--bx-cols),minmax(0,1fr))!important}
+  .fb [style*="--bx-cols"]>*{grid-column:auto!important}
+}
+/* media added inside any box (admin case-box.js → drawn by case-page.js) */
+.ak-bxm{display:flex;flex-wrap:wrap;gap:12px;flex:1 1 100%;width:100%;min-width:0;grid-column:1/-1;align-items:flex-start}
+.ak-bxm[data-at="b"]{margin-top:clamp(14px,1.8vw,20px)}
+.ak-bxm[data-at="a"]{margin-bottom:clamp(14px,1.8vw,20px)}
+.ak-bxm-f{flex:0 1 calc(var(--w,100) * 1% - 12px * (1 - var(--w,100) / 100));max-width:100%;min-width:0;margin:0}
+.ak-bxm-f[data-al="c"]{margin-inline:auto}.ak-bxm-f[data-al="r"]{margin-left:auto}
+.ak-bxm-m{display:block;width:100%;height:auto;border-radius:var(--r,8px);overflow:hidden}
+video.ak-bxm-m{background:var(--k-ph1)}
+.ak-bxm-e{aspect-ratio:var(--ar,16/9);background:var(--k-ph1)}
+.ak-bxm-e iframe{display:block;width:100%;height:100%;border:0}
+.ak-bxm-c{margin-top:8px;font-size:13.5px;font-weight:500;font-style:normal;letter-spacing:0;line-height:1.45;color:inherit;opacity:.78;text-wrap:pretty}
+@container cs (max-width:560px){.ak-bxm-f{flex-basis:100%!important;margin-inline:0!important}}

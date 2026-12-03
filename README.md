@@ -29,6 +29,7 @@ GitHub and Vercel serves it as-is.
 | `svg-embed.js`, `anim-webp.js` | Upload helpers (SVG fonts, animated GIF → WebP), admin only |
 | `gif-mp4.js`, `mp4-muxer.js` | About · Interests: GIF upload → MP4 clip (asks first; Keep original GIF is offered), admin only. `mp4-muxer.js` = mp4-muxer 5.1.3, MIT |
 | `theme-ripple.js` | Shared light/dark toggle transition |
+| `resume-viewer.js` | Home + About Resume button: full PDF viewer on computers, Open in new tab / Download sheet on phones + tablets; admin Replace / Use published |
 | `scroll-open.js` | Phones/tablets: the case-study row at mid-screen takes the hover look while scrolling |
 | `scroll-progress.js` | Reading-progress bar inside an opened project |
 | `vercel.json` | `/resume`-style URLs, cache headers (scripts cached for a year — every page loads them with `?v=`, so bump it on any change) |

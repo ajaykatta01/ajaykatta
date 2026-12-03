@@ -35,9 +35,9 @@
   var BAKED = "fc3bc90afab65978286ab14b40b51bbe5b8ab2d3208e6a440c7844babcf89892";
   var FLAG = "ak-site-edits";
   var MAXV = 10;
-  var PKG_SRC = "site-package.js?v=30", CA_SRC = "case-admin.js?v=9";
-  var PAGES = ["index", "project-ui-ux", "project-gen-ai", "project-3d", "resume", "about", "404", "case-jobly", "case-motocare", "case-fintrack", "case-coinwave", "case-template"];
-  var PAGELABEL = { "index": "Home", "project-ui-ux": "UI / UX", "project-gen-ai": "Gen AI", "project-3d": "3D", "resume": "Résumé", "about": "About", "404": "404", "case-jobly": "Jobly case study", "case-motocare": "MotoCare case study", "case-fintrack": "FinTrack case study", "case-coinwave": "CoinWave case study", "case-template": "Case study template" };
+  var PKG_SRC = "site-package.js?v=31", CA_SRC = "case-admin.js?v=12";
+  var PAGES = ["index", "project-ui-ux", "project-gen-ai", "project-3d", "resume", "about", "404", "case-jobly", "case-motocare", "case-fintrack", "case-coinwave", "case-astrahub", "case-template"];
+  var PAGELABEL = { "index": "Home", "project-ui-ux": "UI / UX", "project-gen-ai": "Gen AI", "project-3d": "3D", "resume": "Résumé", "about": "About", "404": "404", "case-jobly": "Jobly case study", "case-motocare": "MotoCare case study", "case-fintrack": "FinTrack case study", "case-coinwave": "CoinWave case study", "case-astrahub": "Astrahub case study", "case-template": "Case study template" };
   (function () {
     var np = newPages();
     Object.keys(np).forEach(function (k) { if (!/^case-[a-z0-9-]+$/.test(k)) return; if (PAGES.indexOf(k) < 0) PAGES.push(k); if (!PAGELABEL[k]) PAGELABEL[k] = (np[k].title || k) + " case study"; });
@@ -366,7 +366,8 @@
   /* sections hidden by an earlier publish stay visible (and marked) for the admin */
   function detectBaked() {
     var found = [];
-    sectionEls().forEach(function (el) {
+    /* + boxes inside case-page frames removed with case-box.js (they aren't list items) */
+    sectionEls().concat([].slice.call(document.querySelectorAll("main#cs .fb [style*='none']"))).forEach(function (el) {
       if (el.style.getPropertyValue("display") === "none" && el.style.getPropertyPriority("display") === "important") {
         el.style.removeProperty("display"); el.setAttribute("data-aks-baked", ""); found.push(el);
       }
@@ -471,6 +472,7 @@
     body.aks-on a{cursor:default}
     body.aks-on [data-aks-changed]{box-shadow:0 0 0 2px color-mix(in srgb,#36d399 55%,transparent)}
     [data-aks-hidden]{outline:2px dashed color-mix(in srgb,#ef4444 60%,transparent)!important;outline-offset:-2px;opacity:.4!important}
+    body:not(.aks-editing) main#cs .fb [data-aks-hidden]{display:none!important}
 
     .aks-tb{position:fixed;z-index:2147483001;display:flex;align-items:center;gap:2px;padding:4px;border-radius:14px;
       background:color-mix(in srgb,var(--surface,#1D1C1A) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
@@ -1127,6 +1129,7 @@
   /* the file's own value for an element — list items read their source item */
   function origNode(el, key) {
     var li = el && itemOf(el);
+    if (li && !li.box.__akP) tagList(li.box, document);     // a list nobody arranged yet (e.g. a case frame's boxes) still reads its own source item
     if (li && li.box.__akP) { var p = li.box.__akP[+String(li.it.getAttribute("data-ak-li")).split(".")[0]]; return p ? relFind(p, relPath(el, li.it)) : null; }
     return SRC ? resolve(key, SRC) : null;
   }
@@ -1230,6 +1233,18 @@
     if (on) el.setAttribute("data-aks-hidden", ""); else el.removeAttribute("data-aks-hidden");
     apiDone(null);
   }
+  /* drop attributes from the draft: the element goes back to the file's own values */
+  function apiDropAttr(el, names) {
+    var key = keyOf(el); if (!key) return;
+    var b = bucket("attr"), cur = b[key]; if (!cur) return;
+    var hit = (names || []).filter(function (a) { return Object.prototype.hasOwnProperty.call(cur, a); });
+    if (!hit.length) return;
+    snapUndo();
+    var o = origNode(el, key);
+    hit.forEach(function (a) { delete cur[a]; var ov = o ? o.getAttribute(a) : null; if (ov == null) el.removeAttribute(a); else el.setAttribute(a, ov); });
+    if (!Object.keys(cur).length) delete b[key];
+    apiDone(null);
+  }
   function apiBatch(fn) {
     UNDO.push({ page: PAGE, snap: clone(DATA[PAGE] || {}) });
     BATCH++;
@@ -1238,6 +1253,7 @@
   }
   function origFor(el, key, what) {
     var li = el && itemOf(el);
+    if (li && !li.box.__akP) tagList(li.box, document);
     if (li && li.box.__akP) {
       var n = origNode(el, key);
       if (!n) return null;
@@ -1742,11 +1758,7 @@
       addBtn.setAttribute("data-ak-trigger", "1");                 // admin.js keeps its menu open for this
       addBtn.classList.add("aks-add");                              // grid only — inside a project it's "Add content" in the header
       kids.push(addBtn);
-    } else {
-      addBtn = tip(btn(I.plus, "Add", newCase), "New case study page");   // pages without a project grid: Add = a new case study page
-      addBtn.setAttribute("aria-label", "New case study page");
-      kids.push(addBtn);
-    }
+    }   // pages without a project grid get no Add — a new case study page is made from the UI/UX projects page's Add menu
     cntEl = h("span", { class: "aks-count" });
     var palBtn = tip(btn(I.cmd, "", function () { openPalette(); }), "Quick actions \u00b7 " + MOD + "K");
     palBtn.setAttribute("aria-label", "Quick actions");
@@ -3177,7 +3189,9 @@
     toast: toast,
     fmtName: fmtName,
     on: function () { return ON; },
-    setText: apiText, setImg: apiImg, setAttr: apiAttr, batch: apiBatch,
+    setText: apiText, setImg: apiImg, setAttr: apiAttr, batch: apiBatch, dropAttr: apiDropAttr,
+    /* the file's value of an attribute (null = the file has none, undefined = element not in the file) */
+    origAttr: function (el, a) { var o = origNode(el, keyOf(el)); return o ? o.getAttribute(a) : undefined; },
     setHref: apiHref, hide: apiHide, hidden: function (el) { return isHidden(el, keyOf(el)); },
     setMeta: setMeta, meta: function () { var m = pd().meta || {}, o = META0 || {}; return { title: m.title || o.title, description: m.description || o.description, image: m.image || o.image }; },
     listOp: function (box, it, kind) { return listOp(box, it, kind); },

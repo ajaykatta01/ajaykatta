@@ -226,28 +226,284 @@
   /* ---------- Free frame videos: data-fx-play="1" = muted loop while on screen (no motion when reduced) ---------- */
   var VIO = window.IntersectionObserver ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
-      var v = e.target; if (v.getAttribute("data-fx-play") !== "1" || reduce()) return;
+      var v = e.target; if (v.getAttribute("data-fx-play") !== "1" || reduce() || v.__usr) return;
       if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
     });
   }, { threshold: .25 }) : null;
   function buildVids() {
     [].forEach.call(main.querySelectorAll("video.fx-vid"), function (v) {
-      var auto = v.getAttribute("data-fx-play") === "1" && !reduce();
-      if (auto && !v.__fxo) { v.muted = true; v.loop = true; v.playsInline = true; v.controls = false; v.__fxo = 1; if (VIO) VIO.observe(v); }
-      else if (!auto && v.__fxo) { v.__fxo = 0; if (VIO) VIO.unobserve(v); v.pause(); v.controls = true; v.loop = false; }
+      var auto = v.getAttribute("data-fx-play") === "1" && !reduce(), bar = v.getAttribute("data-fx-bar") === "1";
+      if (auto && !v.__fxo) {
+        v.muted = true; v.loop = true; v.playsInline = true; v.controls = false; v.__fxo = 1; if (VIO) VIO.observe(v);
+        if (!v.__fxl) { v.__fxl = 1; v.__fxs = v.getAttribute("src"); v.addEventListener("loadstart", function () {   // replaced in Edit: start again while on screen
+          var s = v.getAttribute("src"); if (s === v.__fxs) return; v.__fxs = s; if (v.__fxo && VIO) { VIO.unobserve(v); VIO.observe(v); }
+        }); }
+      }
+      else if (!auto && v.__fxo) { v.__fxo = 0; if (VIO) VIO.unobserve(v); v.pause(); v.controls = !bar; v.loop = false; }
+      if (bar) vBar(v); else if (v.__vb) v.__vb.kill();
     });
+  }
+
+  /* ---------- time slider: data-fx-bar="1" on a video.fx-vid. data-fx-ch="1.5 Home|6.6 For Clients|…" = chapters (s),
+     data-fx-len = length shown before the file loads. The bar is data-ak-transient; hidden in Edit.
+     Full screen = the figure (bar included): button at the end, F on the slider, double-click the video; inside it
+     Space / K play-pause, ← → 5 s, idle cursor hides. iPhone (no element full screen) = the native player. ---------- */
+  var VBI = { play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.2-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.6" y="2.6" width="3" height="10.8" rx=".8" fill="currentColor"/><rect x="9.4" y="2.6" width="3" height="10.8" rx=".8" fill="currentColor"/></svg>',
+    fs: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 6V3.6a1 1 0 0 1 1-1H6M10 2.6h2.4a1 1 0 0 1 1 1V6M13.4 10v2.4a1 1 0 0 1-1 1H10M6 13.4H3.6a1 1 0 0 1-1-1V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    fsx: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.6V5a1 1 0 0 1-1 1H2.6M13.4 6H11a1 1 0 0 1-1-1V2.6M10 13.4V11a1 1 0 0 1 1-1h2.4M2.6 10H5a1 1 0 0 1 1 1v2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
+  function fsNow() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function vbCSS() {
+    if (document.getElementById("ak-vb-css")) return;
+    var st = document.createElement("style"); st.id = "ak-vb-css"; st.setAttribute("data-ak-transient", "");
+    st.textContent = ".ak-vb{position:relative;z-index:2;display:flex;align-items:center;gap:8px;height:44px;margin:-56px 12px 12px;padding:0 4px;border-radius:12px;background:rgba(10,11,13,.74);box-shadow:0 0 0 1px rgba(255,255,255,.09),0 10px 30px rgba(0,0,0,.35);color:#fff;font:500 12px/1 var(--mono,ui-monospace,monospace);font-variant-numeric:tabular-nums;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none;-webkit-user-select:none;user-select:none}" +
+      ".ak-vb.on{opacity:1;transform:none;pointer-events:auto}body.aks-editing .ak-vb{display:none}.ak-vb.nofs{padding-right:14px}" +
+      ".ak-vb-p:focus-visible{outline:2px solid var(--k-acc,#FF6B5C);outline-offset:-2px}" +
+      ".ak-vbfs{display:flex!important;align-items:center;justify-content:center;background:#000!important;border-radius:0!important}.ak-vbfs:focus{outline:none}.ak-vbfs.idle,.ak-vbfs.idle>video{cursor:none}" +
+      ".ak-vbfs>video{width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important;box-shadow:none!important}" +
+      ".ak-vbfs>:not(video):not(.ak-vb){display:none!important}" +
+      ".ak-vbwin{position:fixed;inset:0;z-index:2147483000;display:flex;background:#000}.ak-vbwin>.ak-vbfs{position:relative;flex:1;width:100%;height:100%;margin:0}" +
+      "@media (max-width:560px){.ak-vbwin .ak-vb{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:44px;gap:4px;padding-right:2px}.ak-vbwin .ak-vb-t{min-width:30px;font-size:11px}}" +
+      ".ak-vbfs>.ak-vb{position:absolute;left:24px;right:24px;bottom:max(24px,env(safe-area-inset-bottom));max-width:960px;height:48px;margin:0 auto}" +
+      ".ak-vb-p{flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:9px;background:none;color:#fff;cursor:pointer;transition:background .15s}.ak-vb-p:hover{background:rgba(255,255,255,.12)}.ak-vb-p svg{width:16px;height:16px}" +
+      ".ak-vb-t{flex:none;min-width:32px;text-align:center;color:rgba(255,255,255,.92)}" +
+      ".ak-vb-r{position:relative;flex:1;min-width:0;height:32px;margin:0 4px;display:flex;align-items:center;cursor:pointer;touch-action:none;outline:none}" +
+      ".ak-vb-k{position:relative;width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,.2);transition:height .15s}.ak-vb-r:hover .ak-vb-k,.ak-vb.drag .ak-vb-k{height:6px}" +
+      ".ak-vb-r:focus-visible .ak-vb-k{outline:2px solid var(--k-acc,#FF6B5C);outline-offset:5px}" +
+      ".ak-vb-b,.ak-vb-f{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit}.ak-vb-b{background:rgba(255,255,255,.2)}.ak-vb-f{background:var(--k-acc,#FF6B5C)}" +
+      ".ak-vb-c{position:absolute;top:-1px;bottom:-1px;width:3px;margin-left:-1.5px;background:rgb(10,11,13)}" +
+      ".ak-vb-h{position:absolute;left:0;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--k-acc,#FF6B5C) 40%,transparent),0 1px 4px rgba(0,0,0,.45);transform:scale(0);transition:transform .15s;pointer-events:none}" +
+      ".ak-vb-r:hover .ak-vb-h,.ak-vb-r:focus-visible .ak-vb-h,.ak-vb.drag .ak-vb-h{transform:none}" +
+      ".ak-vb-tip{position:absolute;left:0;bottom:calc(100% + 12px);transform:translateX(-50%);padding:7px 10px;border-radius:8px;background:rgba(10,11,13,.94);box-shadow:0 0 0 1px rgba(255,255,255,.1);white-space:nowrap;font-size:11.5px;opacity:0;transition:opacity .15s;pointer-events:none}" +
+      ".ak-vb-tip i{font-style:normal;font-family:var(--sans,inherit);color:rgba(255,255,255,.72)}.ak-vb-r:hover .ak-vb-tip,.ak-vb-r:focus-visible .ak-vb-tip,.ak-vb.drag .ak-vb-tip{opacity:1}" +
+      "@media (hover:none){.ak-vb-h{transform:none}}" +
+      "@container cs (max-width:560px){.ak-vb{height:40px;margin:-48px 8px 8px;gap:4px;padding-right:2px}.ak-vb.nofs{padding-right:10px}.ak-vb-t{min-width:30px;font-size:11px}.ak-vbfs>.ak-vb{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:44px;margin:0 auto}}" +
+      "@media (prefers-reduced-motion:reduce){.ak-vb,.ak-vb-k,.ak-vb-h,.ak-vb-tip{transition:none}}";
+    document.head.appendChild(st);
+  }
+  function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + pad(s % 60); }
+  function vBar(v) {
+    var host = v.parentNode; if (!host) return;
+    if (v.__vb && v.__vb.el.parentNode === host && v.__vb.el.previousElementSibling === v && v.__vb.ch === (v.getAttribute("data-fx-ch") || "")) return;
+    if (v.__vb) v.__vb.kill();
+    [].forEach.call(host.querySelectorAll(":scope > .ak-vb"), function (x) { x.remove(); });
+    vbCSS();
+    var fsOK = !!((host.requestFullscreen || host.webkitRequestFullscreen) && (document.fullscreenEnabled || document.webkitFullscreenEnabled)),
+      natFS = !fsOK && typeof v.webkitEnterFullscreen === "function";
+    var el = document.createElement("div"); el.className = "ak-vb"; el.setAttribute("data-ak-transient", ""); el.setAttribute("data-ak-noedit", "");
+    el.innerHTML = '<button class="ak-vb-p" type="button"></button><span class="ak-vb-t">0:00</span>' +
+      '<div class="ak-vb-r" role="slider" tabindex="0" aria-label="Video time" aria-valuemin="0"><div class="ak-vb-k"><div class="ak-vb-b"></div><div class="ak-vb-f"></div></div><span class="ak-vb-h"></span><span class="ak-vb-tip"></span></div>' +
+      '<span class="ak-vb-t">0:00</span><button class="ak-vb-p ak-vb-fs" type="button"></button>';
+    v.insertAdjacentElement("afterend", el);
+    var fsb = el.querySelector(".ak-vb-fs"), pb = el.querySelector(".ak-vb-p"), tc = el.querySelectorAll(".ak-vb-t"), r = el.querySelector(".ak-vb-r"), k = el.querySelector(".ak-vb-k"),
+      fb = el.querySelector(".ak-vb-b"), ff = el.querySelector(".ak-vb-f"), hd = el.querySelector(".ak-vb-h"), tip = el.querySelector(".ak-vb-tip");
+    var ch = (v.getAttribute("data-fx-ch") || "").split("|").map(function (s) { var m = /^\s*([\d.]+)\s+(.+?)\s*$/.exec(s); return m ? { t: +m[1], n: m[2] } : null; }).filter(Boolean);
+    var S = { el: el, ch: v.getAttribute("data-fx-ch") || "" }, drag = false, was = false, awake = false, over = false, foc = false, wt = 0, raf = 0, pend = null, cur = 0, marks = 0, last = "";
+    function dur() { return isFinite(v.duration) && v.duration > 0 ? v.duration : (parseFloat(v.getAttribute("data-fx-len")) || 0); }
+    function chap(t) { var n = ""; ch.forEach(function (c) { if (t >= c.t - .01) n = c.n; }); return n; }
+    function lay() {
+      var d = dur(); if (!d || marks === d) return; marks = d;
+      [].forEach.call(k.querySelectorAll(".ak-vb-c"), function (x) { x.remove(); });
+      ch.forEach(function (c) { if (c.t > .3 && c.t < d - .3) { var m = document.createElement("span"); m.className = "ak-vb-c"; m.style.left = (c.t / d * 100) + "%"; k.appendChild(m); } });
+      r.setAttribute("aria-valuemax", Math.round(d)); tc[1].textContent = fmt(d);
+    }
+    function paint(t) {
+      var d = dur(), p = d ? Math.min(1, Math.max(0, t / d)) : 0; cur = t;
+      ff.style.width = hd.style.left = (p * 100) + "%";
+      var s = fmt(t); if (s !== last) { last = s; tc[0].textContent = s; r.setAttribute("aria-valuenow", Math.floor(t)); var n = chap(t); r.setAttribute("aria-valuetext", s + " of " + fmt(d) + (n ? ", " + n : "")); }
+    }
+    function showTip(t) { var d = dur(); if (!d) return; var n = chap(t); tip.style.left = (Math.min(1, Math.max(0, t / d)) * 100) + "%"; tip.innerHTML = fmt(t) + (n ? ' <i>\u00b7 ' + n.replace(/[<&]/g, "") + "</i>" : ""); }
+    function buf() { var b = v.buffered, d = dur(), e = 0; for (var i = 0; i < b.length; i++) if (b.start(i) <= v.currentTime + .5) e = Math.max(e, b.end(i)); fb.style.width = d ? (Math.min(1, e / d) * 100) + "%" : "0"; }
+    function ui() { el.classList.toggle("on", v.paused || drag || foc || over || awake); if (S.fs) host.classList.toggle("idle", !el.classList.contains("on")); }
+    function wake(ms) { awake = true; ui(); clearTimeout(wt); wt = setTimeout(function () { awake = false; ui(); }, ms || 2500); }
+    function btn() { var pl = v.paused && !drag; pb.innerHTML = pl ? VBI.play : VBI.pause; pb.setAttribute("aria-label", pl ? "Play" : "Pause"); }
+    function loop() { raf = 0; if (!v.paused && !drag) { paint(v.currentTime); raf = requestAnimationFrame(loop); } }
+    function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function seek(t) { var d = dur(); t = Math.max(0, Math.min(d ? d - .04 : 0, t)); paint(t); if (v.seeking) pend = t; else { pend = null; try { v.currentTime = t; } catch (e) {} } }
+    function toggle() { if (v.paused) { v.__usr = 0; play(); } else { v.__usr = 1; v.pause(); } wake(); }
+    function at(e) { var b = k.getBoundingClientRect(); return (b.width ? Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)) : 0) * dur(); }
+    function fsIn() { return !!S.win || fsNow() === host; }
+    function fsIcon() { if (!fsb) return; var x = fsIn(); fsb.innerHTML = x ? VBI.fsx : VBI.fs; fsb.setAttribute("aria-label", x ? "Exit full screen" : "Full screen"); }
+    function fsGo() {
+      if (S.win) { winGo(false); return; }
+      if (fsIn()) { var ex = document.exitFullscreen || document.webkitExitFullscreen; if (ex) { var q = ex.call(document); if (q && q.catch) q.catch(function () {}); } return; }
+      if (fsOK) { var p = (host.requestFullscreen || host.webkitRequestFullscreen).call(host, { navigationUI: "hide" }); if (p && p.catch) p.catch(function () { if (!fsNow()) winGo(true); }); }
+      else if (natFS) {
+        try { v.webkitEnterFullscreen(); }
+        catch (e) { v.addEventListener("loadedmetadata", function () { try { v.webkitEnterFullscreen(); } catch (x) {} }, { once: true }); play(); }
+      }
+      else winGo(true);
+    }
+    /* no Fullscreen API (an embed without allowfullscreen, old browsers): fill the window. The figure moves into a body-level
+       overlay while open (main#cs is a size container, which traps position:fixed), a placeholder keeps the page height */
+    function winGo(on) {
+      if (on === !!S.win) return;
+      var was = !v.paused;
+      if (on) {
+        S.ph = document.createElement("div"); S.ph.setAttribute("data-ak-transient", ""); S.ph.style.height = host.offsetHeight + "px";
+        host.parentNode.insertBefore(S.ph, host);
+        S.ov = document.createElement("div"); S.ov.className = "ak-vbwin"; S.ov.setAttribute("data-ak-transient", ""); S.ov.setAttribute("role", "dialog");
+        S.ov.setAttribute("aria-modal", "true"); S.ov.setAttribute("aria-label", v.getAttribute("aria-label") || "Video");
+        document.body.appendChild(S.ov); S.ov.appendChild(host); S.win = true; S.ofl = root.style.overflow; root.style.overflow = "hidden";
+      } else {
+        if (S.ph && S.ph.parentNode) S.ph.parentNode.insertBefore(host, S.ph);
+        if (S.ph) S.ph.remove(); if (S.ov) S.ov.remove(); S.ph = S.ov = null; S.win = false; root.style.overflow = S.ofl || "";
+      }
+      if (was && v.paused) play();
+      fsSync();
+    }
+    S.esc = function (e) { if (S.win && e.key === "Escape") { e.preventDefault(); e.stopPropagation(); winGo(false); } };
+    function fsSync() {
+      var x = fsIn(); if (x === !!S.fs) return; S.fs = x;
+      host.classList.toggle("ak-vbfs", x); host.classList.remove("idle"); fsIcon();
+      if (x) {
+        S.ti = host.getAttribute("tabindex"); host.setAttribute("tabindex", "-1"); try { host.focus({ preventScroll: true }); } catch (e) {}
+        var so = screen.orientation, land = (v.videoWidth || +v.getAttribute("width") || 16) >= (v.videoHeight || +v.getAttribute("height") || 9);
+        if (land && so && so.lock && window.matchMedia && matchMedia("(pointer:coarse)").matches) { try { var lp = so.lock("landscape"); if (lp && lp.catch) lp.catch(function () {}); } catch (e) {} }
+        wake();
+      } else {
+        var back = document.activeElement === host;
+        if (S.ti == null) host.removeAttribute("tabindex"); else host.setAttribute("tabindex", S.ti);
+        try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+        if (back && fsb) try { fsb.focus({ preventScroll: true }); } catch (e) {}
+        ui();
+      }
+    }
+    S.kd = function (e) {
+      if (!S.fs || e.target === r || e.altKey || e.ctrlKey || e.metaKey) return;
+      var key = e.key, d = dur(), t = v.paused ? cur : v.currentTime;
+      if ((key === " " || key === "Enter") && e.target.closest && e.target.closest("button")) return;
+      if (key === " " || key === "k") { e.preventDefault(); toggle(); }
+      else if (key === "f" || key === "F") { e.preventDefault(); fsGo(); }
+      else if (key === "ArrowRight" || key === "ArrowLeft") { e.preventDefault(); var n = Math.max(0, Math.min(d, t + (key === "ArrowRight" ? 5 : -5))); seek(n); wake(); }
+    };
+    S.ev = {
+      play: function () { btn(); ui(); if (!raf) raf = requestAnimationFrame(loop); },
+      pause: function () { btn(); ui(); paint(v.currentTime); },
+      timeupdate: function () { if (!drag && v.paused) paint(v.currentTime); },
+      seeked: function () { if (pend != null) { var t = pend; pend = null; try { v.currentTime = t; } catch (e) {} } },
+      loadedmetadata: function () { lay(); paint(v.currentTime); }, durationchange: function () { lay(); }, progress: buf,
+      pointerdown: function (e) { S.pt = e.pointerType; },
+      pointermove: function (e) { if (e.pointerType === "mouse") wake(); },
+      pointerleave: function (e) { if (e.pointerType === "mouse") { awake = false; ui(); } },
+      click: function (e) { if (editing()) return; if (S.pt === "touch" || S.pt === "pen") { if (el.classList.contains("on") && !v.paused) { awake = false; ui(); } else wake(3000); } else toggle(); },
+      dblclick: function (e) { if (editing() || !fsb || S.pt !== "mouse") return; e.preventDefault(); fsGo(); }
+    };
+    for (var nm in S.ev) v.addEventListener(nm, S.ev[nm]);
+    pb.addEventListener("click", function () { toggle(); });
+    if (fsb) fsb.addEventListener("click", function () { fsGo(); });
+    host.addEventListener("keydown", S.kd); document.addEventListener("keydown", S.esc, true);
+    document.addEventListener("fullscreenchange", fsSync); document.addEventListener("webkitfullscreenchange", fsSync);
+    el.addEventListener("pointerenter", function () { over = true; ui(); });
+    el.addEventListener("pointerleave", function (e) { over = false; if (e.pointerType === "mouse") wake(); else ui(); });
+    el.addEventListener("focusin", function () { try { foc = !!el.querySelector(":focus-visible"); } catch (e) { foc = true; } ui(); });
+    el.addEventListener("focusout", function () { foc = false; wake(); });
+    r.addEventListener("pointerdown", function (e) {
+      if (e.button > 0) return; e.preventDefault(); try { r.setPointerCapture(e.pointerId); } catch (x) {}
+      drag = true; was = !v.paused; el.classList.add("drag"); if (was) v.pause(); btn(); var t = at(e); showTip(t); seek(t);
+    });
+    r.addEventListener("pointermove", function (e) { var t = at(e); showTip(t); if (drag) seek(t); });
+    function end() { if (!drag) return; drag = false; el.classList.remove("drag"); if (was && !v.__usr) play(); btn(); wake(); }
+    r.addEventListener("pointerup", end); r.addEventListener("pointercancel", end); r.addEventListener("lostpointercapture", end);
+    r.addEventListener("keydown", function (e) {
+      var d = dur(), t = v.paused ? cur : v.currentTime, s = e.shiftKey ? 5 : 2, n = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") n = t + s; else if (e.key === "ArrowLeft" || e.key === "ArrowDown") n = t - s;
+      else if (e.key === "PageUp") n = t + d / 10; else if (e.key === "PageDown") n = t - d / 10; else if (e.key === "Home") n = 0; else if (e.key === "End") n = d;
+      else if (e.key === " " || e.key === "Enter" || e.key === "k") { e.preventDefault(); toggle(); return; }
+      else if ((e.key === "f" || e.key === "F") && fsb) { e.preventDefault(); fsGo(); return; } else return;
+      e.preventDefault(); seek(n); showTip(Math.max(0, Math.min(d, n))); wake();
+    });
+    S.kill = function () {
+      for (var nm in S.ev) v.removeEventListener(nm, S.ev[nm]); clearTimeout(wt); if (raf) cancelAnimationFrame(raf);
+      host.removeEventListener("keydown", S.kd); document.removeEventListener("keydown", S.esc, true); document.removeEventListener("fullscreenchange", fsSync); document.removeEventListener("webkitfullscreenchange", fsSync);
+      if (fsIn()) fsGo();
+      if (S.fs) { host.classList.remove("ak-vbfs", "idle"); if (S.ti == null) host.removeAttribute("tabindex"); else host.setAttribute("tabindex", S.ti); }
+      el.remove(); v.__vb = null;
+    };
+    v.__vb = S; lay(); btn(); fsIcon(); paint(v.currentTime || 0); buf(); ui();
+    if (!v.paused && !raf) raf = requestAnimationFrame(loop);
+  }
+
+  /* ---------- media added inside any box (admin case-box.js): data-bxm = JSON list [{id,t,w,al,r,at,cap,alt,play,ar}],
+     data-bxm-<id> = the file / link, data-bxm-<id>-p = a video's cover. Drawn as data-ak-transient (page keys never shift):
+     inside the box (at = "a" above its content, else below), or next to it for text and list boxes ---------- */
+  var LEAF = /^(P|H[1-6]|BLOCKQUOTE|FIGCAPTION|SPAN|A|LABEL|LI|B|I|EM|STRONG|S|SMALL|BUTTON)$/;
+  function mList(b) { try { var a = JSON.parse(b.getAttribute("data-bxm") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function mOut(b) {
+    if (LEAF.test(b.tagName) || !b.firstElementChild || b.hasAttribute("data-ak-list")) return true;
+    var cs = getComputedStyle(b);           // a row of things (avatar + bubble, a 3-column row): next to it, not squeezed into the row
+    if (/flex/.test(cs.display) && !/column/.test(cs.flexDirection)) return true;
+    return /grid/.test(cs.display) && cs.gridTemplateColumns.split(/\s+/).filter(Boolean).length > 1;
+  }
+  function mSrc(b, a) { var u = String(b.getAttribute(a) || "").trim(); return /^(https?:\/\/|data:(image|video)\/|media\/)/i.test(u) ? u : ""; }
+  function mFig(b, m) {
+    var src = mSrc(b, "data-bxm-" + m.id), f = document.createElement("figure"), md, st = "";
+    f.className = "ak-bxm-f"; f.setAttribute("data-t", m.t || "img"); f.setAttribute("data-id", m.id);
+    if (m.al) f.setAttribute("data-al", m.al);
+    if (+m.w) st += "--w:" + (+m.w) + ";";
+    if (m.r != null && isFinite(+m.r)) st += "--r:" + (+m.r) + "px;";
+    if (/^\d+(\.\d+)?\/\d+(\.\d+)?$/.test(m.ar || "")) st += "--ar:" + m.ar + ";";
+    if (st) f.setAttribute("style", st);
+    if (m.t === "video") {
+      md = document.createElement("video"); md.className = "ak-bxm-m"; if (src) md.src = src;
+      var p = mSrc(b, "data-bxm-" + m.id + "-p"); if (p) md.poster = p;
+      md.setAttribute("playsinline", ""); md.preload = "metadata";
+      if (m.play === "loop" && !reduce()) { md.muted = true; md.loop = true; md.setAttribute("data-fx-play", "1"); if (VIO) VIO.observe(md); }
+      else md.controls = true;
+    } else if (m.t === "embed") {
+      md = document.createElement("div"); md.className = "ak-bxm-m ak-bxm-e";
+      var fr = document.createElement("iframe");
+      fr.src = /^https:\/\//i.test(src) ? src : "about:blank"; fr.title = m.alt || "Embedded content"; fr.loading = "lazy";
+      fr.setAttribute("allow", "fullscreen; autoplay; clipboard-write; encrypted-media; picture-in-picture"); fr.setAttribute("allowfullscreen", "");
+      fr.referrerPolicy = "strict-origin-when-cross-origin";
+      md.appendChild(fr);
+    } else {
+      md = document.createElement("img"); md.className = "ak-bxm-m"; if (src) md.src = src; md.alt = m.alt || "";
+      md.loading = "lazy"; md.decoding = "async"; md.draggable = false;
+    }
+    md.setAttribute("data-ak-noedit", "");
+    f.appendChild(md);
+    if (m.cap) { var c = document.createElement("figcaption"); c.className = "ak-bxm-c"; c.setAttribute("data-ak-noedit", ""); c.textContent = m.cap; f.appendChild(c); }
+    return f;
+  }
+  function buildMedia() {
+    var keep = [];
+    [].forEach.call(main.querySelectorAll("[data-bxm]"), function (b) {
+      if (b.closest('[data-fx-lib="1"]') || b.closest(".ak-bxm") || gone(b)) return;
+      var list = mList(b), out = mOut(b), s = b.__bxm;
+      var sig = (out ? "o" : "i") + b.getAttribute("data-bxm") + list.map(function (m) {
+        var u = b.getAttribute("data-bxm-" + m.id) || "", p = b.getAttribute("data-bxm-" + m.id + "-p") || "";
+        return "|" + u.length + u.slice(0, 48) + u.slice(-32) + "/" + p.length + p.slice(-32);
+      }).join("");
+      if (s && s.sig === sig && s.nodes.every(function (n) { return n.isConnected && n.parentNode === (out ? b.parentNode : b); })) { keep = keep.concat(s.nodes); return; }
+      if (s) s.nodes.forEach(function (n) { n.remove(); });
+      var nodes = [];
+      ["a", "b"].forEach(function (at) {
+        var its = list.filter(function (m) { return m && m.id && (m.at === "a") === (at === "a"); }); if (!its.length) return;
+        var w = document.createElement("div");
+        w.className = "ak-bxm"; w.setAttribute("data-ak-transient", ""); w.setAttribute("data-ak-noedit", ""); w.setAttribute("data-at", at); w.__owner = b;
+        its.forEach(function (m) { w.appendChild(mFig(b, m)); });
+        if (out) b.parentNode.insertBefore(w, at === "a" ? b : b.nextSibling);
+        else if (at === "a") b.insertBefore(w, b.firstChild); else b.appendChild(w);
+        nodes.push(w);
+      });
+      b.__bxm = { sig: sig, nodes: nodes }; keep = keep.concat(nodes);
+    });
+    [].forEach.call(main.querySelectorAll(".ak-bxm"), function (n) { if (keep.indexOf(n) < 0) n.remove(); });
   }
 
   /* ---------- admin edits: re-read after list changes, hides and Edit on/off ---------- */
   var rt = 0;
-  function refresh() { clearTimeout(rt); rt = setTimeout(function () { buildFrames(); buildCars(); buildCmps(); buildVids(); }, 30); }
+  function refresh() { clearTimeout(rt); rt = setTimeout(function () { buildFrames(); buildCars(); buildCmps(); buildVids(); buildMedia(); }, 30); }
   document.addEventListener("ak-list-changed", refresh);
   var wasEd = false;
-  new MutationObserver(function () { var ed = editing(); if (ed !== wasEd) { wasEd = ed; scheduleAll(); } }).observe(body, { attributes: true, attributeFilter: ["class"] });
-  new MutationObserver(refresh).observe(main, { attributes: true, attributeFilter: ["data-aks-hidden"], subtree: true });
+  new MutationObserver(function () { var ed = editing(); if (ed !== wasEd) { wasEd = ed; scheduleAll(); buildMedia(); } }).observe(body, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(refresh).observe(main, { attributes: true, attributeFilter: ["data-aks-hidden", "data-bxm", "data-fx-ch", "data-fx-play", "data-fx-bar"], subtree: true });
   window.AK_CASE_RT = { refresh: refresh };
+  var mrz = 0, mrw = main.clientWidth;
+  addEventListener("resize", function () { clearTimeout(mrz); mrz = setTimeout(function () { if (main.clientWidth !== mrw) { mrw = main.clientWidth; buildMedia(); } }, 200); });
 
-  buildFrames(); buildCars(); buildCmps(); buildVids();
+  buildFrames(); buildCars(); buildCmps(); buildVids(); buildMedia();
 })();
 
 /* ==== prev / next case studies (was next-case.js) ==== */
@@ -257,6 +513,7 @@
 (function () {
   var CAT = "ui-ux";
   var FALLBACK = [
+    { id: "mwca2026astrahub", title: "Astrahub", tag: "Recruitment, Automation, Website", page: "case-astrahub.html", cover: "media/ui-ux/astrahub-cover.webp?v=5" },
     { id: "mwcj2026jobly", title: "Jobly", tag: "AI, Job search, Web app", page: "case-jobly.html", cover: "media/ui-ux/jobly-cover.webp?v=3" },
     { id: "mwcm2026motocare", title: "MotoCare", tag: "Roadside assistance", page: "case-motocare.html", cover: "media/ui-ux/motocare-cover.webp?v=2" },
     { id: "mwcf2026fintrack", title: "FinTrack", tag: "Fintech", page: "case-fintrack.html", cover: "media/ui-ux/fintrack-cover.webp?v=2" },
@@ -321,6 +578,7 @@
     });
     var i = -1;
     list.forEach(function (x, j) { if (i < 0 && pg(x.page) === here) i = j; });
+    tabs(list, i);
     if (i < 0 || list.length < 2) return;
     var L = list.length, pi = (i - 1 + L) % L, ni = (i + 1) % L;
     var old = end.querySelector(".nx-w"); if (old) old.remove();
@@ -336,6 +594,133 @@
       a.addEventListener("pointerenter", pre); a.addEventListener("focus", pre); a.addEventListener("touchstart", pre, { passive: true });
     });
   }
+
+  /* ---- project tabs: exact copy of the Gen AI / 3D open-project bar (admin.js renderDetail strip + wireTabScroller +
+     tab cover preview + initBarHide). nav.ak-cbar is baked empty inside header.tb, so nothing shifts. ---- */
+  var cbar = document.querySelector("header.tb .ak-cbar"), hdr = document.querySelector("header.tb");
+  var _tp = { el: null, hideT: 0, touchActive: false, suppressClick: false, holdT: 0, peeked: false, sx: 0, sy: 0 };
+  function tpEl() {
+    if (_tp.el && document.body.contains(_tp.el)) return _tp.el;
+    _tp.el = document.createElement("div"); _tp.el.className = "ak-tab-preview"; _tp.el.setAttribute("data-ak-transient", ""); _tp.el.setAttribute("aria-hidden", "true");
+    _tp.el.innerHTML = '<span class="ak-tp-arrow"></span><div class="ak-tp-card"></div>';
+    document.body.appendChild(_tp.el);
+    addEventListener("resize", tpHide, { passive: true });
+    return _tp.el;
+  }
+  function tpShow(btn, x) {
+    clearTimeout(_tp.hideT);
+    var el = tpEl();
+    el.querySelector(".ak-tp-card").innerHTML = (x.cover ? '<img class="ak-tp-img" alt="" src="' + esc(x.cover) + '">' : '<div class="ak-tp-empty">Preview coming soon</div>') +
+      '<div class="ak-tp-meta">' + (x.tag ? '<span class="ak-tp-tag">' + esc(x.tag) + "</span>" : "") + '<span class="ak-tp-title">' + esc(x.title || "Untitled") + "</span></div>";
+    el.style.display = "block";
+    var r = btn.getBoundingClientRect(), pw = el.offsetWidth || 248, m = 10, vw = window.innerWidth;
+    var left = Math.max(m, Math.min(r.left + r.width / 2 - pw / 2, vw - pw - m));
+    el.style.left = left + "px"; el.style.top = (r.bottom + 12) + "px";
+    el.querySelector(".ak-tp-arrow").style.left = (Math.max(16, Math.min(r.left + r.width / 2 - left, pw - 16)) - 6) + "px";
+    requestAnimationFrame(function () { if (_tp.el) _tp.el.classList.add("show"); });
+  }
+  function tpHide() {
+    if (!_tp.el) return;
+    _tp.el.classList.remove("show");
+    _tp.hideT = setTimeout(function () { if (_tp.el) _tp.el.style.display = "none"; }, 200);
+  }
+  function tpCancelPeek() { clearTimeout(_tp.holdT); if (_tp.peeked) { _tp.peeked = false; tpHide(); } _tp.suppressClick = false; }
+  function attachTabPreview(btn, x) {
+    btn.addEventListener("mouseenter", function () { if (!_tp.touchActive) tpShow(btn, x); });
+    btn.addEventListener("mouseleave", function () { if (!_tp.touchActive) tpHide(); });
+    btn.addEventListener("focus", function () { if (!_tp.touchActive) tpShow(btn, x); });
+    btn.addEventListener("blur", tpHide);
+    btn.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "touch") return;
+      _tp.touchActive = true; _tp.peeked = false; _tp.sx = e.clientX; _tp.sy = e.clientY;
+      clearTimeout(_tp.holdT);
+      _tp.holdT = setTimeout(function () { _tp.peeked = true; _tp.suppressClick = true; tpShow(btn, x); }, 300);
+    });
+    function endTouch(e) {
+      if (e.pointerType && e.pointerType !== "touch") return;
+      clearTimeout(_tp.holdT);
+      if (_tp.peeked) tpHide();
+      _tp.peeked = false;
+      setTimeout(function () { _tp.touchActive = false; _tp.suppressClick = false; }, 450);
+    }
+    btn.addEventListener("pointerup", endTouch); btn.addEventListener("pointercancel", endTouch);
+    btn.addEventListener("contextmenu", function (e) { if (_tp.touchActive) e.preventDefault(); });
+  }
+  function prefetch(a) {
+    if (a.__pf || !/^case-/.test(a.getAttribute("href") || "")) return; a.__pf = 1;
+    var l = document.createElement("link"); l.rel = "prefetch"; l.href = a.getAttribute("href"); l.setAttribute("data-ak-transient", ""); document.head.appendChild(l);
+  }
+  function wireTabScroller(strip, prev, next) {
+    function update() {
+      var max = strip.scrollWidth - strip.clientWidth, x = strip.scrollLeft, l = x > 2 ? 1 : 0, r = x < max - 2 ? 1 : 0;
+      strip.style.setProperty("--l", l); strip.style.setProperty("--r", r);
+      prev.classList.toggle("show", !!l); next.classList.toggle("show", !!r);
+    }
+    strip.addEventListener("scroll", update, { passive: true });
+    strip.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      var max = strip.scrollWidth - strip.clientWidth; if (max <= 0) return;
+      e.preventDefault(); strip.scrollLeft += e.deltaY;
+    }, { passive: false });
+    function step(dir) { strip.scrollBy({ left: dir * Math.max(170, strip.clientWidth * 0.7), behavior: "smooth" }); }
+    prev.addEventListener("click", function () { step(-1); }); next.addEventListener("click", function () { step(1); });
+    var down = false, sx = 0, sl = 0, moved = false, supTap = 0;
+    strip.addEventListener("pointerdown", function (e) { if (e.button != null && e.button > 0) return; down = true; moved = false; sx = e.clientX; sl = strip.scrollLeft; });
+    strip.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx;
+      if (!moved) { if (Math.abs(dx) < 6) return; moved = true; strip.classList.add("is-dragging"); try { strip.setPointerCapture(e.pointerId); } catch (_) {} }
+      e.preventDefault(); strip.scrollLeft = sl - dx;
+    });
+    function end(e) { if (!down) return; down = false; try { strip.releasePointerCapture(e.pointerId); } catch (_) {} if (moved) { strip.classList.remove("is-dragging"); supTap = Date.now(); } }
+    strip.addEventListener("pointerup", end); strip.addEventListener("pointercancel", end);
+    strip.addEventListener("click", function (e) { if (supTap && Date.now() - supTap < 300) { e.stopPropagation(); e.preventDefault(); supTap = 0; } }, true);
+    strip.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    var active = strip.querySelector(".tab.active");
+    if (active) { strip.style.scrollBehavior = "auto"; strip.scrollLeft = Math.max(0, active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2); strip.style.scrollBehavior = ""; }
+    if (window.ResizeObserver) { try { new ResizeObserver(update).observe(strip); } catch (_) {} }
+    requestAnimationFrame(update);
+  }
+  function tabs(list, cur) {
+    if (!cbar || !list.length) return;
+    cbar.innerHTML = '<div class="inner"><a class="cs-back" href="project-ui-ux.html" aria-label="Back to projects"><span class="arr" aria-hidden="true">&larr;</span><span class="lbl">Back<span class="bk-rest"> to projects</span></span></a>' +
+      '<div class="tabwrap"><div class="tabbar">' + list.map(function (x, j) {
+        return '<a class="tab' + (j === cur ? ' active" aria-current="page' : "") + '" href="' + esc(hrefOf(x)) + '" draggable="false"><span class="nd" aria-hidden="true"><i></i></span>' + esc(x.title || "Untitled") + "</a>";
+      }).join("") + '</div><button class="tabnav prev" type="button" aria-label="Scroll left">\u2039</button><button class="tabnav next" type="button" aria-label="Scroll right">\u203a</button></div></div>';
+    var strip = cbar.querySelector(".tabbar");
+    strip.addEventListener("click", function (e) { if (_tp.suppressClick) { _tp.suppressClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
+    strip.addEventListener("pointermove", function (e) { if (_tp.touchActive && (Math.abs(e.clientX - _tp.sx) > 8 || Math.abs(e.clientY - _tp.sy) > 8)) tpCancelPeek(); }, { passive: true });
+    strip.addEventListener("scroll", function () { if (_tp.touchActive) tpCancelPeek(); }, { passive: true });
+    [].forEach.call(strip.querySelectorAll(".tab"), function (a, j) {
+      a.addEventListener("pointerenter", function () { prefetch(a); }); a.addEventListener("touchstart", function () { prefetch(a); }, { passive: true });
+      if (j !== cur) attachTabPreview(a, list[j]);
+    });
+    wireTabScroller(strip, cbar.querySelector(".tabnav.prev"), cbar.querySelector(".tabnav.next"));
+    tbh();
+  }
+  /* --tbh = visible header height (Layers panel top + frame anchors follow it) */
+  function tbh() { if (hdr) document.documentElement.style.setProperty("--tbh", (hdr.classList.contains("nav-hidden") ? 0 : hdr.offsetHeight) + "px"); }
+  if (hdr && window.ResizeObserver) try { new ResizeObserver(tbh).observe(hdr); } catch (_) {}
+  /* initBarHide: top nav + bar hide together on scroll down past 120px, back on scroll up and at the end of the page */
+  (function () {
+    if (!hdr) return;
+    var last = window.scrollY || document.documentElement.scrollTop, ticking = false;
+    function update() {
+      var y = window.scrollY || document.documentElement.scrollTop, prev = last; last = y; ticking = false;
+      tpHide();
+      if (document.body.classList.contains("aks-editing")) { hdr.classList.remove("nav-hidden"); tbh(); return; }
+      var foot = document.querySelector("#cs .foot"), vh = window.innerHeight || document.documentElement.clientHeight;
+      var atEnd = foot ? foot.getBoundingClientRect().top < vh - 40 : false;
+      /* keyboard focus inside the header keeps it shown; a mouse click (the lamp, a tab) no longer pins it open */
+      var kbIn = false; try { kbIn = !!hdr.querySelector(":focus-visible"); } catch (_) { kbIn = hdr.contains(document.activeElement); }
+      var hide = !atEnd && y > prev && y > 120 && !kbIn;
+      if (y < prev || atEnd || y <= 120) hide = false;
+      if (hide !== hdr.classList.contains("nav-hidden")) { hdr.classList.toggle("nav-hidden", hide); tbh(); }
+    }
+    addEventListener("scroll", function () { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+    hdr.addEventListener("focusin", function () { var fv = true; try { fv = !!hdr.querySelector(":focus-visible"); } catch (_) {} if (fv && hdr.classList.contains("nav-hidden")) { hdr.classList.remove("nav-hidden"); tbh(); } });
+  })();
+  tbh();
 
   fetch("portfolio-data.json", { cache: "no-cache" })
     .then(function (r) { return r.ok ? r.json() : null; })

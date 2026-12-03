@@ -80,6 +80,8 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
+/* in-page Work menu links (#experience, #skills …) land with the section top under the fixed header, not behind it */
+#work,#experience,#skills,#contact{scroll-margin-top:66px}
 body{
   background:var(--bg); color:var(--text);
   font-family:'Inter',system-ui,sans-serif; line-height:1.6;
@@ -160,41 +162,7 @@ header{
 @media (prefers-reduced-motion:reduce){.theme-toggle .knob,.theme-toggle .lamp-rays,.theme-toggle .lamp-chain{transition:none}}
 
 
-/* resume viewer overlay */
-.resume-viewer{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:rgba(6,7,14,.85);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-.resume-viewer.open{opacity:1;visibility:visible}
-.rv-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
-.rv-title{font-weight:600;color:var(--text);font-size:.95rem}
-.rv-actions{display:flex;align-items:center;gap:14px}
-.rv-link{color:var(--accent-ink);font-size:.85rem;font-weight:600;text-decoration:none}
-.rv-link:hover{text-decoration:underline}
-/* admin-only "Replace" — cool gradient pill w/ sheen sweep + spinning refresh icon */
-.rv-replace{position:relative;overflow:hidden;color:#fff!important;font-size:.82rem;font-weight:600;letter-spacing:.01em;
-  padding:8px 16px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);
-  background:linear-gradient(125deg,var(--accent),var(--accent-2));
-  box-shadow:0 6px 18px -10px var(--glow),inset 0 1px 0 color-mix(in srgb,#fff 30%,transparent);
-  transition:box-shadow .35s,transform .2s,filter .3s}
-.rv-replace:hover{filter:brightness(1.08) saturate(1.05);transform:translateY(-1px);text-decoration:none;
-  box-shadow:0 10px 30px -8px var(--glow),0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
-.rv-replace:active{transform:translateY(0) scale(.98)}
-.rv-replace:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.rv-replace svg{transition:transform .6s cubic-bezier(.6,.2,.1,1)}
-.rv-replace:hover svg{transform:rotate(-180deg)}
-.rv-replace::after{content:'';position:absolute;top:0;bottom:0;left:-120%;width:55%;pointer-events:none;transform:skewX(-18deg);
-  background:linear-gradient(100deg,transparent,color-mix(in srgb,#fff 50%,transparent),transparent)}
-.rv-replace:hover::after{animation:rvSheen .85s ease forwards}
-@keyframes rvSheen{from{left:-120%}to{left:150%}}
-.rv-close{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
-.rv-close:hover{background:color-mix(in srgb,var(--text) 8%,transparent)}
-.rv-body{flex:1;min-height:0}
-.rv-body iframe{width:100%;height:100%;border:0;background:#525659}
-@media(max-width:620px){
-  .rv-bar{padding:10px 12px;gap:10px}
-  .rv-title{display:none}
-  .rv-actions{flex:1;min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:6px 14px}
-  .rv-link{display:inline-flex;align-items:center;min-height:44px}
-  .rv-close{width:44px;height:44px}
-}
+/* résumé viewer + phone sheet: resume-viewer.js injects its own CSS */
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-start;overflow:visible;overflow-x:clip}
@@ -504,6 +472,38 @@ section[data-num] > .container, footer[data-num] > .container{position:relative;
 .pj-live:is(:hover,:focus-visible) .lv-arr svg{transform:translate(170%,-170%)}
 .pj-live:is(:hover,:focus-visible) .lv-arr svg+svg{transform:none}
 @media (prefers-reduced-motion:reduce){.pj-live .lv-dot::after{animation:none}.pj-live .lv-in,.pj-live .lv-arr svg,.pj-live .lv-t{transition:none}}
+/* UI/UX list: the top 3 rows; "Show all" opens the rest in place — more than 8 projects: the open list is a screen-high scroll panel with its own bar (.pj-sb) */
+.pj-box{max-width:1180px;margin:0 auto}
+.pj-row.pj-hid{display:none}
+.pj-win{position:relative}
+.pj-box.scroll.open .pj-list{position:relative;max-height:calc(100vh - 170px);max-height:max(360px,calc(100svh - 170px));overflow-y:auto;scrollbar-width:none;margin:-6px;padding:6px;
+  --ft:0px;--fb:0px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent 100%)}
+.pj-box.scroll.open .pj-list::-webkit-scrollbar{display:none}
+.pj-box.scroll.open .pj-list.ft{--ft:40px}
+.pj-box.scroll.open .pj-list.fb{--fb:56px}
+.pj-sb{position:absolute;top:10px;bottom:10px;right:-22px;width:16px;opacity:0;visibility:hidden;cursor:pointer;touch-action:none;transition:opacity .45s ease,visibility 0s .45s}
+.pj-sb::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;border-radius:2px;background:var(--line)}
+.pj-sb i{position:absolute;top:0;left:50%;width:4px;height:40px;margin-left:-2px;border-radius:4px;background:var(--accent);will-change:transform;transition:width .25s,margin .25s,box-shadow .25s}
+.pj-sb:hover i,.pj-sb.drag i{width:6px;margin-left:-3px;box-shadow:0 0 0 4px color-mix(in oklab,var(--accent) 18%,transparent)}
+.pj-box.scroll.open.sc .pj-sb{opacity:1;visibility:visible;transition:opacity .45s ease .15s,visibility 0s}
+@media (max-width:860px){.pj-box.scroll.open .pj-list{padding-bottom:max(6px,calc(50svh - 300px))}}/* the last row can still reach mid-screen and scroll-open */
+@media (max-width:760px){.pj-sb{right:-19px}}
+.pj-more{display:flex;align-items:center;gap:18px;margin-top:26px}
+.pj-more::before,.pj-more::after{content:'';flex:1;height:1px;background:var(--line)}
+.pj-all{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 20px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--text);font:600 .9rem/1 'Inter';cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background-color .35s,border-color .35s,color .35s,transform .2s}
+.pj-all svg{width:14px;height:14px;flex:none;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.pj-all[aria-expanded="true"] svg{transform:rotate(180deg)}
+.pj-all:active{transform:scale(.97)}
+.pj-all:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (hover:hover){
+  .pj-all:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
+  .pj-all:hover svg{transform:translateY(2px)}
+  .pj-all[aria-expanded="true"]:hover svg{transform:rotate(180deg) translateY(2px)}
+}
+@media (max-width:760px){.pj-more{margin-top:20px;gap:14px}}
+.pj-more{flex-wrap:wrap;justify-content:center}
+@media (prefers-reduced-motion:reduce){.pj-all,.pj-all svg,.pj-sb,.pj-sb i{transition:none}}
 /* ONE universal card: every project is a 3:2 cover that fills edge-to-edge (focal point from the project's coverPos), title + tag + arrow overlaid as the hook */
 .pj{--c:#C792EA;--cw:clamp(290px,54vw,680px);--ease:cubic-bezier(.65,.05,.36,1)}
 .pj[data-cat="ui-ux"]{--c:#FF6B5C}
@@ -1180,7 +1180,7 @@ footer.ab-foot{padding-top:56px;padding-bottom:24px}
   .cert-nav{backdrop-filter:none;background:var(--surface)}
 }
 </style>
-<script src="site-content.js?v=68"></script>
+<script src="site-content.js?v=73"></script>
 </head>
 <body>
 
@@ -1203,7 +1203,7 @@ footer.ab-foot{padding-top:56px;padding-bottom:24px}
       <span class="nav-div" aria-hidden="true"></span>
       <div class="nav-actions">
         <a class="resume-btn" href="media/home/Ajay-Katta-uiux-product-designer-2026.pdf?v=7" id="resumeBtn" target="_blank" rel="noopener">Resume</a>
-        <button class="home-admin" id="homeAdmin" type="button" title="Admin login" aria-label="Admin login"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="dot"></span></button>
+        <button class="home-admin" id="homeAdmin" type="button" title="Admin login" aria-label="Admin login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M6.38 18.91a6 6 0 0 1 11.24 0"/><circle cx="12" cy="11" r="4"/></svg><span class="dot"></span></button>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light mode" data-ak-noedit><span class="lamp" aria-hidden="true"><span class="lamp-shade"></span><span class="lamp-rays"></span><span class="knob" id="knob">🌙</span><span class="lamp-chain"></span></span></button>
       </div>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -1223,18 +1223,6 @@ footer.ab-foot{padding-top:56px;padding-bottom:24px}
   <a class="mm-resume" href="media/home/Ajay-Katta-uiux-product-designer-2026.pdf?v=7" target="_blank" rel="noopener">Resume ↗</a>
 </div>
 
-<!-- RESUME VIEWER -->
-<div class="resume-viewer" id="resumeViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Résumé">
-  <div class="rv-bar">
-    <span class="rv-title">Ajay Katta — Résumé</span>
-    <div class="rv-actions">
-      <a class="rv-link" id="rvDownload" href="media/home/Ajay-Katta-uiux-product-designer-2026.pdf?v=7" download="Ajay Katta - Resume.pdf">Download ↓</a>
-      <a class="rv-link" id="rvOpen" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
-      <button type="button" class="rv-close" id="rvClose" aria-label="Close résumé">✕</button>
-    </div>
-  </div>
-  <div class="rv-body"><iframe id="rvFrame" title="Résumé PDF"></iframe></div>
-</div>
 
 
 <!-- HERO -->
@@ -1279,7 +1267,7 @@ footer.ab-foot{padding-top:56px;padding-bottom:24px}
       <span class="mono">// Selected Work</span>
       <h2>Projects</h2>
     </div>
-    <div class="pj reveal" id="pj" data-cat="ui-ux">
+    <div class="pj reveal" id="pj" data-cat="ui-ux" data-ak-id="home-pj" data-more="3" data-scroll="8">
     <div class="pj-tabs" role="tablist" aria-label="Project categories">
       <span class="pj-thumb" aria-hidden="true" data-ak-noedit></span>
       <div class="pj-cell" style="--tc:#C792EA"><button type="button" class="pj-tab" role="tab" id="pjTab-gen-ai" data-cat="gen-ai" data-href="project-gen-ai.html" aria-controls="pjPanel" aria-selected="false" tabindex="-1" style="--tc:#C792EA"><span class="pj-line"><span class="pj-n" aria-hidden="true">01</span><span class="pj-name">AI Design</span></span><span class="pj-sub" data-ak-noedit><span class="pj-count">Projects</span></span></button><a class="pj-view" href="project-gen-ai.html" aria-label="View all AI Design projects" tabindex="-1" data-ak-noedit><span class="pj-cta">View all <i>→</i></span></a></div>
@@ -1539,7 +1527,8 @@ footer.ab-foot{padding-top:56px;padding-bottom:24px}
   </div>
 </div>
 
-<script src="scroll-open.js?v=4"></script>
+<script src="scroll-open.js?v=5"></script>
+<script src="resume-viewer.js?v=1"></script>
 <script>
 /* ============ always land on the homepage (no browser scroll restore) ============ */
 (function(){
@@ -1901,7 +1890,7 @@ document.querySelectorAll('.reveal').forEach(el=>revealIO.observe(el));
   const SHOW='ui-ux';
   const clean=v=>String(v||'').replace(/\s*\.\s+/g,' · ').replace(/\s{2,}/g,' · ').replace(/^[\s·]+|[\s·.]+$/g,'');
   const LV_ARR='<svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function rowHTML(it,tab){
+  function rowHTML(it,tab,hid){
     const m=it.meta||{}, href=it.page?it.page:tab.dataset.href+'#p='+encodeURIComponent(it.id);
     const cp=it.coverPos, fp=cp?' style="--px:'+(+cp.x||50)+'%;--py:'+(+cp.y||50)+'%;--pz:'+(+cp.s||1)+'"':'';
     const when=clean(m.timeline);
@@ -1911,7 +1900,7 @@ document.querySelectorAll('.reveal').forEach(el=>revealIO.observe(el));
     let live='';
     try{ const u=new URL(String(it.live||'')); if(/^https?:$/.test(u.protocol)){ const host=u.hostname.replace(/^www\./,''), lb=it.liveLabel||'Visit live site', lc=String(it.liveColor||'').toLowerCase(), lv=lc==='text'?'var(--text)':(/^#[0-9a-f]{6}$/.test(lc)?lc:'');
       live='<span class="pj-live"'+(lv?' style="--lv:'+lv+'"':'')+' role="link" tabindex="0" data-live="'+esc(u.href)+'" aria-label="'+esc(lb+' — '+host+' (opens in a new tab)')+'"><span class="lv-dot" aria-hidden="true"></span><span class="lv-t" aria-hidden="true"><span class="lv-w"><span class="lv-in"><span>'+esc(lb)+'</span><span>'+esc(host)+'</span></span></span></span><span class="lv-arr" aria-hidden="true">'+LV_ARR+LV_ARR+'</span></span>'; } }catch(_){}
-    return '<a class="pj-row" href="'+href+'" data-ak-transient>'+
+    return '<a class="pj-row'+(hid?' pj-hid':'')+'" href="'+href+'" data-ak-transient>'+
       '<div class="pj-rt"><div class="pj-rmeta"><strong>'+esc(tagText(it.tag||'Project'))+'</strong>'+(when?' · '+esc(when):'')+'</div>'+
       '<h3 class="pj-rh">'+esc(it.title||'Untitled')+'</h3>'+(pts?'<ul class="pj-rp"'+(it.bullet?' data-b="'+esc(it.bullet)+'"':'')+(it.descWeight==='bold'?' data-w="bold"':'')+'>'+pts+'</ul>':'')+live+'</div>'+
       '<div class="pj-rmedia'+(it.cover?'':' empty')+'"'+fp+' data-i="'+esc((it.title||'?').trim().charAt(0).toUpperCase())+'">'+
@@ -1958,7 +1947,7 @@ document.querySelectorAll('.reveal').forEach(el=>revealIO.observe(el));
   track.addEventListener('mouseover',e=>{ const r=e.target.closest('.pj-row'); if(r===rowOn) return; rowOn=r; if(r) retype(r.querySelector('.pj-rh')); });
   track.addEventListener('mouseleave',()=>{ rowOn=null; });
   track.addEventListener('focusin',e=>{ const r=e.target.closest('.pj-row'); if(r) retype(r.querySelector('.pj-rh')); });
-  if(window.AK_SCROLL_OPEN) AK_SCROLL_OPEN.watch(track,'.pj-row',r=>retype(r.querySelector('.pj-rh'),true));
+  if(window.AK_SCROLL_OPEN) AK_SCROLL_OPEN.watch(track,'.pj-row:not(.pj-hid)',r=>retype(r.querySelector('.pj-rh'),true));
   function placeThumb(tab,instant){
     if(!tab) return;
     if(instant){ thumb.style.transition='none'; }
@@ -2016,13 +2005,135 @@ document.querySelectorAll('.reveal').forEach(el=>revealIO.observe(el));
     if(reduce||!rail) return;
     rail.animate([{translate:(dir*70)+'px 0',opacity:0},{translate:'0 0',opacity:1}],{duration:750,easing:'cubic-bezier(.16,1,.3,1)'});
   }
+  /* ---- UI/UX list: top MORE rows; "Show all" opens the rest in place. More than SCROLL projects: the open list is a scroll panel with its own bar ---- */
+  let MORE=3, SCROLL=8; const HEAD=66, CHEV='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  /* the two numbers live on #pj (data-more / data-scroll, 0 = never scroll) — admin changes them in the "Project list" sheet; Publish bakes them */
+  const cfgNum=(v,d)=>{ const n=parseInt(v,10); return isNaN(n)?d:n; };
+  function readCfg(){ MORE=Math.max(1,Math.min(20,cfgNum(root.dataset.more,3))); const s=cfgNum(root.dataset.scroll,8); SCROLL=s<=0?0:Math.max(MORE+1,Math.min(60,s)); }
+  readCfg();
+  new MutationObserver(()=>{ const m=MORE,s=SCROLL; readCfg(); if((m!==MORE||s!==SCROLL)&&cur===SHOW&&data[SHOW]) render(SHOW,0); }).observe(root,{attributes:true,attributeFilter:['data-more','data-scroll']});
+  const isAdm=()=>document.body.classList.contains('ak-on');
+  let admWas=isAdm();
+  new MutationObserver(()=>{ const a=isAdm(); if(a===admWas) return; admWas=a; if(cur===SHOW&&data[SHOW]) render(SHOW,0); }).observe(document.body,{attributes:true,attributeFilter:['class']});
+  const SLIDERS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>';
+  function openCfg(){
+    const E=window.AK_EDIT; if(!E||!E.sheet) return;
+    if(!document.getElementById('pjsCss')){ const s=document.createElement('style'); s.id='pjsCss'; s.setAttribute('data-ak-transient','');
+      s.textContent='.pjs-r{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line,#373634);transition:opacity .2s}.pjs-r.off{opacity:.38;pointer-events:none}.pjs-l{flex:1;min-width:0;display:grid;gap:3px}.pjs-l b{font-size:.88rem;color:var(--text,#fff)}.pjs-l span{font-size:.74rem;line-height:1.4;color:var(--muted,#C9C8C6)}.pjs-st{flex:none;display:flex;align-items:center;border:1px solid var(--line,#373634);border-radius:12px;overflow:hidden}.pjs-st button{width:44px;height:44px;border:0;background:transparent;color:var(--text,#fff);font-size:1.2rem;line-height:1;cursor:pointer;transition:background-color .15s}.pjs-st button:hover{background:color-mix(in srgb,var(--text,#fff) 9%,transparent)}.pjs-st button:disabled{opacity:.28;cursor:default;background:transparent}.pjs-st button:focus-visible{outline:2px solid var(--accent,#E5783A);outline-offset:-2px}.pjs-st output{min-width:40px;text-align:center;font:700 1rem/1 Inter,sans-serif;color:var(--text,#fff);font-variant-numeric:tabular-nums}.pjs-now{margin:6px 0 4px;padding:11px 13px;border-radius:11px;background:color-mix(in srgb,var(--text,#fff) 5%,transparent);font-size:.78rem;line-height:1.55;color:var(--muted,#C9C8C6)}.pjs-now b{color:var(--text,#fff)}';
+      document.head.appendChild(s); }
+    const f0={m:root.getAttribute('data-more'),s:root.getAttribute('data-scroll')}, n=(data[SHOW]||[]).length;
+    const st={m:MORE,s:SCROLL||Math.max(MORE+1,8),on:SCROLL>0};
+    let saved=false;
+    const stepper=(k,lbl)=>'<div class="pjs-st" data-k="'+k+'"><button type="button" data-d="-1" aria-label="Fewer '+lbl+'">−</button><output aria-live="polite"></output><button type="button" data-d="1" aria-label="More '+lbl+'">+</button></div>';
+    const restore=()=>{ ['m','s'].forEach(k=>{ const a=k==='m'?'data-more':'data-scroll'; if(f0[k]==null) root.removeAttribute(a); else root.setAttribute(a,f0[k]); }); };
+    E.sheet((box,close)=>{
+      box.innerHTML='<h3>UI/UX list on Home</h3><div class="sub">How many projects show before “Show all”, and when the opened list scrolls inside its own panel.</div>'+
+        '<div class="pjs-r"><div class="pjs-l"><b>Shown at first</b><span>Rows above the Show all button</span></div>'+stepper('m','rows')+'</div>'+
+        '<div class="pjs-r"><div class="pjs-l"><b>Scroll bar for long lists</b><span>The opened list scrolls in a panel with its own bar</span></div><button type="button" class="aks-tg" role="switch" aria-label="Scroll bar for long lists"></button></div>'+
+        '<div class="pjs-r" data-r="s"><div class="pjs-l"><b>When there are more than</b><span>projects in the list</span></div>'+stepper('s','projects')+'</div>'+
+        '<p class="pjs-now"></p>'+
+        '<div class="aks-acts" style="border:0;padding:10px 0 0"><button type="button" class="aks-b" data-a="def">Default</button><button type="button" class="aks-b" data-a="x">Cancel</button><button type="button" class="aks-b pri" data-a="ok">Save</button></div>';
+      const tg=box.querySelector('.aks-tg'), now=box.querySelector('.pjs-now');
+      function paint(preview){
+        st.m=Math.max(1,Math.min(20,st.m)); st.s=Math.max(st.m+1,Math.min(60,st.s));
+        box.querySelectorAll('.pjs-st').forEach(s=>{ const k=s.dataset.k, v=st[k], lo=k==='m'?1:st.m+1, hi=k==='m'?20:60;
+          s.querySelector('output').textContent=v; s.querySelector('[data-d="-1"]').disabled=v<=lo; s.querySelector('[data-d="1"]').disabled=v>=hi; });
+        tg.setAttribute('aria-checked',st.on?'true':'false'); box.querySelector('[data-r="s"]').classList.toggle('off',!st.on);
+        const scr=st.on&&n>st.s;
+        now.innerHTML='You have <b>'+n+' project'+(n===1?'':'s')+'</b>. '+(n<=st.m?'All of them show — no Show all button.':'<b>'+st.m+'</b> show; Show all opens the other '+(n-st.m)+(scr?' in a scroll panel with its own bar.':' in place, no scroll bar.'));
+        if(preview){ root.setAttribute('data-more',st.m); root.setAttribute('data-scroll',st.on?st.s:0); }
+      }
+      box.addEventListener('click',e=>{
+        const d=e.target.closest('[data-d]'); if(d){ const k=d.parentNode.dataset.k; st[k]+=+d.dataset.d; paint(true); return; }
+        if(e.target.closest('.aks-tg')){ st.on=!st.on; paint(true); return; }
+        const a=e.target.closest('[data-a]'); if(!a) return;
+        if(a.dataset.a==='def'){ st.m=3; st.s=8; st.on=true; paint(true); return; }
+        if(a.dataset.a==='x'){ close(); return; }
+        const want={'data-more':String(st.m),'data-scroll':String(st.on?st.s:0)};
+        const om=E.origAttr?E.origAttr(root,'data-more'):undefined, os=E.origAttr?E.origAttr(root,'data-scroll'):undefined;
+        saved=true;
+        if(om===want['data-more']&&os===want['data-scroll']&&E.dropAttr){ restore(); E.dropAttr(root,['data-more','data-scroll']); root.setAttribute('data-more',want['data-more']); root.setAttribute('data-scroll',want['data-scroll']); }
+        else { restore(); E.setAttr(root,want); }
+        if(E.toast) E.toast('Project list saved — ships with your next publish');
+        close();
+      });
+      paint(false);
+    },false,()=>{ if(!saved) restore(); });
+  }
+  /* admin bar tool + ⌘K entry (the bar is built after login, so wait for it) */
+  const barSeen=new WeakSet();
+  const hookBar=()=>{ const b=document.querySelector('.aks-bar'), E=window.AK_EDIT; if(b&&E&&E.addTool&&!barSeen.has(b)){ barSeen.add(b); E.addTool('Project list',SLIDERS,openCfg); } };
+  new MutationObserver(hookBar).observe(document.body,{childList:true}); hookBar();
+  function boxInit(box,want){
+    const btn=box.querySelector('.pj-all'), lbl=btn.querySelector('.pa-t'), html=document.documentElement, list=box.querySelector('.pj-list'), sb=box.querySelector('.pj-sb'), th=sb&&sb.firstChild;
+    const rows=()=>[...box.querySelectorAll('.pj-row')], max=()=>Math.max(0,list.scrollHeight-list.clientHeight);
+    function mark(on){ lbl.textContent=on?'Show less':'Show all'; btn.setAttribute('aria-expanded',on?'true':'false'); box.classList.toggle('open',on); if(sb) list.toggleAttribute('data-so-box',on); }
+    /* scroll panel (> SCROLL projects): thumb + edge fades follow the list; drag the thumb, click the track to glide, wheel over it scrolls the list */
+    let ts=36, tt=1, rq=0, drag=null;
+    function paint(){
+      rq=0; if(!sb) return; const m=max(), on=box.classList.contains('open')&&m>1, st=list.scrollTop;
+      box.classList.toggle('sc',on); list.classList.toggle('ft',on&&st>2); list.classList.toggle('fb',on&&st<m-2);
+      if(!on) return;
+      const rh=sb.clientHeight; ts=Math.max(36,Math.round(rh*list.clientHeight/list.scrollHeight)); tt=Math.max(1,rh-ts);
+      th.style.height=ts+'px'; th.style.transform='translateY('+(tt*st/m).toFixed(1)+'px)';
+    }
+    const req=()=>{ if(sb&&!rq) rq=requestAnimationFrame(paint); };
+    if(sb){
+      list.addEventListener('scroll',()=>{ req(); if(window.AK_SCROLL_OPEN) AK_SCROLL_OPEN.refresh(); },{passive:true});
+      if('ResizeObserver' in window){ const ro=new ResizeObserver(req); ro.observe(list); rows().forEach(r=>ro.observe(r)); }
+      sb.addEventListener('pointerdown',e=>{
+        if(e.button>0) return; e.preventDefault();
+        const y=e.clientY-sb.getBoundingClientRect().top, m=max(), at=tt*list.scrollTop/(m||1);
+        if(y<at||y>at+ts){ list.scrollTo({top:Math.max(0,Math.min(m,(y-ts/2)/tt*m)),behavior:reduce?'auto':'smooth'}); return; }
+        drag={y:e.clientY,st:list.scrollTop}; sb.classList.add('drag'); try{ sb.setPointerCapture(e.pointerId); }catch(_){}
+      });
+      sb.addEventListener('pointermove',e=>{ if(drag) list.scrollTop=drag.st+(e.clientY-drag.y)*max()/tt; });
+      const end=()=>{ if(drag){ drag=null; sb.classList.remove('drag'); } };
+      ['pointerup','pointercancel','lostpointercapture'].forEach(t=>sb.addEventListener(t,end));
+      sb.addEventListener('wheel',e=>{ const m=max(); if((e.deltaY<0&&list.scrollTop>0)||(e.deltaY>0&&list.scrollTop<m)){ e.preventDefault(); list.scrollTop+=e.deltaY; } },{passive:false});
+    }
+    /* open: rows 4+ appear under row 3 (page holds still) and rise in; as a scroll panel the page settles it under the header with row 3 held
+       where it was, then the list glides to row 4. close: back to 3 rows with the button held under the pointer */
+    function setOpen(on){
+      const rs=rows();
+      html.style.overflowAnchor='none'; html.style.scrollBehavior='auto';
+      if(on){
+        const r3=rs[MORE-1], yb=r3.getBoundingClientRect().bottom;
+        rs.forEach(r=>r.classList.remove('pj-hid')); mark(true);
+        if(sb){
+          window.scrollTo({top:box.getBoundingClientRect().top+scrollY-HEAD-14,left:0,behavior:'instant'});
+          const pt=list.getBoundingClientRect().top, h=list.clientHeight;
+          list.scrollTop=Math.max(0,r3.offsetTop+r3.offsetHeight-(Math.max(pt+80,Math.min(pt+h,yb))-pt));
+          const to=Math.max(0,rs[MORE].offsetTop-6);
+          if(reduce) list.scrollTop=to; else list.scrollTo({top:to,behavior:'smooth'});
+        }
+        if(!reduce) rs.slice(MORE,sb?MORE+3:undefined).forEach((r,i)=>r.animate([{opacity:0,translate:'0 28px'},{opacity:1,translate:'0 0'}],{duration:700,delay:40+i*90,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+      } else {
+        const b=btn.getBoundingClientRect().top;
+        list.scrollTop=0;
+        rs.forEach((r,i)=>{ if(i>=MORE){ r.classList.add('pj-hid'); r.classList.remove('is-on','is-open'); } }); mark(false);
+        const d=btn.getBoundingClientRect().top-b; if(Math.abs(d)>.5) window.scrollBy({top:d,left:0,behavior:'instant'});
+      }
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ html.style.overflowAnchor=''; html.style.scrollBehavior=''; }));
+      req(); if(window.AK_SCROLL_OPEN) AK_SCROLL_OPEN.refresh();
+    }
+    btn.addEventListener('click',()=>setOpen(!box.classList.contains('open')));
+    /* back from project 4+: arrive with every row shown (scroll panel: scrolled to that project) */
+    if(want>=MORE){ mark(true); if(sb) requestAnimationFrame(()=>{ const r=rows()[want]; if(r) list.scrollTop=Math.max(0,r.offsetTop-6); req(); }); }
+    req();
+  }
   function render(k,dir){
     const tab=tabFor(k), items=data[k]||[];
     root.dataset.cat=k; N=items.length; loop=N>1; pause(); clearTimeout(settleT);
     root.classList.toggle('pj-show',k===SHOW&&N>0);
     if(k===SHOW&&N){
-      track.innerHTML='<div class="pj-list" data-ak-transient>'+items.map(it=>rowHTML(it,tab)).join('')+'</div>';
+      readCfg();
+      const many=N>MORE, scr=SCROLL>0&&N>SCROLL, want=startId?items.findIndex(x=>x.id===startId):-1, open=many&&want>=MORE;
+      track.innerHTML='<div class="pj-box'+(scr?' scroll':'')+'" data-ak-transient><div class="pj-win"><div class="pj-list" id="pjList">'+items.map((it,i)=>rowHTML(it,tab,many&&!open&&i>=MORE)).join('')+'</div>'+(scr?'<div class="pj-sb" aria-hidden="true"><i></i></div>':'')+'</div>'+
+        (many?'<div class="pj-more">'+(many?'<button type="button" class="pj-all" aria-controls="pjList" aria-expanded="false"><span class="pa-t">Show all</span>'+CHEV+'</button>':'')+
+          '</div>':'')+'</div>';
       rail=null; cards=[]; N=0; startId=null; foot.classList.add('static'); rowOn=null;
+      if(many) boxInit(track.firstChild,open?want:-1);
       if(window.AK_SCROLL_OPEN) AK_SCROLL_OPEN.refresh();
       track.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{ const m=im.parentNode; im.remove(); if(m) m.classList.add('empty'); },{once:true}));
       if(seen&&!reduce) track.firstChild.animate([{translate:(dir*70)+'px 0',opacity:0},{translate:'0 0',opacity:1}],{duration:750,easing:'cubic-bezier(.16,1,.3,1)'});
@@ -2049,7 +2160,7 @@ document.querySelectorAll('.reveal').forEach(el=>revealIO.observe(el));
     panel.setAttribute('aria-labelledby',tab.id);
     placeThumb(tab,from<0);
     cur=k; pause(); clearTimeout(settleT);
-    const out=rail||track.querySelector('.pj-list');
+    const out=rail||track.querySelector('.pj-box');
     if(!out||reduce||from<0||!data[k]){ render(k,dir); return; }
     const a=out.animate([{translate:'0 0',opacity:1},{translate:(-dir*70)+'px 0',opacity:0}],{duration:260,easing:'cubic-bezier(.55,0,.8,.35)',fill:'forwards'});
     /* never hang on the animation clock (background tabs get no frames) */
@@ -2140,7 +2251,7 @@ document.querySelectorAll('.reveal').forEach(el=>revealIO.observe(el));
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(force);
   /* warm the project page + its script in the HTTP cache as soon as the rail is touched, so a card opens instantly */
   const warmed={};
-  function warm(){ const t=tabFor(cur); if(!t) return; [t.dataset.href,'admin.js?v=106'].forEach(u=>{ if(warmed[u]) return; warmed[u]=1;
+  function warm(){ const t=tabFor(cur); if(!t) return; [t.dataset.href,'admin.js?v=112'].forEach(u=>{ if(warmed[u]) return; warmed[u]=1;
     const l=document.createElement('link'); l.rel='prefetch'; l.href=u; document.head.appendChild(l); }); }
   track.addEventListener('pointerenter',warm); track.addEventListener('touchstart',warm,{passive:true}); panel.addEventListener('focusin',warm);
   /* UI/UX opens on every fresh load / reload; coming BACK from a project (Back link or browser back) restores that category + card */
@@ -2157,26 +2268,34 @@ document.querySelectorAll('.reveal').forEach(el=>revealIO.observe(el));
   })))).then(()=>render(cur,1));
 })();
 
-/* ============ return directly to Projects — instant, no stutter ============ */
-if(location.hash==='#work'){
-  const work=document.getElementById('work');
-  const htmlEl=document.documentElement;
-  const prevBehavior=htmlEl.style.scrollBehavior;
+/* ============ arriving at a section — #work (a project's Home link) · #experience / #skills / #contact (About's Work menu): instant, no stutter ============ */
+(function(){
+  const id=(location.hash||'').slice(1), sec=/^(work|experience|skills|contact)$/.test(id)?document.getElementById(id):null;
+  if(!sec) return;
+  const htmlEl=document.documentElement, prevBehavior=htmlEl.style.scrollBehavior, hd=document.querySelector('header');
   // 1) Kill the browser's own fragment scroll — it lands at the section's true top, then
   //    our header-offset correction would visibly hop it 66px. Removing the hash stops that.
   try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
   // 2) All corrections must be INSTANT, never smooth, or they animate against layout shifts.
   htmlEl.style.scrollBehavior='auto';
-  const target=()=> work ? work.getBoundingClientRect().top+window.pageYOffset-66 : 0;
-  const pin=()=>{ const y=target(); if(Math.abs(window.pageYOffset-y)>1) window.scrollTo(0,y); };
+  // layout position (offsetTop) — ignores the akSecIn entrance transform on #experience / #skills
+  const top=n=>{ let y=0; for(;n;n=n.offsetParent) y+=n.offsetTop; return y; };
+  const target=()=>Math.max(0,top(sec)-((hd&&hd.offsetHeight)||66));
+  let done=false, ro=null;
+  const pin=()=>{ if(done) return; const y=target(); if(Math.abs(window.pageYOffset-y)>1) window.scrollTo(0,y); };
+  // 3) Follow the target while the page above it is still filling in (project list, flight map, fonts) —
+  //    content above Experience / Skills grows after the first paint. The reader's first wheel / touch / key ends it.
+  const EV=['wheel','touchstart','pointerdown','keydown'];
+  const stop=()=>{ if(done) return; done=true; if(ro) ro.disconnect(); EV.forEach(t=>removeEventListener(t,stop,true)); htmlEl.style.scrollBehavior=prevBehavior||''; };
+  EV.forEach(t=>addEventListener(t,stop,{capture:true,passive:true}));
+  if(window.ResizeObserver){ ro=new ResizeObserver(pin); ro.observe(document.body); }
   pin();
-  // 3) Track the target with a tight instant loop for a short settle window. Once layout is
-  //    stable each correction is a no-op (guarded), so it sits perfectly still — no hops.
   const t0=performance.now();
-  (function track(){ pin(); if(performance.now()-t0<700) requestAnimationFrame(track);
-    else htmlEl.style.scrollBehavior=prevBehavior||''; })();
+  (function track(){ pin(); if(!done&&performance.now()-t0<700) requestAnimationFrame(track); })();
+  addEventListener('load',pin);
   if(document.fonts) document.fonts.ready.then(pin);
-}
+  setTimeout(stop,id==='work'?1200:4000);
+})();
 
 /* ============ helpers ============ */
 function cssVar(name){ return getComputedStyle(root).getPropertyValue(name).trim(); }
@@ -2538,122 +2657,6 @@ document.querySelectorAll('.gravity-card').forEach((card,idx)=>{
   card.addEventListener('pointerleave',()=>{ tx=0; ty=0; active=false; kick(); });
 })();
 
-/* Resume: open PDF inline in an overlay viewer (sandbox-safe) */
-(function(){
-  const btn=document.getElementById('resumeBtn');
-  const viewer=document.getElementById('resumeViewer');
-  const frame=document.getElementById('rvFrame');
-  const closeBtn=document.getElementById('rvClose');
-  const openLink=document.getElementById('rvOpen');
-  const dlLink=document.getElementById('rvDownload');
-  if(!btn||!viewer) return;
-  let cachedUrl=null;
-  async function getUrl(){
-    if(window.__akResumeURL) return window.__akResumeURL;
-    if(cachedUrl) return cachedUrl;
-    const res=await fetch(btn.href);
-    if(!res.ok) throw new Error(res.status);
-    cachedUrl=URL.createObjectURL(await res.blob());
-    return cachedUrl;
-  }
-  function open(){ ensureReplaceBtn(); viewer.classList.add('open'); viewer.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
-  function close(){ viewer.classList.remove('open'); viewer.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
-  btn.addEventListener('click',async e=>{
-    /* no inline PDF viewer (Android Chrome, some in-app browsers) → let the link open the PDF itself */
-    if(navigator.pdfViewerEnabled===false) return;
-    e.preventDefault();
-    try{ const u=await getUrl(); frame.src=u; openLink.href=u; if(dlLink) dlLink.href=u; }
-    catch(err){ frame.src=btn.href; openLink.href=btn.href; if(dlLink) dlLink.href=btn.href; }
-    open();
-  });
-  closeBtn.addEventListener('click',close);
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&viewer.classList.contains('open')) close(); });
-
-  /* ---- résumé replace (admin) + load a stored override (shared with site export) ---- */
-  const RKEY='ak-resume-pdf';
-  function rdb(){ return new Promise((res,rej)=>{ const q=indexedDB.open('ak-portfolio',1); q.onupgradeneeded=()=>{ if(!q.result.objectStoreNames.contains('kv')) q.result.createObjectStore('kv'); }; q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }
-  function rget(k){ return rdb().then(d=>new Promise(r=>{ const x=d.transaction('kv').objectStore('kv').get(k); x.onsuccess=()=>r(x.result); x.onerror=()=>r(null); })); }
-  function rset(k,v){ return rdb().then(d=>new Promise((r,j)=>{ const t=d.transaction('kv','readwrite'); t.objectStore('kv').put(v,k); t.oncomplete=()=>r(); t.onerror=()=>j(t.error); })); }
-  function rdel(k){ return rdb().then(d=>new Promise(r=>{ const t=d.transaction('kv','readwrite'); t.objectStore('kv').delete(k); t.oncomplete=()=>r(); t.onerror=()=>r(); })); }
-  function applyResume(dataURL){
-    if(!dataURL) return;
-    fetch(dataURL).then(r=>r.blob()).then(b=>{
-      const url=URL.createObjectURL(b);
-      window.__akResumeURL=url; cachedUrl=url;
-      document.querySelectorAll('a.resume-btn,a.mm-resume,a[href*="Ajay-Katta-uiux-product-designer"]').forEach(a=>a.href=url);
-      if(dlLink) dlLink.href=url;
-      if(openLink) openLink.href=url;
-      if(viewer.classList.contains('open')) frame.src=url;
-    }).catch(()=>{});
-  }
-  /* No local override → make sure the published file isn't served from cache after a
-     replace + publish (same filename, new bytes). Stamp links with its last-modified. */
-  function bustPublished(){
-    const links=[...document.querySelectorAll('a[href*="Ajay-Katta-uiux-product-designer"]')];
-    if(!links.length) return;
-    const src=links[0].getAttribute('href').split('?')[0];
-    fetch(src,{method:'HEAD',cache:'no-store'}).then(r=>{
-      const lm=r.headers.get('last-modified')||r.headers.get('etag'); if(!lm) return;
-      const v=src+'?v='+encodeURIComponent(String(lm).replace(/\W+/g,'').slice(-12));
-      links.forEach(a=>{ if(a.getAttribute('href').indexOf('?')<0) a.href=v; });
-      if(dlLink&&dlLink.getAttribute('href').indexOf('?')<0) dlLink.href=v;
-    }).catch(()=>{});
-  }
-  /* A locally replaced PDF must NOT outlive a newer publish: if the file shipped in the
-     repo is more recent than the local override, drop the override and use the real file. */
-  function publishedTime(){
-    const a=document.querySelector('a[href*="Ajay-Katta-uiux-product-designer"]');
-    if(!a) return Promise.resolve(0);
-    return fetch(a.getAttribute('href').split('?')[0],{method:'HEAD',cache:'no-store'})
-      .then(r=>{ const lm=r.headers.get('last-modified'); return lm?Date.parse(lm)||0:0; }).catch(()=>0);
-  }
-  rget(RKEY).then(async d=>{
-    if(!d){ bustPublished(); return; }
-    const at=Number(await rget(RKEY+'-at'))||0;
-    const pub=await publishedTime();
-    if(pub && pub>at){ await rdel(RKEY); await rdel(RKEY+'-at'); bustPublished(); return; }
-    applyResume(d);
-  }).catch(()=>bustPublished());
-
-  const isAdmin=()=>{ try{ return sessionStorage.getItem('ak-admin-unlocked')==='1'; }catch(e){ return false; } };
-  // Build the admin-only "Replace" control. Idempotent + re-runnable so it also
-  // appears when admin is unlocked AFTER the page has loaded (the usual flow).
-  function ensureReplaceBtn(){
-    const actions=viewer.querySelector('.rv-actions');
-    if(!actions) return;
-    const existing=actions.querySelector('.rv-replace');
-    if(!isAdmin()){ if(existing) existing.remove(); return; }
-    if(existing) return;
-    const fi=document.createElement('input');
-    fi.type='file'; fi.accept='application/pdf'; fi.style.display='none';
-    const rb=document.createElement('button');
-    rb.type='button'; rb.className='rv-link rv-replace'; rb.title='Replace the résumé PDF (admin)';
-    rb.style.display='inline-flex'; rb.style.alignItems='center'; rb.style.gap='6px'; rb.style.cursor='pointer';
-    rb.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 15-6.7L21 7"/><path d="M21 3v4h-4"/><path d="M21 13a9 9 0 0 1-15 6.7L3 17"/><path d="M3 21v-4h4"/></svg><span>Replace</span>';
-    rb.appendChild(fi);
-    rb.addEventListener('click',e=>{ if(e.target!==fi){ e.preventDefault(); e.stopPropagation(); fi.click(); } });
-    fi.addEventListener('change',()=>{
-      const f=fi.files[0]; if(!f) return;
-      if(f.type!=='application/pdf'){ alert('Please choose a PDF file.'); return; }
-      const fr=new FileReader();
-      fr.onload=()=>{ Promise.all([rset(RKEY,fr.result),rset(RKEY+'-at',Date.now())]).then(()=>{ applyResume(fr.result); if(viewer.classList.contains('open')&&window.__akResumeURL) frame.src=window.__akResumeURL; alert('Résumé updated. Use Admin → Publish to ship it to the live site.'); }); };
-      fr.readAsDataURL(f);
-    });
-    actions.insertBefore(rb, closeBtn);
-    // admin escape hatch: forget the local replacement and go back to the published PDF
-    if(!actions.querySelector('.rv-usepub')){
-      const ub=document.createElement('button');
-      ub.type='button'; ub.className='rv-link rv-usepub'; ub.textContent='Use published';
-      ub.title='Discard the locally replaced PDF and use the file in the repo';
-      ub.style.cursor='pointer';
-      ub.addEventListener('click',()=>{ Promise.all([rdel(RKEY),rdel(RKEY+'-at')]).then(()=>location.reload()); });
-      actions.insertBefore(ub, closeBtn);
-    }
-  }
-  ensureReplaceBtn();
-  // Re-evaluate whenever admin mode is toggled on the home page.
-  document.addEventListener('ak-admin-mode', ensureReplaceBtn);
-})();
 </script>
 <script>
 /* ============ experience · data + admin editor + drone flight map ============

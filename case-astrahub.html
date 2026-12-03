@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('ak-theme');}catch(e){}d.dataset.theme=(t==='light'||t==='dark')?t:'dark';})();</script>
+<title>Astrahub — recruitment &amp; automation website case study · Ajay Katta</title>
+<meta name="description" content="Astrahub, a recruitment and UiPath automation website by Ajay Katta: one site with three front doors for clients, employers and job seekers, designed, written and built in three weeks.">
+<meta name="author" content="Ajay Katta">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111318'/><text x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='29' font-weight='700' fill='%23FF6B5C' text-anchor='middle'>AK</text></svg>">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajay Katta">
+<meta property="og:title" content="Astrahub — recruitment &amp; automation website case study · Ajay Katta">
+<meta property="og:description" content="One site, three front doors: clients, employers and job seekers. Structure, brand, copy, design and build, live in three weeks.">
+<meta property="og:image" content="media/ui-ux/astrahub-cover.webp?v=5">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Astrahub — recruitment &amp; automation website case study · Ajay Katta">
+<meta name="twitter:description" content="One site, three front doors: clients, employers and job seekers. Structure, brand, copy, design and build, live in three weeks.">
+<meta name="twitter:image" content="media/ui-ux/astrahub-cover.webp?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/ui-ux/astrahub-cover.webp?v=5" fetchpriority="high">
+<link rel="stylesheet" href="case.css?v=12">
+<style>
+:root{--k-acc:#DA951B; --k-acci:#F0B04A; --k-stage:#0A0A0A; --k-ph1:#1A1A1A; --k-ph2:#222222; --k-sh:rgba(0,0,0,.28);}
+[data-theme="light"]{--k-acci:#8A5A06; --k-stage:#F5F5F5; --k-ph1:#F3F3F3; --k-ph2:#E8E8E8; --k-sh:rgba(0,0,0,.12);}
+/* Astrahub additions: stacked flows */
+.flow-b+.flow-b{margin-top:12px}
+.note-q{max-width:680px}.note-q .note-p+.note-p{margin-top:10px}
+</style>
+<script src="site-content.js?v=73"></script>
+</head>
+<body>
+
+<header class="tb" id="top">
+  <div class="tb-in">
+    <a class="tb-back tb-home" href="index.html#work" aria-label="Home — projects"><span class="hicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11.2 12 4l9 7.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.6V20h13V9.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hm-lbl">Home</span></a>
+    <div class="tb-r"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light mode" data-ak-noedit><span class="lamp" aria-hidden="true"><span class="lamp-shade"></span><span class="lamp-rays"></span><span class="knob" id="knob">🌙</span><span class="lamp-chain"></span></span></button></div>
+  </div>
+  <nav class="ak-cbar" aria-label="Case studies" data-ak-noedit></nav>
+  <div class="pg" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<div class="wrap">
+
+  <nav class="lyr" id="lyr" aria-label="Case study steps" data-ak-noedit>
+    <div class="lyr-hd">
+      <div class="rg"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle class="r0" cx="18" cy="18" r="16"></circle><circle class="r1" id="ring" cx="18" cy="18" r="16"></circle></svg><span id="pct">0%</span></div>
+      <div style="min-width:0">
+        <div class="lyr-nm">Astrahub</div>
+        <div id="lyrRead">0 of 9 steps</div>
+      </div>
+    </div>
+    <div class="lyr-l" id="lyrList"><span class="rl" aria-hidden="true"></span><span class="rl2" id="rail" aria-hidden="true"></span></div>
+    <div class="lyr-sep"></div>
+    <a class="lyr-a" id="lyrNext" href="#f-02"><span class="sm">Next</span><span class="gr" id="lyrNextT">Problem statement</span><span class="ar" aria-hidden="true">↓</span></a>
+    <a class="lyr-a bl" href="https://astrahub.in/" target="_blank" rel="noopener"><span class="gr">Visit astrahub.in</span><span aria-hidden="true">↗</span></a>
+  </nav>
+
+  <main class="cs" id="cs" data-ak-list="frame" data-ak-items=".fr" data-ak-axis="y" data-ak-own>
+
+    <section class="fr" id="f-01" data-frame data-screen-label="01 Overview">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>01 Overview</span></div>
+      <div class="fb" data-ak-list="box" data-ak-items=":not(.hn):not(.dmn)" data-ak-axis="y" data-ak-own>
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <div class="ov">
+          <div class="ov-t">
+            <div class="chips" data-ak-list="tag" data-ak-items=".chip" data-ak-id="ah-tags"><span class="chip">Recruitment</span><span class="chip">UiPath automation</span><span class="chip">Website</span><span class="chip">Brand identity</span></div>
+            <h1 class="h1">Astrahub</h1>
+            <p class="tag"><span>One site, three front doors,</span> <span class="dim">live in three weeks.</span></p>
+            <p class="lead">A website for a Hyderabad recruitment and UiPath automation company that serves clients, employers and job seekers. I shaped the structure, brand and copy, designed every page and built it, solo.</p>
+          </div>
+          <div class="props">
+            <div class="props-h"><b>Properties</b><span>Project</span></div>
+            <div class="props-b" data-ak-list="property" data-ak-items=".pr" data-ak-axis="y" data-ak-id="ah-props">
+              <div class="pr"><span class="pk">Type</span><span class="pv">Client website</span></div>
+              <div class="pr"><span class="pk">Role</span><span class="pv">Designer &amp; developer, end to end</span></div>
+              <div class="pr"><span class="pk">Timeline</span><span class="pv">3 weeks · live 1 Dec 2026</span></div>
+              <div class="pr"><span class="pk">Platform</span><span class="pv">Web · desktop &amp; mobile</span></div>
+              <div class="pr" style="align-items:center"><span class="pk">Tools</span><span class="tools" data-ak-list="tool" data-ak-items=".tool"><span class="tool">Figma</span><span class="tool">Claude</span><span class="tool">HTML / CSS / JS</span><span class="tool">Search Console</span></span></div>
+            </div>
+            <div class="pr fill"><span class="pk">Fill</span><span class="sw"><i></i><span>#DA951B</span><span>100%</span></span></div>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="sub"><span class="mono" aria-hidden="true">#</span><span>Cover</span></div>
+          <img class="cover" src="media/ui-ux/astrahub-cover.webp?v=5" alt="Astrahub cover" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-02" data-frame data-screen-label="02 Problem statement">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>02 Problem statement</span></div>
+      <div class="fb" data-ak-list="box" data-ak-items=":not(.hn):not(.dmn)" data-ak-axis="y" data-ak-own>
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <div class="sel">
+          <span class="sel-t" aria-hidden="true">T&nbsp; Problem</span>
+          <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span>
+          <h2 class="h2"><span>Three audiences, one company.</span> <span class="dim">Each needs a different next step.</span></h2>
+        </div>
+        <p class="lead">Astrahub delivers UiPath automation projects, hires for companies and helps people find work. One generic site would speak to none of them. The brief came down to four things:</p>
+        <div class="g g-4 blk" data-ak-list="point" data-ak-items=".pt" data-ak-id="ah-points">
+          <div class="pt"><div class="pt-n">01</div><div class="pt-t">Three very different visitors.</div><div class="pt-d">An IT lead, a hiring manager and a job seeker land on the same home page.</div></div>
+          <div class="pt"><div class="pt-n">02</div><div class="pt-t">Twelve services to explain.</div><div class="pt-d">Four for each audience, without a wall of text.</div></div>
+          <div class="pt"><div class="pt-n">03</div><div class="pt-t">A young brand to trust.</div><div class="pt-d">Placing talent since 2020, so the proof has to show early.</div></div>
+          <div class="pt"><div class="pt-n">04</div><div class="pt-t">Enquiries to the right team.</div><div class="pt-d">Each visitor’s details should reach the people who can help.</div></div>
+        </div>
+        <div class="ask"><span class="ask-q">Is this for me, and who do I talk to?</span><span class="ask-n">What every visitor needs answered on the first screen.</span></div>
+        <div class="note">
+          <span class="av" aria-hidden="true">AK</span>
+          <div class="note-b">
+            <div class="note-h"><b>Ajay Katta</b><span>Design note</span></div>
+            <p class="note-p">The site didn’t need more content. It needed to route people fast: say who you are, see your four services, then talk to the right team.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-03" data-frame data-screen-label="03 Audiences">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>03 Audiences</span></div>
+      <div class="fb" data-ak-list="box" data-ak-items=":not(.hn):not(.dmn)" data-ak-axis="y" data-ak-own>
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Three audiences,</span> <span class="dim">twelve services, one site.</span></h2>
+        <p class="lead">Before any layout I mapped what each visitor comes for and what they need to see before they get in touch.</p>
+        <div class="g g-4 blk" data-ak-list="method" data-ak-items=".pt" data-ak-id="ah-methods">
+          <div class="pt"><div class="pt-n">Audiences</div><div class="pt-v">3</div><div class="pt-d">Clients, employers and candidates.</div></div>
+          <div class="pt"><div class="pt-n">Services</div><div class="pt-v">12</div><div class="pt-d">Four for each audience, each with its own section.</div></div>
+          <div class="pt"><div class="pt-n">Pages</div><div class="pt-v">6</div><div class="pt-d">Home, three journey pages, privacy and terms.</div></div>
+          <div class="pt"><div class="pt-n">Partner logos</div><div class="pt-v">60+</div><div class="pt-d">Companies Astrahub has worked with, shown as proof.</div></div>
+        </div>
+        <div class="g g-3 blk" data-ak-list="persona" data-ak-items=".pc" data-ak-id="ah-personas">
+          <div class="pc">
+            <span class="core-l"><span class="dia" aria-hidden="true"></span><span>Audience · Client</span></span>
+            <div class="pc-hd"><span class="pc-av" aria-hidden="true">CL</span><div><div class="pc-n">The client</div><div class="pc-m">IT or operations lead · enterprise</div></div></div>
+            <p class="pc-q">“We need UiPath experts who can deliver, and keep the bots running.”</p>
+            <div class="pc-l">Goals</div>
+            <div class="pc-ul" data-ak-list="goal" data-ak-items=".pc-li" data-ak-axis="y"><div class="pc-li">Ship an automation project</div><div class="pc-li">Add UiPath experts to the team</div><div class="pc-li">Keep bots supported and upgraded</div></div>
+            <div class="pc-l">Pain points</div>
+            <div class="pc-ul" data-ak-list="pain point" data-ak-items=".pc-li" data-ak-axis="y"><div class="pc-li pn">Hard to judge a vendor from a website</div><div class="pc-li pn">Recruiters rarely show delivery skills</div><div class="pc-li pn">Long forms just to start a chat</div></div>
+          </div>
+          <div class="pc">
+            <span class="core-l"><span class="dia" aria-hidden="true"></span><span>Audience · Employer</span></span>
+            <div class="pc-hd"><span class="pc-av" aria-hidden="true">EM</span><div><div class="pc-n">The employer</div><div class="pc-m">Hiring manager · growing team</div></div></div>
+            <p class="pc-q">“I need the right people quickly, for permanent roles and for projects.”</p>
+            <div class="pc-l">Goals</div>
+            <div class="pc-ul" data-ak-list="goal" data-ak-items=".pc-li" data-ak-axis="y"><div class="pc-li">Fill permanent roles</div><div class="pc-li">Scale with contract staff</div><div class="pc-li">A clear process from brief to offer</div></div>
+            <div class="pc-l">Pain points</div>
+            <div class="pc-ul" data-ak-list="pain point" data-ak-items=".pc-li" data-ak-axis="y"><div class="pc-li pn">Agencies that send the wrong profiles</div><div class="pc-li pn">No idea what happens after enquiring</div><div class="pc-li pn">Too many calls before anything moves</div></div>
+          </div>
+          <div class="pc">
+            <span class="core-l"><span class="dia" aria-hidden="true"></span><span>Audience · Candidate</span></span>
+            <div class="pc-hd"><span class="pc-av" aria-hidden="true">CA</span><div><div class="pc-n">The candidate</div><div class="pc-m">Job seeker · across India</div></div></div>
+            <p class="pc-q">“Tell me which jobs fit me, and help me get ready for them.”</p>
+            <div class="pc-l">Goals</div>
+            <div class="pc-ul" data-ak-list="goal" data-ak-items=".pc-li" data-ak-axis="y"><div class="pc-li">Find the right job</div><div class="pc-li">Get career guidance</div><div class="pc-li">Prepare the CV and interview</div></div>
+            <div class="pc-l">Pain points</div>
+            <div class="pc-ul" data-ak-list="pain point" data-ak-items=".pc-li" data-ak-axis="y"><div class="pc-li pn">Applying and never hearing back</div><div class="pc-li pn">Not sure which roles fit</div><div class="pc-li pn">Forms that ask for everything at once</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-04" data-frame data-screen-label="04 Solution">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>04 Solution</span></div>
+      <div class="fb" data-ak-list="box" data-ak-items=":not(.hn):not(.dmn)" data-ak-axis="y" data-ak-own>
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Pick your path,</span> <span class="dim">then talk to the right team.</span></h2>
+        <p class="lead">The home page sends each visitor to their own page with four services. Every page ends at one contact form that already knows who you are.</p>
+        <div class="core">
+          <span class="core-l"><span class="dia" aria-hidden="true"></span><span>Core features</span></span>
+          <div class="g g-4" data-ak-list="feature" data-ak-items=".ft" data-ak-id="ah-features">
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Route</span></div><div class="ft-t">Three journeys up front.</div><p class="ft-p">Three hero buttons and three cards send clients, employers and candidates to their own page.</p></div>
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Trust</span></div><div class="ft-t">Proof under the headline.</div><p class="ft-p">Since 2020, 1,000+ people placed and a moving wall of 60+ company logos.</p></div>
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Enquire</span></div><div class="ft-t">One form, three tabs.</div><p class="ft-p">Client, Employer or Candidate. Each tab asks only what that team needs, with a live count of fields done.</p></div>
+            <div class="ft"><div class="ft-n"><span class="dia" aria-hidden="true"></span><span>Answer</span></div><div class="ft-t">Questions answered early.</div><p class="ft-p">Six short answers to the questions that usually come before a call.</p></div>
+          </div>
+        </div>
+        <div class="flow-b">
+          <div class="flow-l">Flow · Employer enquiry</div>
+          <div class="flow" data-ak-list="step" data-ak-items=".st" data-ak-id="ah-flow-a">
+            <div class="st"><span>Home</span></div>
+            <div class="st"><span>For Employers</span></div>
+            <div class="st"><span>Pick a service</span></div>
+            <div class="st"><span>Employer form</span></div>
+            <div class="st"><span>Team replies</span></div>
+          </div>
+        </div>
+        <div class="flow-b">
+          <div class="flow-l">Flow · Candidate support</div>
+          <div class="flow" data-ak-list="step" data-ak-items=".st" data-ak-id="ah-flow-b">
+            <div class="st"><span>Home</span></div>
+            <div class="st"><span>Find Opportunities</span></div>
+            <div class="st"><span>Candidate form</span></div>
+            <div class="st"><span>Career support</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-05" data-frame data-screen-label="05 Key decisions">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>05 Key decisions</span></div>
+      <div class="fb" data-ak-list="box" data-ak-items=":not(.hn):not(.dmn)" data-ak-axis="y" data-ak-own>
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Three decisions</span> <span class="dim">that shaped the site.</span></h2>
+        <p class="lead">Each one gets a visitor from “is this for me?” to the right team in fewer steps.</p>
+        <div class="notes blk" data-ak-list="decision" data-ak-items=".nt" data-ak-id="ah-decisions">
+          <div class="nt"><span class="nt-n">Decision 1</span><div class="nt-t">A page for each audience.</div><p class="nt-p">Clients, employers and candidates each get their own page with their four services. Home stays short: it only routes.</p><div class="nt-x"><span class="mono">Not</span><s>One long page for everyone</s></div></div>
+          <div class="nt"><span class="nt-n">Decision 2</span><div class="nt-t">One form that changes with you.</div><p class="nt-p">Three tabs share one form. Each asks only what that team needs, shows how many fields are left and says what happens next.</p><div class="nt-x"><span class="mono">Not</span><s>A generic “Message us” box</s></div></div>
+          <div class="nt"><span class="nt-n">Decision 3</span><div class="nt-t">Proof before the pitch.</div><p class="nt-p">The years, the people placed and the logo wall sit right under the headline, before any service copy.</p><div class="nt-x"><span class="mono">Not</span><s>Logos at the bottom</s></div></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="fr" id="f-06" data-frame data-screen-label="06 In motion">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>06 In motion</span></div>
+      <div class="fb" data-ak-list="box" data-ak-items=":not(.hn):not(.dmn)" data-ak-axis="y" data-ak-own>
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>The site,</span> <span class="dim">in motion.</span></h2>
+        <p class="lead">Recorded from the live site: the home hero, the three audience pages, then the whole home page from top to bottom.</p>
+        <div class="blk">
+          <figure class="fx-fig"><video class="fx-vid" data-fx-play="1" data-fx-bar="1" data-fx-len="32.4" data-fx-ch="0 Intro|1.55 Home|6.58 For Clients|10.53 For Employers|14.48 For Candidates|18.4 Home, full page|30.15 End" src="media/ui-ux/astrahub-media-13.mp4?v=2" poster="media/ui-ux/astrahub-image-14.webp" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Astrahub in motion: home hero, For Clients, For Employers, For Candidates, then a full home page scroll"></video></figure>
+        </div>
+      </div>
+    </article>
+
+    <section class="fr" id="f-07" data-frame data-screen-label="07 On a phone">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>07 On a phone</span></div>
+      <div class="fb" data-ak-list="box" data-ak-items=":not(.hn):not(.dmn)" data-ak-axis="y" data-ak-own>
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>The same site,</span> <span class="dim">in your pocket.</span></h2>
+        <p class="lead">Every section was designed and checked at phone width. Tap a screen to bring it to the front.</p>
+        <div class="blk">
+          <div class="sc-h" data-ak-noedit><span class="mono" aria-hidden="true">#</span><span id="scK">Home</span><span class="sc-c"><b id="scN">01</b> / <span id="scT">06</span></span></div>
+          <div class="stage strip" data-ak-list="screen" data-ak-items=".sl" data-ak-own data-ak-id="ah-phones" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Phone screens">
+            <button class="sl on" type="button" data-k="Home" aria-label="Open Home full size"><img src="media/ui-ux/astrahub-image-7.webp?v=2" alt="Astrahub on a phone · Home" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Three journeys" aria-label="Open Three journeys full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/astrahub-image-8.webp?v=2" alt="Astrahub on a phone · Three journeys" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="About" aria-label="Open About full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/astrahub-image-9.webp?v=2" alt="Astrahub on a phone · About" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Why Astrahub" aria-label="Open Why Astrahub full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/astrahub-image-10.webp?v=2" alt="Astrahub on a phone · Why Astrahub" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="FAQ" aria-label="Open FAQ full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/astrahub-image-11.webp?v=2" alt="Astrahub on a phone · FAQ" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Contact form" aria-label="Open Contact form full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/astrahub-image-12.webp?v=3" alt="Astrahub on a phone · Contact form" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="gb gb-p" type="button" aria-label="Previous screen" data-ak-noedit>←</button>
+            <button class="gb gb-n" type="button" aria-label="Next screen" data-ak-noedit>→</button>
+            <button class="gb gb-x" type="button" aria-label="View full size" title="View full size" data-ak-noedit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg></button>
+            <div class="dots" data-ak-noedit></div>
+          </div>
+          <div class="caps" data-ak-list="caption" data-ak-items=".cap" data-ak-axis="y" data-ak-own data-ak-id="ah-phone-caps" aria-live="polite">
+            <div class="cap on"><div class="cap-t">The first screen.</div><div class="cap-d">Headline, the proof and the hero graphic, sized for a phone.</div></div>
+            <div class="cap"><div class="cap-t">Pick your path.</div><div class="cap-d">The three cards stack, each with its four services.</div></div>
+            <div class="cap"><div class="cap-t">People first.</div><div class="cap-d">Understand, connect, grow: how Astrahub works, in three steps.</div></div>
+            <div class="cap"><div class="cap-t">One reason for each audience.</div><div class="cap-d">UiPath expertise, recruitment expertise and a better candidate experience.</div></div>
+            <div class="cap"><div class="cap-t">Six short answers.</div><div class="cap-d">The questions people ask before they get in touch.</div></div>
+            <div class="cap"><div class="cap-t">The form, on a phone.</div><div class="cap-d">Tabs on top, five fields and a count of what’s done.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" data-frame data-screen-label="Screens" style="display:none !important">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>06 Screens</span></div>
+      <div class="fb" data-ak-list="box" data-ak-items=":not(.hn):not(.dmn)" data-ak-axis="y" data-ak-own>
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Six views,</span> <span class="dim">from the home page to the form.</span></h2>
+        <p class="lead">The desktop site, from the first screen to the contact form. Click any screen to see it full size.</p>
+        <div class="blk">
+          <div class="sc-h" data-ak-noedit><span class="mono" aria-hidden="true">#</span><span id="scK">Home</span><span class="sc-c"><b id="scN">01</b> / <span id="scT">06</span></span></div>
+          <div class="stage" id="stage" data-ak-list="screen" data-ak-items=".sl" data-ak-own data-ak-id="ah-screens" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Screens">
+            <button class="sl on" type="button" data-k="Home" aria-label="Open Home full size"><img src="media/ui-ux/astrahub-image-1.webp?v=2" alt="Astrahub · Home" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Three journeys" aria-label="Open Three journeys full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/astrahub-image-2.webp?v=2" alt="Astrahub · Three journeys" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="For Clients" aria-label="Open For Clients full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/astrahub-image-3.webp?v=2" alt="Astrahub · For Clients" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="For Employers" aria-label="Open For Employers full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/astrahub-image-4.webp?v=2" alt="Astrahub · For Employers" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="For Candidates" aria-label="Open For Candidates full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/astrahub-image-5.webp?v=2" alt="Astrahub · For Candidates" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="sl" type="button" data-k="Contact" aria-label="Open Contact full size" tabindex="-1" aria-hidden="true"><img src="media/ui-ux/astrahub-image-6.webp?v=2" alt="Astrahub · Contact" loading="lazy" decoding="async" draggable="false"></button>
+            <button class="gb gb-p" id="scPrev" type="button" aria-label="Previous screen" data-ak-noedit>←</button>
+            <button class="gb gb-n" id="scNext" type="button" aria-label="Next screen" data-ak-noedit>→</button>
+            <button class="gb gb-x" id="scOpen" type="button" aria-label="View full size" title="View full size" data-ak-noedit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg></button>
+            <div class="dots" id="dots" data-ak-noedit></div>
+          </div>
+          <div class="caps" id="caps" data-ak-list="caption" data-ak-items=".cap" data-ak-axis="y" data-ak-own data-ak-id="ah-caps" aria-live="polite">
+            <div class="cap on"><div class="cap-t">Three front doors.</div><div class="cap-d">One headline, three buttons, then the proof: since 2020, 1,000+ people placed and a wall of partner logos.</div></div>
+            <div class="cap"><div class="cap-t">Pick your path.</div><div class="cap-d">Clients, employers and candidates each get a card with their four services.</div></div>
+            <div class="cap"><div class="cap-t">UiPath, delivered.</div><div class="cap-d">Project delivery, experts on your project, managed bot support, upgrades and migration.</div></div>
+            <div class="cap"><div class="cap-t">Hiring, from brief to offer.</div><div class="cap-d">Permanent recruitment, contract staffing, talent sourcing and workforce solutions.</div></div>
+            <div class="cap"><div class="cap-t">Your next job starts here.</div><div class="cap-d">Job opportunities, career guidance, CV and interview prep, skill development.</div></div>
+            <div class="cap"><div class="cap-t">One form, three tabs.</div><div class="cap-d">Client, Employer or Candidate. A live count shows how many of the five fields are done, and three steps say what happens next.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" data-frame data-screen-label="Before / after" style="display:none !important">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>09 Before / after</span></div>
+      <div class="fb" data-ak-list="box" data-ak-items=":not(.hn):not(.dmn)" data-ak-axis="y" data-ak-own>
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>Before and after,</span> <span class="dim">side by side.</span></h2>
+        <p class="lead">Drag the handle to see what changed from the old screen to the redesign.</p>
+        <div class="blk cmps" data-ak-list="comparison" data-ak-items=".cmp-w" data-ak-axis="y" data-ak-own data-ak-id="ah-compare">
+          <figure class="cmp-w">
+            <div class="cmp" data-cmp data-start="50">
+              <img class="cmp-a" src="media/site/compare-after.svg" alt="Astrahub · After" loading="lazy" decoding="async" draggable="false">
+              <img class="cmp-b" src="media/site/compare-before.svg" alt="Astrahub · Before" loading="lazy" decoding="async" draggable="false">
+              <span class="cmp-t" data-side="b">Before</span><span class="cmp-t" data-side="a">After</span>
+            </div>
+            <figcaption class="cmp-c">What changed, in one line.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-08" data-frame data-screen-label="08 Trade-offs">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>08 Trade-offs</span></div>
+      <div class="fb" data-ak-list="box" data-ak-items=":not(.hn):not(.dmn)" data-ak-axis="y" data-ak-own>
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <h2 class="h2"><span>What I chose,</span> <span class="dim">and what it cost.</span></h2>
+        <p class="lead">Three weeks, solo, from brief to live. Every gain gave something up.</p>
+        <div class="tt blk">
+          <div class="tt-h"><span><i class="dt dt-g" aria-hidden="true"></i><span>Prioritised</span></span><span><i class="dt dt-r" aria-hidden="true"></i><span>Compromised</span></span><span><span>Why</span></span></div>
+          <div data-ak-list="trade-off" data-ak-items=".tr" data-ak-axis="y" data-ak-id="ah-trades">
+            <div class="tr"><div class="tg-g"><span class="ic ic-g" aria-hidden="true">✓</span><span>Hand-built HTML, CSS and JS</span></div><div class="tg-c"><span class="ic ic-c" aria-hidden="true">−</span><span>No CMS for the team yet</span></div><div class="tg-w">Fast pages and full control in three weeks. Copy changes come to me for now.</div></div>
+            <div class="tr"><div class="tg-g"><span class="ic ic-g" aria-hidden="true">✓</span><span>Enquiry forms, not a job board</span></div><div class="tg-c"><span class="ic ic-c" aria-hidden="true">−</span><span>Candidates can’t browse live listings</span></div><div class="tg-w">A job board needs daily upkeep. A short form gives the team what it needs to match people.</div></div>
+            <div class="tr"><div class="tg-g"><span class="ic ic-g" aria-hidden="true">✓</span><span>Light and dark from day one</span></div><div class="tg-c"><span class="ic ic-c" aria-hidden="true">−</span><span>Fewer colours, since each had to work on both</span></div><div class="tg-w">Dark is the default, light is one tap away and remembered for each visitor, so both had to look finished at launch.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr" id="f-09" data-frame data-screen-label="09 Impact">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>09 Impact</span></div>
+      <div class="fb" data-ak-list="box" data-ak-items=":not(.hn):not(.dmn)" data-ak-axis="y" data-ak-own>
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <span class="status"><i class="dt dt-a" aria-hidden="true"></i><span>Live since 1 December 2026</span></span>
+        <h2 class="h2"><span>Live in three weeks,</span> <span class="dim">ready for all three audiences.</span></h2>
+        <p class="lead">Astrahub went live on 1 December 2026.</p>
+        <div class="g g-4 blk" data-ak-list="metric" data-ak-items=".mt" data-ak-id="ah-metrics">
+          <div class="mt"><div class="mt-k">Brief to live</div><div class="mt-v">3 wks</div><div class="mt-l">Structure, brand, copy, design and build</div></div>
+          <div class="mt"><div class="mt-k">Pages</div><div class="mt-v">6</div><div class="mt-l">Home, three journeys, privacy and terms</div></div>
+          <div class="mt"><div class="mt-k">Enquiry paths</div><div class="mt-v">3</div><div class="mt-l">Client, employer and candidate forms</div></div>
+          <div class="mt"><div class="mt-k">Themes</div><div class="mt-v">2</div><div class="mt-l">Dark by default, light one tap away</div></div>
+        </div>
+        <div class="note note-q" style="--bx-w:100%">
+          <span class="av" aria-hidden="true">AH</span>
+          <div class="note-b">
+            <div class="note-h"><b>Astrahub</b><span>Client · LinkedIn recommendation</span></div>
+            <p class="note-p">“I had a great experience working with Ajay on the AstraHub website. He understood our requirements well and delivered the website within the agreed time without compromising on quality.</p>
+            <p class="note-p">His attention to detail, clean design, and thoughtful layout really stood out. He made sure the website was easy to navigate and created a smooth experience for both employers and job seekers.</p>
+            <p class="note-p">I truly appreciate his dedication, creativity, and professionalism. I would happily recommend Ajay for any web design and product design work.”</p>
+          </div>
+        </div>
+        <div class="kl"><span class="kl-d" aria-hidden="true"></span><span class="kl-t">Key learnings</span><span class="kl-ln" aria-hidden="true"></span></div>
+        <div class="g g-3 lrn" data-ak-list="learning" data-ak-items=".ln" data-ak-id="ah-learnings">
+          <div class="ln"><span class="ln-pin" aria-hidden="true">01</span><div class="ln-b"><p class="ln-p">Route first, explain second. Splitting the site by who’s visiting made every page shorter and every button clearer.</p></div></div>
+          <div class="ln"><span class="ln-pin" aria-hidden="true">02</span><div class="ln-b"><p class="ln-p">Writing the copy myself kept words and layout in step: one headline and one line per section, nothing to cut later.</p></div></div>
+          <div class="ln"><span class="ln-pin" aria-hidden="true">03</span><div class="ln-b"><div class="ln-nx">Next time</div><p class="ln-p">Live job listings for candidates, a short story for each UiPath project and enquiry tracking from Search Console.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="fr fx" data-frame data-screen-label="Free frame" style="display:none !important">
+      <div class="fl"><span class="mono" aria-hidden="true">#</span><span>11 Free frame</span></div>
+      <div class="fb">
+        <span class="hn tl"></span><span class="hn tr"></span><span class="hn bl"></span><span class="hn br"></span><span class="dmn" data-ak-noedit></span>
+        <div class="fxb" data-fx data-ak-list="block" data-ak-items=".fxk" data-ak-axis="y" data-ak-own data-ak-id="ah-free">
+          <div class="fxk" data-fx-t="heading"><p class="fx-e">Free frame</p><h2 class="fx-h">Anything the other frames don’t cover.</h2></div>
+          <div class="fxk" data-fx-t="paragraph"><p class="fx-p">Add, move and style blocks however you like: text, pictures, video, prototypes. Switch the frame to Canvas to place them anywhere.</p></div>
+          <div class="fxk" data-fx-t="imagetext" style="--fx-mt:0"><div class="fx-it"><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project detail" loading="lazy" decoding="async"></figure><div class="fx-itt"><p class="fx-e">Detail</p><h3 class="fx-h3">A picture with its story beside it.</h3><p class="fx-p">What to notice in the image, and why it matters.</p></div></div></div>
+          <div class="fxk" data-fx-t="quote"><blockquote class="fx-q"><p class="fx-qt">“A line from a user, a stakeholder or a test session.”</p><p class="fx-qa">Name · role</p></blockquote></div>
+          <div class="fxk" data-fx-t="bullets" data-fx-lib="1"><ul class="fx-ul" data-ak-list="point" data-ak-items="li" data-ak-axis="y"><li>A short point, one idea each.</li><li>Another point that backs up the story.</li><li>Keep each one to a line or two.</li></ul></div>
+          <div class="fxk" data-fx-t="image" data-fx-lib="1"><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project image" loading="lazy" decoding="async"><figcaption class="fx-cap">A caption for the image.</figcaption></figure></div>
+          <div class="fxk" data-fx-t="gallery" data-fx-lib="1"><div class="fx-gal" data-ak-list="image" data-ak-items="figure"><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project image" loading="lazy" decoding="async"><figcaption class="fx-cap">First picture</figcaption></figure><figure class="fx-fig"><img class="fx-img" src="media/site/case-template-web.svg" alt="Project image" loading="lazy" decoding="async"><figcaption class="fx-cap">Second picture</figcaption></figure></div></div>
+          <div class="fxk" data-fx-t="video" data-fx-lib="1"><figure class="fx-fig"><video class="fx-vid" poster="media/site/case-template-web.svg" controls playsinline preload="none"></video><figcaption class="fx-cap">What the video shows.</figcaption></figure></div>
+          <div class="fxk" data-fx-t="compare" data-fx-lib="1"><figure class="cmp-w"><div class="cmp" data-cmp data-start="50"><img class="cmp-a" src="media/site/compare-after.svg" alt="After" loading="lazy" decoding="async" draggable="false"><img class="cmp-b" src="media/site/compare-before.svg" alt="Before" loading="lazy" decoding="async" draggable="false"><span class="cmp-t" data-side="b">Before</span><span class="cmp-t" data-side="a">After</span></div><figcaption class="cmp-c">What changed, in one line.</figcaption></figure></div>
+          <div class="fxk" data-fx-t="numbers" data-fx-lib="1"><div class="fx-nums" data-ak-list="number" data-ak-items=".fx-n"><div class="fx-n"><div class="fx-nv">+00%</div><div class="fx-nl">What moved, and why it matters</div></div><div class="fx-n"><div class="fx-nv">−00%</div><div class="fx-nl">What dropped that should have</div></div><div class="fx-n"><div class="fx-nv">0×</div><div class="fx-nl">What grew, and over what time</div></div></div></div>
+          <div class="fxk" data-fx-t="screens" data-fx-lib="1"><div class="stage strip" data-ak-list="screen" data-ak-items=".sl" data-ak-own tabindex="0" role="region" aria-roledescription="carousel" aria-label="Screens"><button class="sl on" type="button" data-k="Screen one"><img src="media/site/case-template-screen.svg" alt="Screen one" loading="lazy" decoding="async" draggable="false"></button><button class="sl" type="button" data-k="Screen two" tabindex="-1" aria-hidden="true"><img src="media/site/case-template-screen.svg" alt="Screen two" loading="lazy" decoding="async" draggable="false"></button><button class="sl" type="button" data-k="Screen three" tabindex="-1" aria-hidden="true"><img src="media/site/case-template-screen.svg" alt="Screen three" loading="lazy" decoding="async" draggable="false"></button><button class="gb gb-p" type="button" aria-label="Previous screen" data-ak-noedit>←</button><button class="gb gb-n" type="button" aria-label="Next screen" data-ak-noedit>→</button><button class="gb gb-x" type="button" aria-label="View full size" title="View full size" data-ak-noedit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg></button><div class="dots" data-ak-noedit></div></div><div class="caps" data-ak-list="caption" data-ak-items=".cap" data-ak-axis="y" data-ak-own aria-live="polite"><div class="cap on"><div class="cap-t">The first screen, in a line.</div><div class="cap-d">What it shows and what people can do here.</div></div><div class="cap"><div class="cap-t">The next step, in a line.</div><div class="cap-d">What changes and why it matters.</div></div><div class="cap"><div class="cap-t">Where it ends.</div><div class="cap-d">What confirms success and what comes next.</div></div></div></div>
+          <div class="fxk" data-fx-t="embed" data-fx-lib="1"><div class="fx-emb"><iframe class="fx-if" src="about:blank" title="Embedded prototype" loading="lazy" allow="fullscreen; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="fx-emh">Paste a Figma, YouTube, Vimeo or Loom link in this block’s Style panel.</p></div></div>
+        </div>
+      </div>
+    </article>
+
+    <section class="end" data-screen-label="10 Live site">
+      <div class="ex">
+        <div class="ex-h"><b>Export</b><span>Astrahub · live site</span></div>
+        <div class="ex-b">
+          <div class="ex-t">
+            <p class="ex-q"><span>That’s the short version.</span> <span class="dim">The real thing is live.</span></p>
+            <p class="ex-p">Open astrahub.in to try the three journeys, the contact form and dark mode yourself.</p>
+          </div>
+          <div class="ex-a" data-ak-list="button" data-ak-items="a" data-ak-axis="y" data-ak-id="ah-buttons">
+            <a class="bo" href="https://astrahub.in/#contact" target="_blank" rel="noopener">See the contact form ↗</a>
+            <a class="bh bh-lg" href="https://astrahub.in/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"></path></svg>
+              <span>Visit astrahub.in ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="foot">
+        <a href="project-ui-ux.html">← All case studies</a>
+        <span>Ajay Katta · 2026</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="case-page.js?v=21"></script>
+<script src="theme-ripple.js?v=5"></script>
+</body>
+</html>

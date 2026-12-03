@@ -351,6 +351,7 @@
       ]));
     });
     box.appendChild(btn("Add a frame", function () { addFrame(); }, "aks-wide", I.plus));
+    if (window.AK_CASEBOX) window.AK_CASEBOX.panel(box, repaint);
   }
   function removeFrame(f) {
     E.confirm({ title: "Remove \u201c" + fname(f) + "\u201d?", sub: "The frame and everything in it leaves this page. Undo brings it back.", ok: "Remove", danger: true }).then(function (go) {
@@ -844,7 +845,7 @@
     var fs = frames();
     fs.forEach(function (f, i) {
       var fl = f.querySelector(":scope > .fl"); if (!fl) return;
-      var hid = E.hidden(f);
+      var hid = E.hidden(f), rm = window.AK_CASEBOX ? window.AK_CASEBOX.removed(f).length : 0;
       function b(icon, title, fn, off, cls, label) {
         var x = h("button", { type: "button", title: title, "aria-label": title, class: cls || "", html: icon + (label ? "<span>" + label + "</span>" : "") });
         x.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); fn(); });
@@ -857,6 +858,7 @@
         b(hid ? I.eyeoff : I.eye, hid ? "Show frame to visitors" : "Hide frame from visitors", function () { E.batch(function () { E.hide(f, !hid); renumber(); }); rt(); chipsSoon(); }),
         b(I.trash, "Remove frame", function () { removeFrame(f); }, fs.length < 2, "dgr"),
         f.querySelector(".cmps") ? b(IC.swap, "Before / after images", function () { openPanel("compare"); }, false, "", "Images") : null,
+        rm ? b(I.undo, "Bring back boxes removed from this frame", function () { window.AK_CASEBOX.sheet(f); }, false, "", rm + " removed") : null,
         b(IC.frames, "All frames", function () { openPanel("frames"); }, false, "", "Frames")
       ]));
     });
@@ -1086,5 +1088,6 @@
     document.addEventListener("ak-list-changed", chipsSoon);
     chipsSoon();
     if (!window.AK_CASEFREE) document.head.appendChild(h("script", { src: "case-free.js?v=2" }));
+    if (!window.AK_CASEBOX) document.head.appendChild(h("script", { src: "case-box.js?v=3" }));
   }
 })();

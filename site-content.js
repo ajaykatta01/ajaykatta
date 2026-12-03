@@ -16,7 +16,7 @@
 (function () {
   "use strict";
   var SESSION = "ak-admin-unlocked";
-  var EDITOR = "site-edit.js?v=69";
+  var EDITOR = "site-edit.js?v=74";
   var PAGE = window.AK_PAGE || (location.pathname.split("/").pop() || "index").replace(/\.html?$/i, "") || "index";
 
   /* the old runtime kept a copy of site-content.json here — no longer used */

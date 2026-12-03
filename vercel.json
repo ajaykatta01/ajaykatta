@@ -9,6 +9,7 @@
     { "source": "/case-motocare", "destination": "/case-motocare.html" },
     { "source": "/case-fintrack", "destination": "/case-fintrack.html" },
     { "source": "/case-coinwave", "destination": "/case-coinwave.html" },
+    { "source": "/case-astrahub", "destination": "/case-astrahub.html" },
     { "source": "/case-template", "destination": "/case-template.html" },
     { "source": "/project-ui-ux", "destination": "/project-ui-ux.html" },
     { "source": "/project-gen-ai", "destination": "/project-gen-ai.html" },
